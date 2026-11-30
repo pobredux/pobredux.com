@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Legal from "#lib/components/Legal.svelte";
+  import TextPage from "#lib/components/TextPage.svelte";
   import { CODE_SIGNING } from "#lib/legal.js";
 </script>
 
-<Legal page={CODE_SIGNING} />
+<TextPage page={CODE_SIGNING} />

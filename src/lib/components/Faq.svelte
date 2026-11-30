@@ -4,8 +4,8 @@
   import { FAQ } from "#lib/content.js";
 </script>
 
-<section class="faq wrap" id="questions" aria-labelledby="faq-title">
-  <h2 class="section-title" id="faq-title">Questions</h2>
+<section class="faq" id="questions" aria-labelledby="faq-title">
+  <h2 id="faq-title">Common questions</h2>
   <div class="list">
     {#each FAQ as item (item.q)}
       <details>
@@ -23,9 +23,13 @@
   .faq {
     display: grid;
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 32px 56px;
-    padding-top: 96px;
-    padding-bottom: 120px;
+    gap: 16px 56px;
+    margin-top: 72px;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
   .list {
     border-top: 1px solid var(--line-0);
@@ -73,7 +77,6 @@
     transform: rotate(-90deg);
   }
   details p {
-    max-width: 640px;
     padding-bottom: 20px;
     color: var(--fg-1);
   }
@@ -81,8 +84,7 @@
   @media (max-width: 860px) {
     .faq {
       grid-template-columns: 1fr;
-      padding-top: 72px;
-      padding-bottom: 88px;
+      margin-top: 48px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -1,10 +1,16 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import Brand from "./Brand.svelte";
   import Icon from "./Icon.svelte";
   import ThemeSwitch from "./ThemeSwitch.svelte";
   import { DISCORD_URL, REPO_URL } from "#lib/content.js";
 
   let { download = false, links = true }: { download?: boolean; links?: boolean } = $props();
+
+  const PAGES = [
+    { href: "/faq", label: "FAQ" },
+    { href: "/team", label: "Team" },
+  ];
 </script>
 
 <header class="top">
@@ -12,6 +18,9 @@
     <Brand />
     {#if links}
       <nav aria-label="Links">
+        {#each PAGES as p (p.href)}
+          <a class="text-link" href={p.href} aria-current={page.url.pathname === p.href ? "page" : undefined}>{p.label}</a>
+        {/each}
         <a class="icon-link" href={REPO_URL} aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
         <a class="icon-link" href={DISCORD_URL} aria-label="Discord" title="Discord"><Icon name="discord" /></a>
         <ThemeSwitch />
@@ -65,6 +74,26 @@
     background: var(--bg-2);
     color: var(--fg-0);
   }
+  .text-link {
+    display: grid;
+    place-items: center;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: var(--r-2);
+    color: var(--fg-1);
+    font-size: var(--fs-md);
+    transition:
+      background-color 120ms linear,
+      color 120ms linear;
+  }
+  .text-link:hover,
+  .text-link[aria-current="page"] {
+    background: var(--bg-2);
+    color: var(--fg-0);
+  }
+  .text-link + .icon-link {
+    margin-left: 4px;
+  }
   nav :global(.seg) {
     margin-left: 6px;
   }
@@ -108,6 +137,14 @@
   @media (max-width: 600px) {
     .dl {
       display: none;
+    }
+  }
+  @media (max-width: 480px) {
+    .icon-link {
+      display: none;
+    }
+    .text-link {
+      padding: 0 8px;
     }
   }
 </style>

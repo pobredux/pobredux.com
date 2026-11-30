@@ -2,7 +2,8 @@
 import { join } from "node:path";
 import sharp from "sharp";
 import { render } from "takumi-js";
-import { CODE_SIGNING, PRIVACY, type LegalPage } from "../src/lib/legal.ts";
+import { FAQ_PAGE, TEAM_PAGE, type TextPage } from "../src/lib/content.ts";
+import { CODE_SIGNING, PRIVACY } from "../src/lib/legal.ts";
 
 const root = join(import.meta.dir, "..");
 const bytes = (p: string) => Bun.file(join(root, p)).bytes();
@@ -77,7 +78,7 @@ const home = `
   </div>
 </div>`;
 
-const legal = (page: LegalPage) => `
+const text = (page: TextPage) => `
 <div style="display:flex;width:100%;height:100%;background:#0b0b0c;${glow};position:relative;overflow:hidden;font-family:Geist">
   <img src="${face}" width="720" height="720" style="position:absolute;left:560px;top:-45px;opacity:0.45" />
   <div style="display:flex;flex-direction:column;justify-content:space-between;width:680px;height:100%;padding:56px 0 56px 64px">
@@ -93,8 +94,10 @@ const legal = (page: LegalPage) => `
 
 const cards: [string, string][] = [
   ["og.png", home],
-  [`og-${PRIVACY.path}.png`, legal(PRIVACY)],
-  [`og-${CODE_SIGNING.path}.png`, legal(CODE_SIGNING)],
+  [`og-${PRIVACY.path}.png`, text(PRIVACY)],
+  [`og-${CODE_SIGNING.path}.png`, text(CODE_SIGNING)],
+  [`og-${FAQ_PAGE.path}.png`, text(FAQ_PAGE)],
+  [`og-${TEAM_PAGE.path}.png`, text(TEAM_PAGE)],
 ];
 
 for (const [name, html] of cards) {

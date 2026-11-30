@@ -1,15 +1,6 @@
-import { DISCORD_URL, ISSUES_URL, REPO_URL, type Rich } from "./content.js";
+import { DISCORD_URL, ISSUES_URL, REPO_URL, type TextPage } from "./content.js";
 
-export interface LegalPage {
-  path: string;
-  title: string;
-  description: string;
-  note: string;
-  lede: Rich[];
-  sections: { title: string; items: { term: string; text: Rich[] }[] }[];
-}
-
-export const PRIVACY: LegalPage = {
+export const PRIVACY: TextPage = {
   path: "privacy",
   title: "Privacy policy",
   description: "What PoB Redux sends over the network, to whom, and when. It sends no analytics, telemetry or crash reports.",
@@ -74,7 +65,7 @@ export const PRIVACY: LegalPage = {
   ],
 };
 
-export const CODE_SIGNING: LegalPage = {
+export const CODE_SIGNING: TextPage = {
   path: "code-signing",
   title: "Code signing policy",
   description: "How PoB Redux signs its Windows releases: free code signing by SignPath.io, certificate by SignPath Foundation.",

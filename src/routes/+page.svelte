@@ -2,14 +2,13 @@
   import { onMount } from "svelte";
   import Backdrop from "#lib/components/Backdrop.svelte";
   import DissolveFilter from "#lib/components/DissolveFilter.svelte";
-  import Faq from "#lib/components/Faq.svelte";
   import Features from "#lib/components/Features.svelte";
   import Footer from "#lib/components/Footer.svelte";
   import Header from "#lib/components/Header.svelte";
   import Hero from "#lib/components/Hero.svelte";
   import Install from "#lib/components/Install.svelte";
   import Seo from "#lib/components/Seo.svelte";
-  import { FAQ, FEATURES, REPO_URL, SLIDES, plain } from "#lib/content.js";
+  import { FEATURES, REPO_URL, SLIDES } from "#lib/content.js";
   import { FRAMES, frameSrc } from "#lib/demo.js";
   import { LATEST_URL, release } from "#lib/release.svelte.js";
 
@@ -56,15 +55,6 @@
         url: SITE,
         name: "PoB Redux",
         about: { "@id": `${SITE}#app` },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE}#faq`,
-        mainEntity: FAQ.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
-        })),
       },
     ],
   }).replace(/</g, "\\u003c");
@@ -117,7 +107,6 @@
   <Hero bind:past />
   <Features />
   <Install />
-  <Faq />
 </main>
 
 <Footer />

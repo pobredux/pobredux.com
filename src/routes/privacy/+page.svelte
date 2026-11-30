@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Legal from "#lib/components/Legal.svelte";
+  import TextPage from "#lib/components/TextPage.svelte";
   import { PRIVACY } from "#lib/legal.js";
 </script>
 
-<Legal page={PRIVACY} />
+<TextPage page={PRIVACY} />

@@ -1,8 +1,10 @@
 # PoB Redux
 
-> A desktop build planner for Path of Exile 1 and 2, with a new interface for Path of Building. It runs Path of Building Community's own calculation engine unchanged, so every number matches PoB. Free and open source under the MIT licence, for Windows, macOS (Apple Silicon) and Linux (x86_64 and ARM64).
+> A desktop build planner for Path of Exile 1 and 2, with a new interface for Path of Building. It runs Path of Building Community's own calculation engine, so every number matches PoB. The only changes to that engine are bug fixes that Path of Building has not released yet. Free and open source under the MIT licence, for Windows, macOS (Apple Silicon) and Linux (x86_64 and ARM64).
 
 - Website and downloads: https://pobredux.com/
+- FAQ, AI use disclosure and what PoB Redux adds to Path of Building: https://pobredux.com/faq
+- Team and contributors: https://pobredux.com/team
 - Source code and releases: https://github.com/pobredux/pob-redux
 - Bug reports: https://github.com/pobredux/pob-redux/issues
 - Discord: https://discord.pobredux.com/
@@ -18,5 +20,9 @@
 - Seven themes (Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium), Path of Exile cursors, and sections you can drag into any order.
 - An optional local MCP server so Claude Code, Claude Desktop or Cursor can read and edit the open build.
 - Nine interface languages. Builds stay in the same Documents folders Path of Building uses.
+
+## Who makes it
+
+Judd (https://juddscript.dev/), a software developer of about 20 years, is the project lead for PoB Redux and writes its code by hand and with AI coding tools. AI code that does not meet Judd's standards is rewritten by hand. The team also includes fredfhammer, and other contributors send changes through GitHub. Judd reviews every change before it goes into the app, including changes from contributors, and tests each one by hand. Automatic checks run on every change. Judd's own tools also compare the numbers of real builds before and after each change. Fixes for Path of Building bugs ship in PoB Redux first and are sent to Path of Building Community as pull requests.
 
 PoB Redux is not affiliated with Grinding Gear Games.

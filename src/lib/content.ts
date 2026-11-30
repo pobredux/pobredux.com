@@ -3,12 +3,140 @@ export type Rich = string | { code: string } | { lang: string; text: string } | 
 export const plain = (parts: Rich[]) =>
   parts.map((p) => (typeof p === "string" ? p : "code" in p ? p.code : p.text)).join("");
 
+export interface TextPage {
+  path: string;
+  title: string;
+  description: string;
+  note: string;
+  lede?: Rich[];
+  sections: { title: string; lede?: Rich[]; items: { term: string; text: Rich[] }[] }[];
+}
+
 export const REPO_URL = "https://github.com/pobredux/pob-redux";
 export const DISCORD_URL = "https://discord.pobredux.com/";
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const KOFI_URL = "https://ko-fi.com/ohitsjudd";
 export const AUR_URL = "https://aur.archlinux.org/packages/pob-redux-bin";
 export const POB_URL = "https://pathofbuilding.community/";
+
+export const githubProfile = (login: string) => `https://github.com/${login}`;
+export const githubAvatar = (login: string, size: number) => `https://avatars.githubusercontent.com/${login}?s=${size}`;
+
+const POB_PRS = (repo: string) => `https://github.com/PathOfBuildingCommunity/${repo}/pulls?q=is%3Apr+author%3Ajuddisjudd`;
+
+export const TEAM = {
+  lead: {
+    login: "juddisjudd",
+    name: "Judd",
+    image: "/assets/judd.webp",
+    about: [
+      "I have been a software developer for about 20 years. I have worked in IT for just as long. More about me is at ",
+      { href: "https://juddscript.dev/", text: "juddscript.dev" },
+      ".",
+    ] as Rich[],
+  },
+  members: [{ login: "fredfhammer", about: "Has worked on the Calcs view, the Overview, the passive tree and macOS signing." }],
+  contributors: ["eaceaser", "j-potts", "julycw", "Moggers", "mossadceo", "suineg"],
+};
+
+export const TEAM_PAGE: TextPage = {
+  path: "team",
+  title: "Team",
+  description: "Who makes PoB Redux. Judd leads the project with a small team, and contributors send changes on GitHub.",
+  note: "About PoB Redux",
+  lede: ["PoB Redux is open source. A small team makes it, and anyone can send a change on GitHub."],
+  sections: [],
+};
+
+export const FAQ_PAGE: TextPage = {
+  path: "faq",
+  title: "Questions and answers",
+  description: "How AI tools are used to build PoB Redux, what it adds to Path of Building, and answers to common questions.",
+  note: "About PoB Redux",
+  lede: ["Judd, the project lead, wrote these answers. The ", { href: "/team", text: "Team page" }, " lists everyone who works on PoB Redux."],
+  sections: [
+    {
+      title: "AI use disclosure",
+      lede: [
+        "PoB Redux is not vibe-coded. I write code by hand and with AI tools. No code goes into the app until I have reviewed it. I am responsible for every line.",
+      ],
+      items: [
+        {
+          term: "What AI does",
+          text: ["It writes code and tests from a plan that I make. It also helps me search large projects, such as Path of Building's own code."],
+        },
+        {
+          term: "What I do",
+          text: [
+            "I design each feature and decide how it works. I write code by hand, and I rewrite AI code that does not meet my standards. I test each change on real builds in the app.",
+          ],
+        },
+        {
+          term: "Where the numbers come from",
+          text: [
+            "PoB Redux calculates nothing itself. Every number comes from Path of Building's own code. I send the few fixes I make to that code to the Path of Building team for review.",
+          ],
+        },
+        {
+          term: "Checks on every change",
+          text: [
+            "Automatic checks and tests run on every change. My own tools also load real builds from both games and compare their numbers before and after each change. I review every number that moves.",
+          ],
+        },
+        {
+          term: "Contributions",
+          text: [
+            "Contributors can use AI tools too. They must name the tool, read every line, and run the checks themselves. Nothing from a contributor goes in without my review. Each contribution runs the automatic checks, and I test it by hand in the app. The ",
+            { href: `${REPO_URL}/blob/main/CONTRIBUTING.md#ai-tools`, text: "contributing guide" },
+            " has the full rules.",
+          ],
+        },
+      ],
+    },
+    {
+      title: "More than a reskin",
+      lede: ["PoB Redux uses Path of Building's engine for its numbers. It adds these things of its own."],
+      items: [
+        {
+          term: "Features Path of Building does not have",
+          text: [
+            "Optimize lists what is wrong with a build and suggests a fix for each problem. It can also design rare items from the game's real mod pool. An optional AI assistant answers questions about your build and can change it. The MCP server lets other AI apps, such as Claude Code, do the same. One app covers both games, in nine languages, and runs on macOS and Linux without Wine.",
+          ],
+        },
+        {
+          term: "Faster scoring",
+          text: ["Node Power and other scans use all of your CPU cores at once, so they finish sooner. A test makes sure the results match a normal run on one core."],
+        },
+        {
+          term: "Data from the game files",
+          text: [
+            "Passive trees and their art come straight from the game files. I export them with ",
+            { href: "https://github.com/juddisjudd/ggpk-explorer", text: "ggpk-explorer" },
+            ", an open-source tool I wrote. The tree shows the game's art at full size.",
+          ],
+        },
+        {
+          term: "Fixes before Path of Building releases them",
+          text: [
+            "When I find a bug in Path of Building, I fix it in PoB Redux. I send the same fix to the Path of Building team. When their release includes it, I remove my copy. The ",
+            { href: `${REPO_URL}/tree/main/patches`, text: "list of current fixes" },
+            " is on GitHub.",
+          ],
+        },
+        {
+          term: "Work sent to Path of Building",
+          text: [
+            "I also send fixes and game data to Path of Building Community. Two examples are the Viscera data for 3.30.0c and a crash fix for Adonia's Ego. See all my changes for ",
+            { href: POB_PRS("PathOfBuilding"), text: "Path of Exile 1" },
+            " and ",
+            { href: POB_PRS("PathOfBuilding-PoE2"), text: "Path of Exile 2" },
+            ".",
+          ],
+        },
+      ],
+    },
+  ],
+};
 
 export interface Slide {
   id: string;
@@ -124,7 +252,9 @@ export const BUILD_FOLDERS = ["Documents/Path of Building (PoE2)/Builds", "Docum
 export const FAQ: { q: string; a: Rich[] }[] = [
   {
     q: "Are the numbers the same as Path of Building?",
-    a: ["Yes. PoB Redux runs Path of Building Community's own code, unchanged."],
+    a: [
+      "Yes. PoB Redux runs Path of Building Community's own calculation code. The only changes are bug fixes that Path of Building has not released yet.",
+    ],
   },
   {
     q: "Is it free?",

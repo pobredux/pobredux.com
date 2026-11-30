@@ -13,9 +13,12 @@ bun run preview    # serve dist/ as the server does, with serve.json and the 404
 
 ## Layout
 
-- `src/lib/content.ts` holds the copy: the features, the screenshot captions, install steps and the questions.
-  The FAQPage JSON-LD in `src/routes/+page.svelte` is built from the same `FAQ` list, so the page and the
-  structured data cannot drift. `src/lib/legal.ts` holds the privacy and code signing pages.
+- `src/lib/content.ts` holds the copy: the features, the screenshot captions, install steps, the FAQ page
+  (`FAQ_PAGE` for the AI use disclosure and what PoB Redux adds, `FAQ` for the questions) and the team page
+  (`TEAM_PAGE`, and `TEAM` for the people in `Team.svelte`). Team and contributor avatars load from GitHub, except
+  the lead's photo. The FAQPage JSON-LD in `src/routes/faq/+page.svelte` is built from the same `FAQ` list, so the
+  page and the structured data cannot drift. `src/lib/legal.ts` holds the privacy and code signing pages. All four
+  pages render through `TextPage.svelte`.
 - `src/lib/components/Hero.svelte` is the top of the page: the headline, three chapter lines, Download, and an app
   window that plays a scripted session. A drawn cursor moves and clicks while real captures of the app swap
   underneath, and the window zooms on the result of each step. The chapter lines double as controls: each one
@@ -37,8 +40,8 @@ bun run preview    # serve dist/ as the server does, with serve.json and the 404
   only System follows the operating system. A change
   runs in a view transition through the `#theme-dissolve` SVG filter, and switches instantly with reduced motion,
   without view transition support, or when the visible theme does not change.
-- `src/routes/404` prerenders with no JavaScript. `serve` answers unknown paths with it. `privacy` and
-  `code-signing` use the same header as the home page.
+- `src/routes/404` prerenders with no JavaScript. `serve` answers unknown paths with it. `faq`, `team`,
+  `privacy` and `code-signing` use the same header as the home page.
 - `html` reserves the scrollbar gutter (`scrollbar-gutter: stable`), so the header does not move between pages that
   scroll and pages that fit the window.
 
@@ -55,7 +58,9 @@ latest GitHub release. `serve.json` also sets the security and cache headers.
   PNG captures named `follow-1.png`, `theory-1.png` and so on. Capture them from the app at 1520 x 960 with a
   device scale of 2. If a frame changes, check the click points and zoom boxes in `src/lib/demo.ts`.
 - `bun scripts/crops.ts <folder>` writes the `row-*` detail crops; the crop boxes are in the script.
-- `bun scripts/og.ts` renders the Open Graph cards with Takumi: `static/assets/og.png` from `scripts/og-shot.jpg`, and `og-privacy.png` and `og-code-signing.png` from `src/lib/legal.ts`. All three use a halftone of `bw-divine.png`, like the hero background.
+- `static/assets/judd.webp` is the GitHub avatar (`github.com/juddisjudd.png`) at 320 px. Replace it by hand
+  when the avatar changes.
+- `bun scripts/og.ts` renders the Open Graph cards with Takumi: `static/assets/og.png` from `scripts/og-shot.jpg`, `og-faq.png` and `og-team.png` from `FAQ_PAGE` and `TEAM_PAGE` in `src/lib/content.ts`, and `og-privacy.png` and `og-code-signing.png` from `src/lib/legal.ts`. All five use a halftone of `bw-divine.png`, like the hero background.
 - `static/llms.txt` is a plain-text summary for AI search tools, and `static/sitemap.xml` lists the pages and
   screenshots. Update both when the features or the screenshots change.
 

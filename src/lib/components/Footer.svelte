@@ -29,7 +29,9 @@
     <div class="legal mono">
       <p>MIT licence. Calculations by <a class="link nowrap" href={POB_URL}>Path of Building Community</a>.</p>
       <p>Not affiliated with Grinding Gear Games.</p>
-      <nav aria-label="Policies">
+      <nav aria-label="Pages">
+        <a class="link" href="/faq">FAQ</a>
+        <a class="link" href="/team">Team</a>
         <a class="link" href="/code-signing">Code signing policy</a>
         <a class="link" href="/privacy">Privacy policy</a>
       </nav>
