@@ -4,7 +4,7 @@ export const PRIVACY: TextPage = {
   path: "privacy",
   title: "Privacy policy",
   description: "What PoB Redux sends over the network, to whom, and when. It sends no analytics, telemetry or crash reports.",
-  note: "Updated 19 November 2026",
+  note: "Updated 30 November 2026",
   lede: [
     "PoB Redux runs on your computer. It has no account of its own and sends no analytics, telemetry or crash reports. Your builds stay on your computer until you share one.",
   ],
@@ -39,7 +39,7 @@ export const PRIVACY: TextPage = {
         {
           term: "The assistant",
           text: [
-            "The assistant runs the AI app you choose, such as Claude Code, Codex, GitHub Copilot or Ollama. Your messages and the open build go to that app's provider, under your own account and that provider's privacy policy. Ollama runs on your computer. Antigravity needs a connector, which the app downloads from Google the first time you pick it. The assistant asks before it reads a website.",
+            "The assistant runs the AI app you choose, such as Claude Code, Codex, GitHub Copilot or Ollama. Your messages and the open build go to that app's provider, under your own account and that provider's privacy policy. Ollama runs on your computer. Up to version 0.7.5, the app downloads a connector from Google the first time you pick Antigravity. Later versions use Google's Antigravity CLI, which you install yourself. The assistant asks before it reads a website.",
           ],
         },
         {

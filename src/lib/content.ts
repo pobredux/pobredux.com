@@ -100,7 +100,7 @@ export const FAQ_PAGE: TextPage = {
         {
           term: "Features Path of Building does not have",
           text: [
-            "Optimize lists what is wrong with a build and suggests a fix for each problem. It can also design rare items from the game's real mod pool. An optional AI assistant answers questions about your build and can change it. The MCP server lets other AI apps, such as Claude Code, do the same. One app covers both games, in nine languages, and runs on macOS and Linux without Wine.",
+            "Optimize lists what is wrong with a build and suggests a fix for each problem. It can also design rare items from the game's real mod pool. An optional AI assistant answers questions about your build and can change it. The MCP server lets any MCP client do the same. One app covers both games, in nine languages, and runs on macOS and Linux without Wine.",
           ],
         },
         {
@@ -197,7 +197,7 @@ export const FEATURES: { title: string; body: string }[] = [
   { title: "Imports", body: "pobb.in, Maxroll, Mobalytics, poe.ninja and more." },
   { title: "PoE 1 and 2", body: "Switch games from the title bar." },
   { title: "Your layout", body: "Seven themes, PoE cursors, sections in any order." },
-  { title: "MCP server", body: "Claude Code or Cursor can edit the open build." },
+  { title: "MCP server", body: "Any MCP client can read and edit the open build." },
   { title: "Windows, macOS, Linux", body: "No Wine needed." },
   { title: "Free", body: "MIT licence. No account." },
 ];
