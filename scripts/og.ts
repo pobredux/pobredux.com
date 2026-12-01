@@ -3,6 +3,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { render } from "takumi-js";
 import { FAQ_PAGE, TEAM_PAGE, type TextPage } from "../src/lib/content.ts";
+import { IMPORT_GUIDE, LINUX_GUIDE, MAC_GUIDE } from "../src/lib/guides.ts";
 import { CODE_SIGNING, PRIVACY } from "../src/lib/legal.ts";
 
 const root = join(import.meta.dir, "..");
@@ -98,6 +99,9 @@ const cards: [string, string][] = [
   [`og-${CODE_SIGNING.path}.png`, text(CODE_SIGNING)],
   [`og-${FAQ_PAGE.path}.png`, text(FAQ_PAGE)],
   [`og-${TEAM_PAGE.path}.png`, text(TEAM_PAGE)],
+  [`og-${MAC_GUIDE.path}.png`, text(MAC_GUIDE)],
+  [`og-${LINUX_GUIDE.path}.png`, text(LINUX_GUIDE)],
+  [`og-${IMPORT_GUIDE.path}.png`, text(IMPORT_GUIDE)],
 ];
 
 for (const [name, html] of cards) {

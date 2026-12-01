@@ -34,7 +34,7 @@
           id="install-tab-{o}"
           data-os={o}
           aria-selected={os === o}
-          aria-controls="install-panel"
+          aria-controls="install-panel-{o}"
           tabindex={os === o ? 0 : -1}
           onclick={() => (os = o)}
           {onkeydown}
@@ -46,26 +46,32 @@
     </div>
   </div>
 
-  <div class="panel" id="install-panel" role="tabpanel" aria-labelledby="install-tab-{os}">
-    {#if os === "linux"}
-      <dl class="pkgs">
-        {#each LINUX_PACKAGES as p (p.distro)}
-          <dt>{p.distro}</dt>
-          <dd><RichText parts={p.how} /></dd>
-        {/each}
-      </dl>
-      {#each LINUX_NOTES as n, i (i)}
-        <p class="note"><RichText parts={n} /></p>
-      {/each}
-    {:else if INSTALL_STEPS[os].length === 1}
-      <p><RichText parts={INSTALL_STEPS[os][0]} /></p>
-    {:else}
-      <ol class="steps">
-        {#each INSTALL_STEPS[os] as s, i (i)}
-          <li><RichText parts={s} /></li>
-        {/each}
-      </ol>
-    {/if}
+  <div class="panels">
+    {#each ORDER as o (o)}
+      <div class="panel" id="install-panel-{o}" role="tabpanel" aria-labelledby="install-tab-{o}" hidden={os !== o}>
+        {#if o === "linux"}
+          <dl class="pkgs">
+            {#each LINUX_PACKAGES as p (p.distro)}
+              <dt>{p.distro}</dt>
+              <dd><RichText parts={p.how} /></dd>
+            {/each}
+          </dl>
+          {#each LINUX_NOTES as n, i (i)}
+            <p class="note"><RichText parts={n} /></p>
+          {/each}
+          <p class="note"><a class="link" href="/linux">Full Linux guide</a></p>
+        {:else if INSTALL_STEPS[o].length === 1}
+          <p><RichText parts={INSTALL_STEPS[o][0]} /></p>
+        {:else}
+          <ol class="steps">
+            {#each INSTALL_STEPS[o] as s, i (i)}
+              <li><RichText parts={s} /></li>
+            {/each}
+          </ol>
+          <p class="note"><a class="link" href="/mac">Full macOS guide</a></p>
+        {/if}
+      </div>
+    {/each}
     <p class="builds">
       Builds stay in Path of Building's folders: <code>{BUILD_FOLDERS[0]}</code> and <code>{BUILD_FOLDERS[1]}</code>.
     </p>
@@ -123,12 +129,20 @@
     color: var(--fg-0);
   }
 
-  .panel {
+  .panels {
     display: flex;
     flex-direction: column;
     gap: 16px;
     padding-top: 6px;
     color: var(--fg-1);
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .panel[hidden] {
+    display: none;
   }
   .steps {
     display: flex;

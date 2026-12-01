@@ -30,6 +30,9 @@
       <p>MIT licence. Calculations by <a class="link nowrap" href={POB_URL}>Path of Building Community</a>.</p>
       <p>Not affiliated with Grinding Gear Games.</p>
       <nav aria-label="Pages">
+        <a class="link" href="/mac">Mac</a>
+        <a class="link" href="/linux">Linux</a>
+        <a class="link" href="/import">Import guide</a>
         <a class="link" href="/faq">FAQ</a>
         <a class="link" href="/team">Team</a>
         <a class="link" href="/code-signing">Code signing policy</a>

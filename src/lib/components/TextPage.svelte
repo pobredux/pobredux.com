@@ -9,6 +9,16 @@
   let { page, children }: { page: TextPage; children?: Snippet } = $props();
 
   const slug = (title: string) => `${page.path}-${title.toLowerCase().replace(/\W+/g, "-")}`;
+  const BREADCRUMB = $derived(
+    `<script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "PoB Redux", item: "https://pobredux.com/" },
+        { "@type": "ListItem", position: 2, name: page.title, item: `https://pobredux.com/${page.path}` },
+      ],
+    }).replace(/</g, "\\u003c")}<` + `/script>`,
+  );
 </script>
 
 <Seo
@@ -18,6 +28,10 @@
   image="assets/og-{page.path}.png"
   imageAlt="PoB Redux {page.title.toLowerCase()}"
 />
+
+<svelte:head>
+  {@html BREADCRUMB}
+</svelte:head>
 
 <Header />
 

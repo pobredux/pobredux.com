@@ -3,6 +3,9 @@
 > A desktop build planner for Path of Exile 1 and 2, with a new interface for Path of Building. It runs Path of Building Community's own calculation engine, so every number matches PoB. The only changes to that engine are bug fixes that Path of Building has not released yet. Free and open source under the MIT licence, for Windows, macOS (Apple Silicon) and Linux (x86_64 and ARM64).
 
 - Website and downloads: https://pobredux.com/
+- Path of Building on Mac: https://pobredux.com/mac
+- Path of Building on Linux: https://pobredux.com/linux
+- Build import guide: https://pobredux.com/import
 - FAQ, AI use disclosure and what PoB Redux adds to Path of Building: https://pobredux.com/faq
 - Team and contributors: https://pobredux.com/team
 - Source code and releases: https://github.com/pobredux/pob-redux

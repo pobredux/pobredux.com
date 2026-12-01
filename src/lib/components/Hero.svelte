@@ -8,7 +8,11 @@
   import { release } from "#lib/release.svelte.js";
   import { theme } from "#lib/theme.svelte.js";
 
-  let { past = $bindable(false) }: { past?: boolean } = $props();
+  let {
+    past = $bindable(false),
+    viewing = $bindable(false),
+    viewIndex = $bindable(0),
+  }: { past?: boolean; viewing?: boolean; viewIndex?: number } = $props();
 
   const SIZES = "(min-width: 1080px) calc((100vw - 460px) * 1.5), 150vw";
   const pct = (n: number) => `${n.toFixed(3)}%`;
@@ -20,8 +24,6 @@
   let started = $state(false);
   let seen = $state(false);
   let hidden = $state(false);
-  let viewing = $state(false);
-  let viewIndex = $state(0);
   let load = $state(false);
   let ready = $state<Record<string, boolean>>({});
   let stage: HTMLElement;
@@ -127,7 +129,10 @@
 <svelte:document onvisibilitychange={() => (hidden = document.hidden)} />
 
 <section class="hero" aria-labelledby="hero-title">
-  <h1 id="hero-title">Path of Building, built for modern times.</h1>
+  <div class="title">
+    <p class="eyebrow mono">Path of Exile 1 &amp; 2 · Windows, macOS, Linux</p>
+    <h1 id="hero-title">Path of Building, built for modern times.</h1>
+  </div>
 
   <ol class="chapters">
     {#each CHAPTERS as c, i (c.id)}
@@ -165,7 +170,7 @@
             src={load || i === 0 ? src.src : undefined}
             srcset={load || i === 0 ? src.srcset : undefined}
             sizes={SIZES}
-            alt=""
+            alt={i === 0 ? CHAPTERS[0].alt : ""}
             width="1520"
             height="960"
             fetchpriority={i === 0 ? "high" : "auto"}
@@ -216,8 +221,17 @@
     padding: 48px var(--gutter) 16px;
   }
 
-  h1 {
+  .title {
     grid-area: title;
+  }
+  .eyebrow {
+    margin-bottom: 12px;
+    color: var(--fg-2);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  h1 {
     max-width: 14ch;
     font-size: clamp(36px, 8vw, 52px);
     font-weight: 500;

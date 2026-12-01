@@ -8,17 +8,15 @@
   import Hero from "#lib/components/Hero.svelte";
   import Install from "#lib/components/Install.svelte";
   import Seo from "#lib/components/Seo.svelte";
-  import { FEATURES, REPO_URL, SLIDES } from "#lib/content.js";
+  import { DISCORD_URL, FEATURES, REPO_URL, SLIDES } from "#lib/content.js";
   import { FRAMES, frameSrc } from "#lib/demo.js";
   import { LATEST_URL, release } from "#lib/release.svelte.js";
 
   const SITE = "https://pobredux.com/";
-  const TITLE =
-    "PoB Redux · Path of Building for PoE 1 & 2 on Mac, Linux and Windows";
+  const TITLE = "PoB Redux · Path of Building for PoE 1 & 2 (Win, Mac, Linux)";
   const DESCRIPTION =
-    "Plan and theorycraft Path of Exile 1 and 2 builds on Windows, Mac and Linux. PoB Redux runs Path of Building's own engine, so every number matches. Free and open source.";
-  const OG_DESCRIPTION =
-    "Path of Building, built for modern times. Path of Exile 1 and 2 on Windows, macOS and Linux.";
+    "Plan Path of Exile 1 and 2 builds on Windows, macOS and Linux. Runs Path of Building's own engine so every number matches. Free and open source.";
+  const OG_DESCRIPTION = "Path of Building, built for modern times. Path of Exile 1 and 2 on Windows, macOS and Linux.";
   const FIRST = frameSrc(FRAMES[0]);
 
   const jsonLd = JSON.stringify({
@@ -37,6 +35,8 @@
         operatingSystem: "Windows, Linux, macOS",
         featureList: FEATURES.map((f) => `${f.title}: ${f.body}`),
         downloadUrl: LATEST_URL,
+        releaseNotes: `${REPO_URL}/releases`,
+        softwareHelp: { "@type": "CreativeWork", url: `${SITE}faq` },
         screenshot: SLIDES.map((s) => `${SITE}assets/shots/${s.id}.webp`),
         inLanguage: ["en", "de", "es", "fr", "ja", "ko", "pt-BR", "ru", "th"],
         isAccessibleForFree: true,
@@ -47,7 +47,7 @@
           name: "Judd",
           url: "https://github.com/juddisjudd",
         },
-        sameAs: [REPO_URL],
+        sameAs: [REPO_URL, DISCORD_URL],
       },
       {
         "@type": "WebSite",
@@ -68,6 +68,8 @@
   ].join("");
 
   let past = $state(false);
+  let viewing = $state(false);
+  let viewIndex = $state(0);
 
   onMount(() => release.load());
 </script>
@@ -104,8 +106,13 @@
 <Header download={past} />
 
 <main id="main">
-  <Hero bind:past />
-  <Features />
+  <Hero bind:past bind:viewing bind:viewIndex />
+  <Features
+    onview={(i) => {
+      viewIndex = i;
+      viewing = true;
+    }}
+  />
   <Install />
 </main>
 
