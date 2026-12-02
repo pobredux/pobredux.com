@@ -4,7 +4,7 @@ export const PRIVACY: TextPage = {
   path: "privacy",
   title: "Privacy policy",
   description: "What PoB Redux sends over the network, to whom, and when. It sends no analytics, telemetry or crash reports.",
-  note: "Updated 30 November 2026",
+  updated: "Updated 30 November 2026",
   lede: [
     "PoB Redux runs on your computer. It has no account of its own and sends no analytics, telemetry or crash reports. Your builds stay on your computer until you share one.",
   ],
@@ -33,13 +33,13 @@ export const PRIVACY: TextPage = {
         {
           term: "Signing in with Path of Exile",
           text: [
-            "The app talks to pathofexile.com to list and import your characters and to run trade searches. Your system's credential store keeps the sign-in token, and the app sends it only to pathofexile.com.",
+            "The app talks to pathofexile.com to list and import your characters and to run trade searches. Your system’s credential store keeps the sign-in token, and the app sends it only to pathofexile.com.",
           ],
         },
         {
           term: "The assistant",
           text: [
-            "The assistant runs the AI app you choose, such as Claude Code, Codex, GitHub Copilot or Ollama. Your messages and the open build go to that app's provider, under your own account and that provider's privacy policy. Ollama runs on your computer. Up to version 0.7.5, the app downloads a connector from Google the first time you pick Antigravity. Later versions use Google's Antigravity CLI, which you install yourself. The assistant asks before it reads a website.",
+            "The assistant runs the AI app you choose, such as Claude Code, Codex, GitHub Copilot or Ollama. Your messages and the open build go to that app’s provider, under your own account and that provider’s privacy policy. Ollama runs on your computer. Up to version 0.7.5, the app downloads a connector from Google the first time you pick Antigravity. Later versions use Google’s Antigravity CLI, which you install yourself. The assistant asks before it reads a website.",
           ],
         },
         {
@@ -69,7 +69,6 @@ export const CODE_SIGNING: TextPage = {
   path: "code-signing",
   title: "Code signing policy",
   description: "How PoB Redux signs its Windows releases: free code signing by SignPath.io, certificate by SignPath Foundation.",
-  note: "Windows releases",
   lede: [
     "Free code signing provided by ",
     { href: "https://about.signpath.io/", text: "SignPath.io" },
@@ -84,7 +83,7 @@ export const CODE_SIGNING: TextPage = {
         {
           term: "What is signed",
           text: [
-            "The Windows installer and the PoB Redux program it installs. We sign only files built from this project's own source code. Releases made before signing began are not signed.",
+            "The Windows installer and the PoB Redux program it installs. We sign only files built from this project’s own source code. Releases made before signing began are not signed.",
           ],
         },
         {

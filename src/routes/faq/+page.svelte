@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Faq from "#lib/components/Faq.svelte";
   import TextPage from "#lib/components/TextPage.svelte";
   import { FAQ, FAQ_PAGE, plain } from "#lib/content.js";
 
@@ -21,6 +20,4 @@
   {@html JSON_LD}
 </svelte:head>
 
-<TextPage page={FAQ_PAGE}>
-  <Faq />
-</TextPage>
+<TextPage page={FAQ_PAGE} cta />

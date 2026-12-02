@@ -1,14 +1,19 @@
 <script lang="ts">
   import Footer from "./Footer.svelte";
   import Header from "./Header.svelte";
+  import Icon from "./Icon.svelte";
   import RichText from "./RichText.svelte";
   import Seo from "./Seo.svelte";
   import type { Snippet } from "svelte";
   import type { TextPage } from "#lib/content.js";
 
-  let { page, children }: { page: TextPage; children?: Snippet } = $props();
+  let { page, children, cta = false }: { page: TextPage; children?: Snippet; cta?: boolean } = $props();
 
-  const slug = (title: string) => `${page.path}-${title.toLowerCase().replace(/\W+/g, "-")}`;
+  const slug = (title: string) =>
+    `${page.path}-${title
+      .toLowerCase()
+      .replace(/\W+/g, "-")
+      .replace(/^-|-$/g, "")}`;
   const BREADCRUMB = $derived(
     `<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org",
@@ -33,17 +38,30 @@
   {@html BREADCRUMB}
 </svelte:head>
 
-<Header />
+<a class="skip" href="#main">Skip to content</a>
 
-<main class="text wrap">
-  <p class="note">{page.note}</p>
+<Header download />
+
+<main id="main" class="text wrap">
   <h1>{page.title}</h1>
   {#if page.lede}
     <p class="lede"><RichText parts={page.lede} /></p>
   {/if}
+  {#if page.updated}
+    <p class="updated">{page.updated}</p>
+  {/if}
+  {#if page.sections.length >= 3}
+    <nav class="toc" aria-label="On this page">
+      {#each page.sections as s (s.title)}
+        <a class="link" href="#{slug(s.title)}">{s.title}</a>
+      {/each}
+    </nav>
+  {/if}
+
+  {@render children?.()}
 
   {#each page.sections as s (s.title)}
-    <section aria-labelledby={slug(s.title)}>
+    <section class="doc-section" aria-labelledby={slug(s.title)}>
       <h2 id={slug(s.title)}>{s.title}</h2>
       <div>
         {#if s.lede}
@@ -51,7 +69,7 @@
         {/if}
         <dl>
           {#each s.items as item (item.term)}
-            <dt>{item.term}</dt>
+            <dt id={slug(item.term)}>{item.term}</dt>
             <dd><RichText parts={item.text} /></dd>
           {/each}
         </dl>
@@ -59,7 +77,11 @@
     </section>
   {/each}
 
-  {@render children?.()}
+  {#if cta}
+    <p class="next">
+      <a class="btn primary lg" href="/#download"><Icon name="download" />Download PoB Redux</a>
+    </p>
+  {/if}
 </main>
 
 <Footer />
@@ -69,37 +91,34 @@
     padding-top: 96px;
     padding-bottom: 120px;
   }
-  .note {
-    color: var(--fg-2);
-    font-size: var(--fs-md);
-  }
   h1 {
-    margin-top: 10px;
     font-size: clamp(32px, 4.4vw, 48px);
     font-weight: 500;
     line-height: 1.08;
     letter-spacing: -0.03em;
   }
   .lede {
-    max-width: 960px;
+    max-width: 36em;
     margin-top: 16px;
     color: var(--fg-1);
     font-size: var(--fs-lead);
   }
-  section {
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    gap: 16px 56px;
-    margin-top: 72px;
+  .updated {
+    margin-top: 12px;
+    color: var(--fg-2);
+    font-size: var(--fs-md);
   }
-  h2 {
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-top: 28px;
+    font-size: var(--fs-md);
   }
   .intro {
+    max-width: 36em;
     margin-bottom: 24px;
-    color: var(--fg-0);
+    color: var(--fg-1);
     font-size: var(--fs-lead);
     line-height: 1.5;
   }
@@ -117,15 +136,19 @@
     padding-bottom: 16px;
     border-bottom: 1px solid var(--line-0);
     color: var(--fg-1);
+    text-wrap: pretty;
+  }
+  dt,
+  dd {
+    padding-right: max(0px, calc(100% - 36em));
+  }
+  .next {
+    margin-top: 72px;
   }
 
   @media (max-width: 860px) {
     .text {
       padding-top: 64px;
-    }
-    section {
-      grid-template-columns: 1fr;
-      margin-top: 48px;
     }
   }
 </style>

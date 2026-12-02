@@ -12,9 +12,11 @@
     past = $bindable(false),
     viewing = $bindable(false),
     viewIndex = $bindable(0),
-  }: { past?: boolean; viewing?: boolean; viewIndex?: number } = $props();
+    paused = $bindable(false),
+  }: { past?: boolean; viewing?: boolean; viewIndex?: number; paused?: boolean } = $props();
 
   const SIZES = "(min-width: 1080px) calc((100vw - 460px) * 1.5), 150vw";
+  const NARROW_ZOOM = 1.6;
   const pct = (n: number) => `${n.toFixed(3)}%`;
 
   let chapter = $state(0);
@@ -26,6 +28,7 @@
   let hidden = $state(false);
   let load = $state(false);
   let ready = $state<Record<string, boolean>>({});
+  let narrow = $state(false);
   let stage: HTMLElement;
   let get: HTMLElement;
 
@@ -36,7 +39,7 @@
   const shot = $derived(live ? at(tl, t) : null);
   const frame = $derived(shot?.frame ?? CHAPTERS[chapter].still);
   const prev = $derived(shot?.prev ?? null);
-  const cam = $derived(shot?.cam ?? { s: 1, x: 0, y: 0 });
+  const cam = $derived(zoomed(shot?.cam ?? { s: 1, x: 0, y: 0 }));
   const down = $derived(live && isDown(tl, t));
   const running = $derived(live && playing && seen && !hidden && !viewing);
 
@@ -46,6 +49,13 @@
   });
   const pointer = $derived(shot ? place(shot.pos) : null);
   const ripple = $derived(shot?.pressAt ? place(shot.pressAt) : null);
+
+  function zoomed(c: { s: number; x: number; y: number }) {
+    if (!narrow) return c;
+    const s = c.s * NARROW_ZOOM;
+    const clamp = (n: number) => Math.min(0, Math.max(100 - 100 * s, n));
+    return { s, x: clamp(50 - ((50 - c.x) / c.s) * s), y: clamp(50 - ((50 - c.y) / c.s) * s) };
+  }
 
   function progress(i: number) {
     if (!live) return 0;
@@ -101,9 +111,17 @@
     }
   });
 
+  $effect(() => {
+    paused = !playing;
+  });
+
   onMount(() => {
     theme.init();
     reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const small = matchMedia("(max-width: 600px)");
+    const fit = () => (narrow = small.matches);
+    fit();
+    small.addEventListener("change", fit);
     hidden = document.hidden;
     for (const img of stage.querySelectorAll<HTMLImageElement>("img[data-frame]")) {
       if (img.complete && img.naturalWidth) ready[frameKey(img.dataset.frame!)] = true;
@@ -119,6 +137,7 @@
     else addEventListener("load", start, { once: true });
 
     return () => {
+      small.removeEventListener("change", fit);
       seeing.disconnect();
       passing.disconnect();
       removeEventListener("load", start);
@@ -129,12 +148,12 @@
 <svelte:document onvisibilitychange={() => (hidden = document.hidden)} />
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="title">
-    <p class="eyebrow mono">Path of Exile 1 &amp; 2 · Windows, macOS, Linux</p>
-    <h1 id="hero-title">Path of Building, built for modern times.</h1>
+  <div class="title" data-backdrop-text>
+    <h1 id="hero-title">Plan builds with Path of Building’s own engine.</h1>
+    <p class="lede">A new app for Path of Exile 1 and 2 on Windows, macOS and Linux. It opens the builds you already saved in PoB.</p>
   </div>
 
-  <ol class="chapters">
+  <ol class="chapters" data-backdrop-text="wide">
     {#each CHAPTERS as c, i (c.id)}
       <li style:--p={progress(i)} class:done={live && i < chapter}>
         <button type="button" aria-current={i === chapter ? "step" : undefined} onclick={() => seek(i)}>
@@ -145,15 +164,14 @@
     {/each}
     <li class="more">
       <span class="node" aria-hidden="true"></span>
-      &amp; more!
+      <a href="#features">See every feature</a>
     </li>
   </ol>
 
-  <div class="get" id="download" bind:this={get}>
+  <div class="get" id="download" bind:this={get} data-backdrop-text>
     <Download />
-    <a class="ver mono" class:ready={release.tag !== null} href={release.url}>
-      <span class="dot" aria-hidden="true"></span>{release.tag ?? "Latest"}
-      {#if release.date}<span class="date">{release.date}</span>{/if}
+    <a class="ver" class:ready={release.tag !== null} href={release.url}>
+      <span class="mono">{release.tag ?? "Latest"}</span>{#if release.date}, released {release.date}{/if}
     </a>
   </div>
 
@@ -210,8 +228,6 @@
 
 <style>
   .hero {
-    --cobalt: #457cfd;
-
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "title" "get" "stage" "chapters";
@@ -224,19 +240,19 @@
   .title {
     grid-area: title;
   }
-  .eyebrow {
-    margin-bottom: 12px;
-    color: var(--fg-2);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
   h1 {
     max-width: 14ch;
     font-size: clamp(36px, 8vw, 52px);
     font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.04em;
+  }
+  .lede {
+    max-width: 36ch;
+    margin-top: 18px;
+    color: var(--fg-1);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
   }
 
   .chapters {
@@ -262,19 +278,28 @@
     background: var(--line-2);
   }
   .chapters li::after {
-    background: var(--cobalt);
+    background: var(--brand);
     transform: scaleY(var(--p));
     transform-origin: top;
   }
   .more {
     padding: 2px 0 0 26px;
-    color: var(--fg-3);
+    color: var(--fg-2);
     font-size: 17px;
     line-height: 1.35;
     letter-spacing: -0.01em;
   }
   .more .node {
     border-style: dashed;
+  }
+  .more a {
+    text-decoration: underline;
+    text-decoration-color: var(--line-2);
+    text-underline-offset: 3px;
+  }
+  .more a:hover {
+    color: var(--fg-0);
+    text-decoration-color: var(--fg-2);
   }
   .chapters button {
     appearance: none;
@@ -330,11 +355,11 @@
   }
   .done .node,
   [aria-current="step"] .node {
-    border-color: var(--cobalt);
-    background: var(--cobalt);
+    border-color: var(--brand);
+    background: var(--brand);
   }
   [aria-current="step"] .node {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cobalt) 25%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
   }
 
   .get {
@@ -345,28 +370,18 @@
     gap: 14px;
   }
   .ver {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--fg-1);
-    font-size: var(--fs-xs);
+    color: var(--fg-2);
+    font-size: var(--fs-md);
     visibility: hidden;
+  }
+  .ver .mono {
+    color: var(--fg-1);
   }
   .ver.ready {
     visibility: visible;
   }
   .ver:hover {
     color: var(--fg-0);
-  }
-  .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ok);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent);
-  }
-  .date {
-    color: var(--fg-2);
   }
 
   .stage {
@@ -497,7 +512,7 @@
 
   @media (min-width: 1080px) {
     .hero {
-      grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+      grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
       grid-template-rows: 1fr auto auto auto 1fr;
       grid-template-areas: ". stage" "title stage" "chapters stage" "get stage" ". stage";
       gap: 0 clamp(40px, 4.5vw, 80px);
@@ -506,7 +521,7 @@
     }
     h1 {
       max-width: none;
-      font-size: clamp(40px, 3.6vw, 56px);
+      font-size: clamp(40px, 3.1vw, 52px);
     }
     .chapters {
       margin: 40px 0 44px;

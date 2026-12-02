@@ -14,30 +14,40 @@ const logo = await dataUrl("static/assets/logo.png", "image/png");
 const shot = await dataUrl("scripts/og-shot.jpg", "image/jpeg");
 const mono = await bytes("static/assets/fonts/geist-mono-latin-wght-normal.woff2");
 
-// Same mapping as the dot field in Backdrop.svelte: brighter statue pixels get bigger dots.
-async function halftone(size: number, cells: number) {
-  const { data } = await sharp(join(root, "static/assets/bw-divine.png"))
-    .resize(cells, cells, { kernel: "lanczos3" })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const step = size / cells;
+// Same mapping and sizing as the dot field in Backdrop.svelte: the tree's hollow sits on the text, dimmed under it.
+async function field(cx: number, cy: number, avoid: [number, number, number, number]) {
+  const W = 1200;
+  const H = 630;
+  const step = 6;
+  const n = Math.round((H * 2.4) / step);
+  const data = await sharp(join(root, "static/assets/tree.webp")).resize(n, n, { kernel: "lanczos3" }).greyscale().raw().toBuffer();
+  const smooth = (a: number, b: number, x: number) => {
+    const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
   let dots = "";
-  for (let y = 0; y < cells; y++) {
-    for (let x = 0; x < cells; x++) {
-      const i = (y * cells + x) * 4;
-      const l = ((0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255) * (data[i + 3] / 255);
-      const t = Math.min(1, Math.max(0, (l - 0.1) / 0.75));
-      const r = 0.45 * step * t * t * (3 - 2 * t);
-      if (r > 0.4) dots += `<circle cx="${((x + 0.5) * step).toFixed(1)}" cy="${((y + 0.5) * step).toFixed(1)}" r="${r.toFixed(2)}"/>`;
+  for (let y = 0; y < H / step; y++) {
+    for (let x = 0; x < W / step; x++) {
+      const px = (x + 0.5) * step;
+      const py = (y + 0.5) * step;
+      const tx = Math.floor((px - cx) / step + n / 2);
+      const ty = Math.floor((py - cy) / step + n / 2);
+      if (tx < 0 || ty < 0 || tx >= n || ty >= n) continue;
+      const inside =
+        smooth(avoid[0] - 48, avoid[0], px) * smooth(avoid[1] - 48, avoid[1], py) *
+        (1 - smooth(avoid[2], avoid[2] + 48, px)) * (1 - smooth(avoid[3], avoid[3] + 48, py));
+      const t = smooth(0.08, 0.7, data[ty * n + tx] / 255) * (1 - 0.6 * inside);
+      const r = 0.45 * step * t;
+      if (r > 0.4) dots += `<circle cx="${px}" cy="${py}" r="${r.toFixed(2)}"/>`;
     }
   }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><g fill="#a9b0c8">${dots}</g></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><g fill="#a9b0c8">${dots}</g></svg>`;
   const png = await sharp(Buffer.from(svg)).png().toBuffer();
   return `data:image/png;base64,${png.toString("base64")}`;
 }
 
-const face = await halftone(720, 96);
+const homeTree = await field(324, 315, [48, 40, 600, 590]);
+const textTree = await field(364, 315, [48, 40, 680, 590]);
 
 const brand = `
   <div style="display:flex;align-items:center;gap:12px">
@@ -49,30 +59,19 @@ const brand = `
     </div>
   </div>`;
 
-const glow = "background-image:radial-gradient(circle at 22% 38%, #141b38 0%, #0b0b0c 62%)";
-const pill = "display:flex;align-items:center;height:28px;padding:0 12px;border:1px solid #27272d;border-radius:4px;background:#151518;color:#b9b9c1";
-const site = (path = "") => `
-  <div style="display:flex;align-items:center;gap:8px">
-    <div style="width:6px;height:6px;border-radius:3px;background:#67d38a"></div>
-    <span>pobredux.com${path ? `/${path}` : ""}</span>
-  </div>`;
+const glow = "background-image:radial-gradient(circle at 70% 45%, #131624 0%, #0b0b0c 60%)";
+const site = (path = "") => `<span>pobredux.com${path ? `/${path}` : ""}</span>`;
 
 const home = `
 <div style="display:flex;width:100%;height:100%;background:#0b0b0c;${glow};position:relative;overflow:hidden;font-family:Geist">
-  <img src="${face}" width="720" height="720" style="position:absolute;left:-150px;top:-40px;opacity:0.2" />
+  <img src="${homeTree}" width="1200" height="630" style="position:absolute;left:0;top:0;opacity:0.55" />
   <div style="display:flex;flex-direction:column;justify-content:space-between;width:600px;height:100%;padding:56px 0 56px 64px">
     ${brand}
     <div style="display:flex;flex-direction:column;gap:20px;width:520px">
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;color:#80808a">PATH OF EXILE 1 &amp; 2 BUILD PLANNER</div>
-      <div style="font-size:58px;font-weight:500;letter-spacing:-0.02em;line-height:1.04;color:#f2f2f4">Path of Building, built for modern times.</div>
-      <div style="font-size:22px;line-height:1.4;color:#b9b9c1">Runs Path of Building Community's own engine, so every number matches.</div>
+      <div style="font-size:56px;font-weight:500;letter-spacing:-0.02em;line-height:1.04;color:#f2f2f4">Plan builds with Path of Building’s own engine.</div>
+      <div style="font-size:22px;line-height:1.4;color:#b9b9c1">A new app for Path of Exile 1 and 2 on Windows, macOS and Linux.</div>
     </div>
-    <div style="display:flex;align-items:center;gap:10px;font-family:'Geist Mono';font-size:14px;color:#80808a">
-      <div style="${pill}">Windows</div>
-      <div style="${pill}">Linux</div>
-      <div style="${pill}">macOS</div>
-      <div style="display:flex;margin-left:14px">${site()}</div>
-    </div>
+    <div style="display:flex;font-family:'Geist Mono';font-size:14px;color:#80808a">${site()}</div>
   </div>
   <div style="position:absolute;left:664px;top:72px;width:760px;height:600px;border:1px solid #27272d;border-radius:6px;overflow:hidden;background:#0b0b0c;display:flex">
     <img src="${shot}" width="1050" height="683" />
@@ -81,11 +80,10 @@ const home = `
 
 const text = (page: TextPage) => `
 <div style="display:flex;width:100%;height:100%;background:#0b0b0c;${glow};position:relative;overflow:hidden;font-family:Geist">
-  <img src="${face}" width="720" height="720" style="position:absolute;left:560px;top:-45px;opacity:0.45" />
+  <img src="${textTree}" width="1200" height="630" style="position:absolute;left:0;top:0;opacity:0.55" />
   <div style="display:flex;flex-direction:column;justify-content:space-between;width:680px;height:100%;padding:56px 0 56px 64px">
     ${brand}
     <div style="display:flex;flex-direction:column;gap:20px;width:600px">
-      <div style="font-size:12px;font-weight:600;letter-spacing:0.14em;color:#80808a">${page.note.toUpperCase()}</div>
       <div style="font-size:64px;font-weight:500;letter-spacing:-0.025em;line-height:1.04;color:#f2f2f4">${page.title}</div>
       <div style="font-size:22px;line-height:1.4;color:#b9b9c1">${page.description}</div>
     </div>

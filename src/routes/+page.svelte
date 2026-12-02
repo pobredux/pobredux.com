@@ -1,22 +1,22 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Backdrop from "#lib/components/Backdrop.svelte";
-  import DissolveFilter from "#lib/components/DissolveFilter.svelte";
   import Features from "#lib/components/Features.svelte";
   import Footer from "#lib/components/Footer.svelte";
   import Header from "#lib/components/Header.svelte";
   import Hero from "#lib/components/Hero.svelte";
   import Install from "#lib/components/Install.svelte";
+  import Proof from "#lib/components/Proof.svelte";
   import Seo from "#lib/components/Seo.svelte";
-  import { DISCORD_URL, FEATURES, REPO_URL, SLIDES } from "#lib/content.js";
+  import { DISCORD_URL, FEATURES, HIGHLIGHTS, REPO_URL, SLIDES } from "#lib/content.js";
   import { FRAMES, frameSrc } from "#lib/demo.js";
   import { LATEST_URL, release } from "#lib/release.svelte.js";
 
   const SITE = "https://pobredux.com/";
   const TITLE = "PoB Redux · Path of Building for PoE 1 & 2 (Win, Mac, Linux)";
   const DESCRIPTION =
-    "Plan Path of Exile 1 and 2 builds on Windows, macOS and Linux. Runs Path of Building's own engine so every number matches. Free and open source.";
-  const OG_DESCRIPTION = "Path of Building, built for modern times. Path of Exile 1 and 2 on Windows, macOS and Linux.";
+    "Plan Path of Exile 1 and 2 builds on Windows, macOS and Linux. Runs Path of Building’s own engine so every number matches. Free and open source.";
+  const OG_DESCRIPTION = "Plan builds with Path of Building’s own engine. Path of Exile 1 and 2 on Windows, macOS and Linux.";
   const FIRST = frameSrc(FRAMES[0]);
 
   const jsonLd = JSON.stringify({
@@ -29,11 +29,11 @@
         url: SITE,
         image: `${SITE}assets/og.png`,
         description:
-          "A desktop build planner for Path of Exile 1 and 2, with a new interface for Path of Building. It runs Path of Building Community's own calculation engine, so every number matches PoB.",
+          "A desktop build planner for Path of Exile 1 and 2, with a new interface for Path of Building. It runs Path of Building Community’s own calculation engine, so every number matches PoB.",
         applicationCategory: "GameApplication",
         applicationSubCategory: "Build planner",
         operatingSystem: "Windows, Linux, macOS",
-        featureList: FEATURES.map((f) => `${f.title}: ${f.body}`),
+        featureList: [...HIGHLIGHTS, ...FEATURES].map((f) => `${f.title}: ${f.body}`),
         downloadUrl: LATEST_URL,
         releaseNotes: `${REPO_URL}/releases`,
         softwareHelp: { "@type": "CreativeWork", url: `${SITE}faq` },
@@ -70,6 +70,7 @@
   let past = $state(false);
   let viewing = $state(false);
   let viewIndex = $state(0);
+  let paused = $state(false);
 
   onMount(() => release.load());
 </script>
@@ -78,7 +79,7 @@
   title={TITLE}
   description={DESCRIPTION}
   image="assets/og.png"
-  imageAlt="PoB Redux: Path of Building, built for modern times"
+  imageAlt="PoB Redux: plan builds with Path of Building’s own engine"
   ogTitle="PoB Redux"
   ogDescription={OG_DESCRIPTION}
 />
@@ -101,12 +102,13 @@
   {@html UMAMI}
 </svelte:head>
 
-<Backdrop />
+<Backdrop {paused} />
 <a class="skip" href="#main">Skip to content</a>
 <Header download={past} />
 
 <main id="main">
-  <Hero bind:past bind:viewing bind:viewIndex />
+  <Hero bind:past bind:viewing bind:viewIndex bind:paused />
+  <Proof />
   <Features
     onview={(i) => {
       viewIndex = i;
@@ -117,7 +119,6 @@
 </main>
 
 <Footer />
-<DissolveFilter />
 
 <style>
   main {

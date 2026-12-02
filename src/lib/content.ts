@@ -1,13 +1,13 @@
-export type Rich = string | { code: string } | { lang: string; text: string } | { href: string; text: string };
+export type Rich = string | { code: string } | { mono: string } | { lang: string; text: string } | { href: string; text: string };
 
 export const plain = (parts: Rich[]) =>
-  parts.map((p) => (typeof p === "string" ? p : "code" in p ? p.code : p.text)).join("");
+  parts.map((p) => (typeof p === "string" ? p : "code" in p ? p.code : "mono" in p ? p.mono : p.text)).join("");
 
 export interface TextPage {
   path: string;
   title: string;
   description: string;
-  note: string;
+  updated?: string;
   lede?: Rich[];
   sections: { title: string; lede?: Rich[]; items: { term: string; text: Rich[] }[] }[];
 }
@@ -20,7 +20,10 @@ export const AUR_URL = "https://aur.archlinux.org/packages/pob-redux-bin";
 export const POB_URL = "https://pathofbuilding.community/";
 
 export const githubProfile = (login: string) => `https://github.com/${login}`;
-export const githubAvatar = (login: string, size: number) => `https://avatars.githubusercontent.com/${login}?s=${size}`;
+export const teamAvatar = (login: string) => `/assets/team/${login.toLowerCase()}.webp`;
+export const mergedChanges = (login: string) => `https://github.com/pobredux/pob-redux/pulls?q=is%3Apr+is%3Amerged+author%3A${login}`;
+
+export const CORPUS_BUILDS = "2,858";
 
 const POB_PRS = (repo: string) => `https://github.com/PathOfBuildingCommunity/${repo}/pulls?q=is%3Apr+author%3Ajuddisjudd`;
 
@@ -28,108 +31,66 @@ export const TEAM = {
   lead: {
     login: "juddisjudd",
     name: "Judd",
+    role: "Project lead",
     image: "/assets/judd.webp",
     about: [
-      "I have been a software developer for about 20 years. I have worked in IT for just as long. More about me is at ",
+      "I lead PoB Redux. I also send fixes and game data to Path of Building Community. See my changes for ",
+      { href: POB_PRS("PathOfBuilding"), text: "Path of Exile\u00a01" },
+      " and ",
+      { href: POB_PRS("PathOfBuilding-PoE2"), text: "Path of Exile\u00a02" },
+      ". I wrote ",
+      { href: "https://github.com/juddisjudd/ggpk-explorer", text: "ggpk-explorer" },
+      ", the open-source tool that exports the passive trees from the game files. I have been a software developer for about 20 years. More about me is at ",
       { href: "https://juddscript.dev/", text: "juddscript.dev" },
       ".",
     ] as Rich[],
   },
-  members: [{ login: "fredfhammer", about: "Has worked on the Calcs view, the Overview, the passive tree and macOS signing." }],
+  members: [
+    { login: "fredfhammer", role: "Team member", about: "Has worked on the Calcs view, the Overview, the passive tree and macOS signing." },
+  ],
   contributors: ["eaceaser", "j-potts", "julycw", "Moggers", "mossadceo", "suineg"],
 };
+
+const INDEPENDENT =
+  "PoB Redux is an independent project. It runs Path of Building Community’s own calculation code and sends fixes back to it. The Path of Building team does not make or endorse PoB Redux.";
 
 export const TEAM_PAGE: TextPage = {
   path: "team",
   title: "Team",
   description: "Who makes PoB Redux. Judd leads the project with a small team, and contributors send changes on GitHub.",
-  note: "About PoB Redux",
-  lede: ["PoB Redux is open source. A small team makes it, and anyone can send a change on GitHub."],
-  sections: [],
-};
-
-export const FAQ_PAGE: TextPage = {
-  path: "faq",
-  title: "Questions and answers",
-  description: "How AI tools are used to build PoB Redux, what it adds to Path of Building, and answers to common questions.",
-  note: "About PoB Redux",
-  lede: ["Judd, the project lead, wrote these answers. The ", { href: "/team", text: "Team page" }, " lists everyone who works on PoB Redux."],
+  lede: [
+    `PoB Redux is open source. Judd leads it with a team of ${1 + TEAM.members.length}, and ${TEAM.contributors.length} contributors have sent changes. The code is on `,
+    { href: REPO_URL, text: "GitHub" },
+    ", and anyone can send a change.",
+  ],
   sections: [
     {
-      title: "AI use disclosure",
-      lede: [
-        "PoB Redux is not vibe-coded. I write code by hand and with AI tools. No code goes into the app until I have reviewed it. I am responsible for every line.",
-      ],
+      title: "How changes get in",
       items: [
         {
-          term: "What AI does",
-          text: ["It writes code and tests from a plan that I make. It also helps me search large projects, such as Path of Building's own code."],
-        },
-        {
-          term: "What I do",
+          term: "Review",
           text: [
-            "I design each feature and decide how it works. I write code by hand, and I rewrite AI code that does not meet my standards. I test each change on real builds in the app.",
+            "Team members commit and review changes. Nothing from a contributor goes in without Judd’s review. The ",
+            { href: "/faq#faq-ai-use-disclosure", text: "AI use disclosure" },
+            " explains how AI tools are used.",
           ],
         },
         {
-          term: "Where the numbers come from",
+          term: "Signed releases",
           text: [
-            "PoB Redux calculates nothing itself. Every number comes from Path of Building's own code. I send the few fixes I make to that code to the Path of Building team for review.",
+            "Owners of the pobredux team approve each signed Windows release by hand. The ",
+            { href: "/code-signing", text: "code signing policy" },
+            " has the details.",
           ],
         },
+        { term: "Path of Building", text: [INDEPENDENT] },
         {
-          term: "Checks on every change",
+          term: "Send a change",
           text: [
-            "Automatic checks and tests run on every change. My own tools also load real builds from both games and compare their numbers before and after each change. I review every number that moves.",
-          ],
-        },
-        {
-          term: "Contributions",
-          text: [
-            "Contributors can use AI tools too. They must name the tool, read every line, and run the checks themselves. Nothing from a contributor goes in without my review. Each contribution runs the automatic checks, and I test it by hand in the app. The ",
-            { href: `${REPO_URL}/blob/main/CONTRIBUTING.md#ai-tools`, text: "contributing guide" },
-            " has the full rules.",
-          ],
-        },
-      ],
-    },
-    {
-      title: "More than a reskin",
-      lede: ["PoB Redux uses Path of Building's engine for its numbers. It adds these things of its own."],
-      items: [
-        {
-          term: "Features Path of Building does not have",
-          text: [
-            "Optimize lists what is wrong with a build and suggests a fix for each problem. It can also design rare items from the game's real mod pool. An optional AI assistant answers questions about your build and can change it. The MCP server lets any MCP client do the same. One app covers both games, in nine languages, and runs on macOS and Linux without Wine.",
-          ],
-        },
-        {
-          term: "Faster scoring",
-          text: ["Node Power and other scans use all of your CPU cores at once, so they finish sooner. A test makes sure the results match a normal run on one core."],
-        },
-        {
-          term: "Data from the game files",
-          text: [
-            "Passive trees and their art come straight from the game files. I export them with ",
-            { href: "https://github.com/juddisjudd/ggpk-explorer", text: "ggpk-explorer" },
-            ", an open-source tool I wrote. The tree shows the game's art at full size.",
-          ],
-        },
-        {
-          term: "Fixes before Path of Building releases them",
-          text: [
-            "When I find a bug in Path of Building, I fix it in PoB Redux. I send the same fix to the Path of Building team. When their release includes it, I remove my copy. The ",
-            { href: `${REPO_URL}/tree/main/patches`, text: "list of current fixes" },
-            " is on GitHub.",
-          ],
-        },
-        {
-          term: "Work sent to Path of Building",
-          text: [
-            "I also send fixes and game data to Path of Building Community. Two examples are the Viscera data for 3.30.0c and a crash fix for Adonia's Ego. See all my changes for ",
-            { href: POB_PRS("PathOfBuilding"), text: "Path of Exile 1" },
-            " and ",
-            { href: POB_PRS("PathOfBuilding-PoE2"), text: "Path of Exile 2" },
+            "Read the ",
+            { href: `${REPO_URL}/blob/main/CONTRIBUTING.md`, text: "contributing guide" },
+            ", then open a pull request on ",
+            { href: REPO_URL, text: "GitHub" },
             ".",
           ],
         },
@@ -158,7 +119,7 @@ export const SLIDES: Slide[] = [
   {
     id: "items",
     alt: "The Items tab with the Mageblood tooltip and what removing it changes",
-    caption: "PoB's item tooltips, with what each item changes.",
+    caption: "PoB’s item tooltips, with what each item changes.",
   },
   {
     id: "calcs",
@@ -187,19 +148,94 @@ export const SLIDES: Slide[] = [
   },
 ];
 
+export type Tone = "life" | "mana" | "spirit" | "fire" | "cold" | "lightning" | "chaos";
+
+export const PROOF = {
+  build: "Flameblast Oil Grenade",
+  level: "Level 98",
+  ascendancy: "Gemling Legionnaire",
+  source: "Fubgun’s build, imported from Mobalytics.",
+  engine: "PoB 0.23.1 2450f2fc",
+  groups: [
+    {
+      title: "Offence",
+      rows: [
+        { label: "Hit DPS", value: "181,267.2" },
+        { label: "Ignite DPS", value: "15,082,128.8" },
+        { label: "Total DPS inc. Ignite", value: "15,263,396.0" },
+      ],
+    },
+    {
+      title: "Resources",
+      rows: [
+        { label: "Total Life", value: "3,257", tone: "life" },
+        { label: "Total Mana", value: "805", tone: "mana" },
+        { label: "Total Spirit", value: "150", tone: "spirit" },
+      ],
+    },
+    {
+      title: "Mitigation",
+      rows: [
+        { label: "Effective Hit Pool", value: "138,304" },
+        { label: "Fire Max Hit", value: "23,777", tone: "fire" },
+        { label: "Cold Max Hit", value: "22,982", tone: "cold" },
+        { label: "Lightning Max Hit", value: "22,982", tone: "lightning" },
+        { label: "Chaos Max Hit", value: "15,516", tone: "chaos" },
+      ],
+    },
+  ] as { title: string; rows: { label: string; value: string; tone?: Tone }[] }[],
+};
+
+export interface Highlight {
+  id: string;
+  title: string;
+  body: string;
+  alt: string;
+  slide?: string;
+}
+
+export const HIGHLIGHTS: Highlight[] = [
+  {
+    id: "power",
+    title: "Node Power",
+    body: "Power ranks every passive by what it adds to your build. Red halos mark offence and blue halos mark defence. The scan runs on all of your CPU cores.",
+    alt: "The passive tree with Power on: red halos mark offence and blue halos mark defence",
+    slide: "tree",
+  },
+  {
+    id: "optimize",
+    title: "Optimize",
+    body: "Optimize designs gear from the game’s real mod pool. Here it finds two items worth +898,948 DPS, and every resistance stays at 75%.",
+    alt: "An Optimize result that changes two items for 898,948 more DPS, with every resistance still at 75%",
+    slide: "optimize",
+  },
+  {
+    id: "assistant",
+    title: "Assistant",
+    body: "Ask about the open build in plain words. The assistant can make the change, then shows a before and after table so you can keep or undo it. It is optional and runs on an AI plan you already have, such as Claude or ChatGPT, or on a local model with Ollama.",
+    alt: "The assistant trading two weak passives for more life, with a before and after table and Keep and Undo buttons",
+    slide: "assistant",
+  },
+  {
+    id: "themes",
+    title: "Seven themes",
+    body: "Dark, Light and five league themes: Wraeclast, Abyss, Breach, Ritual and Delirium. Path of Exile cursors are an option too.",
+    alt: "The theme picker with Dark, Light, Wraeclast, Abyss, Breach, Ritual and Delirium, and the Path of Exile cursors",
+  },
+];
+
 export const FEATURES: { title: string; body: string }[] = [
-  { title: "Passive tree", body: "Full-size game art. Power shows what each node is worth." },
-  { title: "Optimize", body: "Finds gear and passive upgrades." },
-  { title: "Compare", body: "Two builds, stat by stat." },
-  { title: "Crafting", body: "Real mod pool. Pick each affix tier." },
-  { title: "Trade", body: "Weighted searches for every slot." },
-  { title: "Assistant", body: "Optional. Ask about your build, then keep or undo its change." },
-  { title: "Imports", body: "pobb.in, Maxroll, Mobalytics, poe.ninja and more." },
-  { title: "PoE 1 and 2", body: "Switch games from the title bar." },
-  { title: "Your layout", body: "Seven themes, PoE cursors, sections in any order." },
-  { title: "MCP server", body: "Any MCP client can read and edit the open build." },
-  { title: "Windows, macOS, Linux", body: "No Wine needed." },
-  { title: "Free", body: "MIT licence. No account." },
+  { title: "Imports", body: "Paste links from pobb.in, Maxroll, Mobalytics, poe.ninja and more." },
+  { title: "Compare", body: "Put two builds side by side and compare them stat by stat." },
+  { title: "Crafting", body: "Craft from the real mod pool and pick each affix tier." },
+  { title: "Trade", body: "Run weighted trade searches for every gear slot." },
+  { title: "Path of Exile 1 and 2", body: "Switch games from the title bar." },
+  { title: "Passive tree", body: "The tree shows the game’s own art at full size." },
+  { title: "Nine languages", body: "Item, skill and passive names stay in English." },
+  { title: "Your layout", body: "Arrange sections in the order you like." },
+  { title: "MCP server", body: "AI apps that support MCP can read and edit the open build." },
+  { title: "Windows, macOS, Linux", body: "Runs natively on all three, without Wine." },
+  { title: "Free", body: "Open source under the MIT licence, with no account." },
 ];
 
 const LANGS: Rich[] = [
@@ -226,10 +262,14 @@ export type Os = "windows" | "mac" | "linux";
 export const OS_LABEL: Record<Os, string> = { windows: "Windows", mac: "macOS", linux: "Linux" };
 
 export const INSTALL_STEPS: Record<Exclude<Os, "linux">, Rich[][]> = {
-  windows: [["Run the installer."]],
+  windows: [
+    ["Run the installer."],
+    ["Open PoB Redux. The Builds tab lists the builds you saved in Path of Building."],
+    ["The app updates itself when a new version comes out."],
+  ],
   mac: [
     ["Drag the app from the ", { code: ".dmg" }, " to Applications."],
-    ["Open it. macOS blocks the first launch, because the app is not signed yet."],
+    ["Open it. macOS blocks the first launch, because the app is not notarized by Apple yet."],
     ["Open System Settings, then Privacy & Security, and click Open Anyway. On macOS 14 or older, right-click the app and choose Open."],
   ],
 };
@@ -249,57 +289,199 @@ export const LINUX_NOTES: Rich[][] = [
 
 export const BUILD_FOLDERS = ["Documents/Path of Building (PoE2)/Builds", "Documents/Path of Building/Builds"];
 
-export const FAQ: { q: string; a: Rich[] }[] = [
+const FAQ_GROUPS: { title: string; items: { q: string; a: Rich[] }[] }[] = [
   {
-    q: "Are the numbers the same as Path of Building?",
-    a: [
-      "Yes. PoB Redux runs Path of Building Community's own calculation code. The only changes are bug fixes that Path of Building has not released yet.",
+    title: "Before you install",
+    items: [
+      {
+        q: "Is it free?",
+        a: [
+          "Yes. It is open source under the MIT licence, and it needs no account. The assistant is optional. It runs on an AI plan you already have, such as Claude or ChatGPT, or on a local model with Ollama.",
+        ],
+      },
+      { q: "Who makes PoB Redux?", a: [{ href: "/team", text: "Judd" }, " leads it with a small team. ", INDEPENDENT] },
+      {
+        q: "Are the numbers the same as Path of Building?",
+        a: [
+          "Yes. PoB Redux runs Path of Building Community’s own calculation code. The only changes are bug fixes that Path of Building has not released yet. Each change is tested on ",
+          { mono: CORPUS_BUILDS },
+          " real player builds from both games.",
+        ],
+      },
+      {
+        q: "Is the Windows installer signed?",
+        a: [
+          "Yes. Each Windows release is built in public on GitHub and signed with a SignPath Foundation certificate. The ",
+          { href: "/code-signing", text: "code signing policy" },
+          " explains how each release is approved.",
+        ],
+      },
+      {
+        q: "Does it send my data anywhere?",
+        a: [
+          "It sends no analytics, telemetry or crash reports. It contacts pathofexile.com when you import your characters or run a trade search. The ",
+          { href: "/privacy", text: "privacy policy" },
+          " lists every service the app contacts and when.",
+        ],
+      },
     ],
   },
   {
-    q: "Is it free?",
-    a: ["Yes. Open source, MIT licence, no account. The assistant is optional and runs on your own AI plan or on Ollama."],
-  },
-  {
-    q: "Does it run on Mac and Linux?",
-    a: [
-      "Yes, without Wine. macOS 11 or later on Apple Silicon. Linux on x86_64 and ARM64: AppImage, ",
-      { code: ".deb" },
-      ", ",
-      { code: ".rpm" },
-      " and AUR.",
+    title: "Install and updates",
+    items: [
+      {
+        q: "Does it run on a Mac?",
+        a: [
+          "Yes, without Wine, on macOS\u00a011 or later on Apple Silicon. macOS blocks the first launch because the app is not notarized by Apple yet. The ",
+          { href: "/mac", text: "macOS guide" },
+          " shows how to open it.",
+        ],
+      },
+      {
+        q: "Does it run on Linux?",
+        a: [
+          "Yes, without Wine, on ",
+          { mono: "x86_64" },
+          " and ",
+          { mono: "ARM64" },
+          ". Use the AppImage, the ",
+          { code: ".deb" },
+          ", the ",
+          { code: ".rpm" },
+          " or the AUR package. The ",
+          { href: "/linux", text: "Linux guide" },
+          " covers each one.",
+        ],
+      },
+      {
+        q: "Does it update itself?",
+        a: [
+          "The Windows installer, the macOS app and the AppImage do. The ",
+          { code: ".deb" },
+          " and ",
+          { code: ".rpm" },
+          " link to the new download. AUR updates through your AUR helper.",
+        ],
+      },
     ],
   },
   {
-    q: "Path of Exile 1 or 2?",
-    a: ["Both. Switch from the title bar. The PoE 1 assistant is in beta."],
-  },
-  {
-    q: "Which builds can I import?",
-    a: [
-      "Share codes, PoB XML, and links from pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry. Sign in with Path of Exile to import your characters. PoE 2 also opens GGG planner files.",
-    ],
-  },
-  {
-    q: "Where are my builds?",
-    a: ["In Path of Building's own folders under Documents. Both apps open the same files."],
-  },
-  {
-    q: "Which sites can the assistant read?",
-    a: ["Only poe2db, poedb, the two Path of Exile wikis and pathofexile.com. It asks first."],
-  },
-  {
-    q: "Which languages?",
-    a: [...LANGS, ". Item, skill and passive names stay in English."],
-  },
-  {
-    q: "Does it update itself?",
-    a: [
-      "The Windows installer, the macOS app and the AppImage do. The ",
-      { code: ".deb" },
-      " and ",
-      { code: ".rpm" },
-      " link to the new download. AUR updates through your AUR helper.",
+    title: "Using PoB Redux",
+    items: [
+      { q: "Path of Exile 1 or 2?", a: ["Both. Switch from the title bar. The PoE\u00a01 assistant is in beta."] },
+      {
+        q: "Which builds can I import?",
+        a: [
+          "Share codes, PoB XML, and links from pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry. Sign in with Path of Exile to import your characters. PoE\u00a02 also opens GGG planner files. The ",
+          { href: "/import", text: "import guide" },
+          " shows each source.",
+        ],
+      },
+      {
+        q: "Where are my builds?",
+        a: [
+          "In Path of Building’s own folders: ",
+          { code: BUILD_FOLDERS[0] },
+          " for PoE\u00a02 and ",
+          { code: BUILD_FOLDERS[1] },
+          " for PoE\u00a01. Both apps open the same files.",
+        ],
+      },
+      { q: "Which languages?", a: [...LANGS, ". Item, skill and passive names stay in English."] },
+      { q: "Which sites can the assistant read?", a: ["Only poe2db, poedb, the two Path of Exile wikis and pathofexile.com. It asks first."] },
     ],
   },
 ];
+
+export const FAQ = FAQ_GROUPS.flatMap((g) => g.items);
+
+export const FAQ_PAGE: TextPage = {
+  path: "faq",
+  title: "Frequently asked questions",
+  description: "Quick answers about PoB Redux, what it adds to Path of Building, and how AI tools are used to build it.",
+  lede: [{ href: "/team", text: "Judd" }, ", the project lead, wrote these answers."],
+  sections: [
+    ...FAQ_GROUPS.map((g) => ({ title: g.title, items: g.items.map((i) => ({ term: i.q, text: i.a })) })),
+    {
+      title: "What PoB Redux adds",
+      items: [
+        {
+          term: "Optimize",
+          text: ["Optimize lists what is wrong with a build and suggests a fix for each problem. It can also design rare items from the game’s real mod pool."],
+        },
+        {
+          term: "Assistant and MCP server",
+          text: [
+            "The optional assistant answers questions about your build and can change it. The MCP server lets other AI apps that support MCP read and edit the open build.",
+          ],
+        },
+        {
+          term: "Both games on every system",
+          text: ["One app covers Path of Exile\u00a01 and 2 in 9 languages, on Windows, macOS and Linux."],
+        },
+        {
+          term: "Faster scoring",
+          text: ["Node Power and other scans use all of your CPU cores at once, so they finish sooner. A test makes sure the results match a normal run on one core."],
+        },
+        {
+          term: "Data from the game files",
+          text: [
+            "Passive trees and their art come straight from the game files. I export them with ",
+            { href: "https://github.com/juddisjudd/ggpk-explorer", text: "ggpk-explorer" },
+            ", an open-source tool I wrote. The tree shows the game’s art at full size.",
+          ],
+        },
+        {
+          term: "Fixes before Path of Building releases them",
+          text: [
+            "When I find a bug in Path of Building, I fix it in PoB Redux. I send the same fix to the Path of Building team. When their release includes it, I remove my copy. The ",
+            { href: `${REPO_URL}/tree/main/patches`, text: "list of current fixes" },
+            " is on GitHub.",
+          ],
+        },
+        {
+          term: "Work sent to Path of Building",
+          text: [
+            "I also send fixes and game data to Path of Building Community. For example, I sent the Viscera data for ",
+            { mono: "3.30.0c" },
+            " and a crash fix for Adonia’s Ego. See all my changes for ",
+            { href: POB_PRS("PathOfBuilding"), text: "Path of Exile\u00a01" },
+            " and ",
+            { href: POB_PRS("PathOfBuilding-PoE2"), text: "Path of Exile\u00a02" },
+            ".",
+          ],
+        },
+      ],
+    },
+    {
+      title: "AI use disclosure",
+      lede: ["I write code by hand and with AI tools. No code goes into the app until I have reviewed it, and I am responsible for every line."],
+      items: [
+        {
+          term: "What AI does",
+          text: ["It writes code and tests from a plan that I make. It also helps me search large projects, such as Path of Building’s own code."],
+        },
+        {
+          term: "What I do",
+          text: [
+            "I design each feature and decide how it works. I write code by hand, and I rewrite AI code that does not meet my standards. I test each change on real builds in the app.",
+          ],
+        },
+        {
+          term: "Checks on every change",
+          text: [
+            "Automatic checks and tests run on every change. My own tools also load real player builds from both games and compare their numbers before and after each change. I review every number that moves.",
+          ],
+        },
+        {
+          term: "Contributions",
+          text: [
+            "Contributors can use AI tools too. They must name the tool, read every line, and run the checks themselves. Nothing from a contributor goes in without my review. Each contribution runs the automatic checks, and I test it by hand in the app. The ",
+            { href: `${REPO_URL}/blob/main/CONTRIBUTING.md#ai-tools`, text: "contributing guide" },
+            " has the full rules.",
+          ],
+        },
+      ],
+    },
+  ],
+};

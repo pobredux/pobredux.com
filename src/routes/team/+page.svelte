@@ -4,6 +4,6 @@
   import { TEAM_PAGE } from "#lib/content.js";
 </script>
 
-<TextPage page={TEAM_PAGE}>
+<TextPage page={TEAM_PAGE} cta>
   <Team />
 </TextPage>

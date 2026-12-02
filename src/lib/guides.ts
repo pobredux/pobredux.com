@@ -4,9 +4,8 @@ export const MAC_GUIDE: TextPage = {
   path: "mac",
   title: "Path of Building on Mac",
   description: "Run Path of Building for PoE 1 and 2 natively on Apple Silicon Macs without Wine, CrossOver or a Windows VM.",
-  note: "macOS guide",
   lede: [
-    "PoB Redux runs Path of Building Community's calculation engine natively on macOS 11 or later on Apple Silicon. No Wine, CrossOver or virtual machine is needed, and builds stay in your normal Documents folders.",
+    "PoB Redux runs Path of Building Community’s calculation engine natively on macOS 11 or later on Apple Silicon. No Wine, CrossOver or virtual machine is needed, and builds stay in your normal Documents folders.",
   ],
   sections: [
     {
@@ -54,7 +53,6 @@ export const LINUX_GUIDE: TextPage = {
   path: "linux",
   title: "Path of Building on Linux",
   description: "Run Path of Building for PoE 1 and 2 natively on Linux without Wine or Proton. AppImage, .deb, .rpm and AUR for x86_64 and ARM64.",
-  note: "Linux guide",
   lede: [
     "PoB Redux runs natively on Linux without Wine, Lutris or Steam Proton. Native packages are built for both x86_64 and ARM64.",
   ],
@@ -98,7 +96,6 @@ export const IMPORT_GUIDE: TextPage = {
   path: "import",
   title: "Import builds into PoB Redux",
   description: "How to import Path of Exile 1 and 2 builds from pobb.in, Maxroll, Mobalytics, poe.ninja, poe2db, Pastebin and GGG build planners.",
-  note: "Build import guide",
   lede: [
     "Paste any supported link or share code into the Builds tab, or compare a second build side by side against your own.",
   ],
@@ -106,9 +103,9 @@ export const IMPORT_GUIDE: TextPage = {
     {
       title: "Supported sources",
       items: [
-        { term: "Link sites", text: ["Paste URLs directly from pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry."] },
+        { term: "Link sites", text: ["Paste URLs from pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry."] },
         { term: "Share codes & XML", text: ["Paste standard Path of Building export strings or open any local PoB XML file from disk."] },
-        { term: "Path of Exile account", text: ["Sign in with your Path of Exile account on the Builds tab to import your live characters directly."] },
+        { term: "Path of Exile account", text: ["Sign in with your Path of Exile account on the Builds tab to import your live characters."] },
         { term: "GGG PoE 2 planner files", text: ["Open official Path of Exile 2 ", { code: ".build" }, " files straight from your BuildPlanner folder."] },
       ],
     },
@@ -117,7 +114,7 @@ export const IMPORT_GUIDE: TextPage = {
       items: [
         {
           term: "Side-by-side compare",
-          text: ["Open the Compare tab and paste a second build link or pick a saved build. Both run through the exact same calculation engine."],
+          text: ["Open the Compare tab and paste a second build link or pick a saved build. Both run through the same calculation engine."],
         },
         {
           term: "Node Power & Optimize",

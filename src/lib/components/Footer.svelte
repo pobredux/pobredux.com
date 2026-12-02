@@ -16,7 +16,7 @@
     <div class="top">
       <div class="who">
         <Brand />
-        <p>Path of Building, built for modern times.</p>
+        <p>A desktop build planner for Path of Exile 1 and 2.</p>
       </div>
       <nav aria-label="Community">
         <ul>
@@ -26,17 +26,21 @@
         </ul>
       </nav>
     </div>
-    <div class="legal mono">
+    <div class="legal">
       <p>MIT licence. Calculations by <a class="link nowrap" href={POB_URL}>Path of Building Community</a>.</p>
       <p>Not affiliated with Grinding Gear Games.</p>
       <nav aria-label="Pages">
-        <a class="link" href="/mac">Mac</a>
-        <a class="link" href="/linux">Linux</a>
-        <a class="link" href="/import">Import guide</a>
-        <a class="link" href="/faq">FAQ</a>
-        <a class="link" href="/team">Team</a>
-        <a class="link" href="/code-signing">Code signing policy</a>
-        <a class="link" href="/privacy">Privacy policy</a>
+        <span class="group">
+          <a class="link" href="/mac">Mac</a>
+          <a class="link" href="/linux">Linux</a>
+          <a class="link" href="/import">Import guide</a>
+        </span>
+        <span class="group">
+          <a class="link" href="/faq">FAQ</a>
+          <a class="link" href="/team">Team</a>
+          <a class="link" href="/code-signing">Code signing policy</a>
+          <a class="link" href="/privacy">Privacy policy</a>
+        </span>
       </nav>
     </div>
   </div>
@@ -99,12 +103,16 @@
     padding: 14px 0 16px;
     border-top: 1px solid var(--line-0);
     color: var(--fg-2);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
   }
-  .legal nav {
+  .legal nav,
+  .group {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 20px;
+    gap: 6px 16px;
+  }
+  .legal nav {
+    column-gap: 40px;
   }
   .nowrap {
     white-space: nowrap;

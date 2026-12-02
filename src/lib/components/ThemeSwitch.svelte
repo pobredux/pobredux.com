@@ -1,67 +1,43 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import Icon from "./Icon.svelte";
-  import { theme, type ThemeChoice } from "#lib/theme.svelte.js";
+  import { theme } from "#lib/theme.svelte.js";
 
-  const CHOICES: { id: ThemeChoice; label: string }[] = [
-    { id: "system", label: "System" },
-    { id: "light", label: "Light" },
-    { id: "dark", label: "Dark" },
-  ];
+  const next = $derived(theme.isLight ? "dark" : "light");
 
   onMount(() => theme.init());
 </script>
 
-<div class="seg" role="group" aria-label="Theme">
-  {#each CHOICES as c (c.id)}
-    <button
-      type="button"
-      aria-pressed={theme.choice === c.id}
-      aria-label="{c.label} theme"
-      title={c.label}
-      onclick={() => theme.set(c.id)}
-    >
-      <Icon name={c.id} />
-    </button>
-  {/each}
-</div>
+<button type="button" class="toggle" aria-label="Switch to {next} theme" title="Switch to {next} theme" onclick={() => theme.set(next)}>
+  <Icon name={next} />
+</button>
 
 <style>
-  .seg {
-    display: inline-flex;
-    padding: 2px;
-    gap: 2px;
-    border: 1px solid var(--line-1);
-    border-radius: var(--r-2);
-    background: var(--bg-1);
-  }
-  button {
+  .toggle {
     appearance: none;
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     border: 0;
-    border-radius: var(--r-1);
+    border-radius: var(--r-2);
     background: transparent;
-    color: var(--fg-2);
-    font-size: 14px;
+    color: var(--fg-1);
+    font-size: 17px;
     cursor: pointer;
     transition:
       background-color 120ms linear,
       color 120ms linear;
   }
-  button:hover {
+  .toggle:hover {
+    background: var(--bg-2);
     color: var(--fg-0);
   }
-  button[aria-pressed="true"] {
-    background: var(--bg-3);
-    color: var(--fg-0);
-    box-shadow: inset 0 0 0 1px var(--line-1);
-  }
-  button:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 0;
+  @media (max-width: 600px) {
+    .toggle {
+      width: 44px;
+      height: 44px;
+    }
   }
 </style>

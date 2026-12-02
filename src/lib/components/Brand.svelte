@@ -28,6 +28,9 @@
   .mark .r {
     fill: var(--brand);
   }
+  .brand:hover .thin {
+    color: var(--fg-1);
+  }
   .name {
     font-size: var(--fs-sm);
     font-weight: 600;
@@ -38,5 +41,6 @@
   .thin {
     font-weight: 400;
     color: var(--fg-2);
+    transition: color 120ms linear;
   }
 </style>

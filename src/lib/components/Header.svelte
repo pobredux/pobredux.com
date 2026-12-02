@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/state";
   import Brand from "./Brand.svelte";
+  import DissolveFilter from "./DissolveFilter.svelte";
   import Icon from "./Icon.svelte";
   import ThemeSwitch from "./ThemeSwitch.svelte";
   import { DISCORD_URL, REPO_URL } from "#lib/content.js";
@@ -17,7 +18,7 @@
   <div class="in">
     <Brand />
     {#if links}
-      <nav aria-label="Links">
+      <nav aria-label="Main">
         {#each PAGES as p (p.href)}
           <a class="text-link" href={p.href} aria-current={page.url.pathname === p.href ? "page" : undefined}>{p.label}</a>
         {/each}
@@ -31,6 +32,7 @@
       </nav>
     {/if}
   </div>
+  <DissolveFilter />
 </header>
 
 <style>
@@ -39,9 +41,7 @@
     top: 0;
     z-index: 10;
     border-bottom: 1px solid var(--line-0);
-    background: color-mix(in srgb, var(--bg-0) 82%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2);
-    backdrop-filter: blur(14px) saturate(1.2);
+    background: var(--bg-0);
   }
   .in {
     display: flex;
@@ -94,9 +94,6 @@
   .text-link + .icon-link {
     margin-left: 4px;
   }
-  nav :global(.seg) {
-    margin-left: 6px;
-  }
   .dl {
     max-width: 0;
     margin-left: 0;
@@ -137,6 +134,13 @@
   @media (max-width: 600px) {
     .dl {
       display: none;
+    }
+    .text-link,
+    .icon-link {
+      height: 44px;
+    }
+    .icon-link {
+      width: 44px;
     }
   }
   @media (max-width: 480px) {

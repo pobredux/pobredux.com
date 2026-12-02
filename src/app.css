@@ -36,6 +36,16 @@
   --ok: #67d38a;
   --brand: #457cfd;
 
+  --c-life: oklch(67.1% 0.185 24);
+  --c-mana: oklch(70.5% 0.154 264);
+  --c-es: oklch(80% 0.106 211);
+  --c-fire: oklch(73% 0.173 42);
+  --c-cold: oklch(77.2% 0.129 240);
+  --c-lightning: oklch(89.4% 0.156 106);
+  --c-chaos: oklch(71.7% 0.194 308);
+  --c-spirit: oklch(86.4% 0.117 84);
+  --c-class: oklch(78% 0.1 250);
+
   --primary-hover: #ffffff;
   --shadow-window: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 60px -12px rgba(0, 0, 0, 0.7),
     0 60px 120px -40px rgba(0, 0, 0, 0.6);
@@ -87,6 +97,16 @@
     --ok: #1f8f4a;
     --brand: #2857e5;
 
+    --c-life: oklch(47.4% 0.172 27);
+    --c-mana: oklch(46.5% 0.169 264);
+    --c-es: oklch(44.5% 0.078 215);
+    --c-fire: oklch(46.6% 0.149 38);
+    --c-cold: oklch(45.5% 0.126 250);
+    --c-lightning: oklch(44% 0.092 103);
+    --c-chaos: oklch(47.7% 0.2 305);
+    --c-spirit: oklch(45% 0.088 80);
+    --c-class: oklch(45% 0.15 262);
+
     --primary-hover: #000000;
     --shadow-window: 0 0 0 1px rgba(20, 20, 30, 0.1), 0 2px 4px rgba(20, 20, 30, 0.06),
       0 24px 60px -16px rgba(20, 20, 30, 0.28), 0 60px 120px -40px rgba(20, 20, 30, 0.2);
@@ -116,6 +136,16 @@
   --ok: #1f8f4a;
   --brand: #2857e5;
 
+  --c-life: oklch(47.4% 0.172 27);
+  --c-mana: oklch(46.5% 0.169 264);
+  --c-es: oklch(44.5% 0.078 215);
+  --c-fire: oklch(46.6% 0.149 38);
+  --c-cold: oklch(45.5% 0.126 250);
+  --c-lightning: oklch(44% 0.092 103);
+  --c-chaos: oklch(47.7% 0.2 305);
+  --c-spirit: oklch(45% 0.088 80);
+  --c-class: oklch(45% 0.15 262);
+
   --primary-hover: #000000;
   --shadow-window: 0 0 0 1px rgba(20, 20, 30, 0.1), 0 2px 4px rgba(20, 20, 30, 0.06),
     0 24px 60px -16px rgba(20, 20, 30, 0.28), 0 60px 120px -40px rgba(20, 20, 30, 0.2);
@@ -136,7 +166,8 @@ html {
 }
 
 a,
-button {
+button,
+summary {
   touch-action: manipulation;
 }
 
@@ -303,7 +334,7 @@ code {
 .link {
   color: var(--fg-1);
   text-decoration: underline;
-  text-decoration-color: var(--line-2);
+  text-decoration-color: var(--fg-2);
   text-underline-offset: 3px;
   transition:
     color 120ms linear,
@@ -311,7 +342,31 @@ code {
 }
 .link:hover {
   color: var(--fg-0);
-  text-decoration-color: var(--fg-2);
+  text-decoration-color: var(--fg-0);
+}
+
+.doc-section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 16px 56px;
+  margin-top: 72px;
+}
+.doc-section > h2 {
+  align-self: start;
+  position: sticky;
+  top: calc(var(--top-h) + 24px);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 860px) {
+  .doc-section {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+  }
+  .doc-section > h2 {
+    position: static;
+  }
 }
 
 html:has(dialog[open]) {

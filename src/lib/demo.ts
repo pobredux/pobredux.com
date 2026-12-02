@@ -26,21 +26,8 @@ interface Chapter {
 // Coordinates are app pixels in a 1520 x 960 window, the size the frames were captured at.
 export const CHAPTERS: Chapter[] = [
   {
-    id: "follow",
-    label: "Follow other players' builds.",
-    alt: "PoB Redux importing Fubgun's Flameblast build from a Mobalytics link",
-    slide: "overview",
-    still: "follow-3",
-    start: "follow-1",
-    steps: [
-      { view: [1060, 40, 455, 200], at: [1285, 126], frame: "follow-2", hold: 700, paste: true },
-      { at: [1100, 197], frame: "follow-3", hold: 1300, then: [470, 260, 580, 430] },
-      { at: [1001, 350], frame: "follow-4", hold: 2400, then: [313, 52, 706, 280] },
-    ],
-  },
-  {
     id: "theory",
-    label: "Theorycraft your own.",
+    label: "Theorycraft with Node Power.",
     alt: "PoB Redux ranking passives with Power, then allocating Ignite Duration for 6.6% more DPS",
     slide: "tree",
     still: "theory-4",
@@ -54,8 +41,21 @@ export const CHAPTERS: Chapter[] = [
     ],
   },
   {
+    id: "follow",
+    label: "Follow other players' builds.",
+    alt: "PoB Redux importing Fubgun’s Flameblast build from a Mobalytics link",
+    slide: "overview",
+    still: "follow-3",
+    start: "follow-1",
+    steps: [
+      { view: [1060, 40, 455, 200], at: [1285, 126], frame: "follow-2", hold: 700, paste: true },
+      { at: [1100, 197], frame: "follow-3", hold: 1300, then: [470, 260, 580, 430] },
+      { at: [1001, 350], frame: "follow-4", hold: 2400, then: [313, 52, 706, 280] },
+    ],
+  },
+  {
     id: "learn",
-    label: "Compare builds.",
+    label: "Compare and optimize.",
     alt: "PoB Redux comparing the changed build with the original, then finding gear upgrades with Optimize",
     slide: "optimize",
     still: "learn-4",

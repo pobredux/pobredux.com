@@ -88,7 +88,7 @@ class ReleaseState {
   }
 
   #pattern(kind: Kind): Pattern {
-    if (kind === "exe") return { re: /-setup\.exe$/i, label: "x64 installer" };
+    if (kind === "exe") return { re: /-setup\.exe$/i, label: "Signed x64 installer" };
     if (kind === "dmg") return { re: /\.dmg$/i, label: "Apple Silicon" };
     if (kind.endsWith("-other")) return LINUX[this.otherArch][kind.replace("-other", "") as "appimage"];
     return LINUX[this.linuxArch][kind as "appimage"];
@@ -101,7 +101,7 @@ class ReleaseState {
   meta(kind: Kind) {
     const p = this.#pattern(kind);
     const a = this.#find(p.re);
-    return a ? `${p.label} · ${mb(a.size)}` : p.label;
+    return a ? `${p.label}, ${mb(a.size)}` : p.label;
   }
 
   get tag() {

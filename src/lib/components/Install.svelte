@@ -3,8 +3,10 @@
   import Icon from "./Icon.svelte";
   import RichText from "./RichText.svelte";
   import { BUILD_FOLDERS, INSTALL_STEPS, LINUX_NOTES, LINUX_PACKAGES, OS_LABEL, type Os } from "#lib/content.js";
+  import { release, type Kind } from "#lib/release.svelte.js";
 
   const ORDER: Os[] = ["windows", "mac", "linux"];
+  const KIND: Record<Os, Kind> = { windows: "exe", mac: "dmg", linux: "appimage" };
   let os = $state<Os>("windows");
   let list: HTMLElement;
 
@@ -49,6 +51,10 @@
   <div class="panels">
     {#each ORDER as o (o)}
       <div class="panel" id="install-panel-{o}" role="tabpanel" aria-labelledby="install-tab-{o}" hidden={os !== o}>
+        <div class="get">
+          <a class="btn primary lg" href={release.href(KIND[o])}><Icon name={o} />Download for {OS_LABEL[o]}</a>
+          <p class="meta">{release.meta(KIND[o])}</p>
+        </div>
         {#if o === "linux"}
           <dl class="pkgs">
             {#each LINUX_PACKAGES as p (p.distro)}
@@ -60,20 +66,20 @@
             <p class="note"><RichText parts={n} /></p>
           {/each}
           <p class="note"><a class="link" href="/linux">Full Linux guide</a></p>
-        {:else if INSTALL_STEPS[o].length === 1}
-          <p><RichText parts={INSTALL_STEPS[o][0]} /></p>
         {:else}
           <ol class="steps">
             {#each INSTALL_STEPS[o] as s, i (i)}
               <li><RichText parts={s} /></li>
             {/each}
           </ol>
-          <p class="note"><a class="link" href="/mac">Full macOS guide</a></p>
+          {#if o === "mac"}
+            <p class="note"><a class="link" href="/mac">Full macOS guide</a></p>
+          {/if}
         {/if}
       </div>
     {/each}
     <p class="builds">
-      Builds stay in Path of Building's folders: <code>{BUILD_FOLDERS[0]}</code> and <code>{BUILD_FOLDERS[1]}</code>.
+      Builds stay in Path of Building’s folders: <code>{BUILD_FOLDERS[0]}</code> and <code>{BUILD_FOLDERS[1]}</code>.
     </p>
   </div>
 </section>
@@ -143,6 +149,17 @@
   }
   .panel[hidden] {
     display: none;
+  }
+  .get {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+  .meta {
+    color: var(--fg-2);
+    font-size: var(--fs-md);
   }
   .steps {
     display: flex;
