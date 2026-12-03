@@ -3,6 +3,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
+import { bumpAssetVersion } from "./asset-version.ts";
 
 const src = process.argv[2];
 if (!src) throw new Error("usage: bun scripts/crops.ts <capture folder>");
@@ -28,3 +29,4 @@ for (const [name, [file, left, top, width, height]] of Object.entries(CROPS)) {
     console.log(`row-${name}${suffix}.webp`, info.width, "x", info.height, Math.round(info.size / 1024), "KB");
   }
 }
+bumpAssetVersion();

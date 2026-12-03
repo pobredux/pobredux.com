@@ -1,3 +1,5 @@
+import { ASSET_V } from "./asset-version.js";
+
 export const APP_W = 1520;
 export const APP_H = 960;
 
@@ -76,8 +78,8 @@ export const FRAMES = [...new Set(CHAPTERS.flatMap((c) => [c.start, ...c.steps.m
 export const frameSrc = (id: string, light = false) => {
   const dir = light ? "/assets/demo/light" : "/assets/demo";
   return {
-    src: `${dir}/${id}-1840.webp`,
-    srcset: `${dir}/${id}-1200.webp 1200w, ${dir}/${id}-1840.webp 1840w, ${dir}/${id}.webp 2560w`,
+    src: `${dir}/${id}-1840.webp?v=${ASSET_V}`,
+    srcset: `${dir}/${id}-1200.webp?v=${ASSET_V} 1200w, ${dir}/${id}-1840.webp?v=${ASSET_V} 1840w, ${dir}/${id}.webp?v=${ASSET_V} 2560w`,
   };
 };
 

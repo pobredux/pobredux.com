@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
+  import { ASSET_V } from "#lib/asset-version.js";
   import { SLIDES } from "#lib/content.js";
   import { theme } from "#lib/theme.svelte.js";
 
@@ -57,7 +58,7 @@
     </div>
     <div class="body" class:actual bind:this={body}>
       <button type="button" class="img" aria-label={actual ? "Fit to window" : "Show actual size"} onclick={() => (zoom = !actual)}>
-        <img src="/assets/shots/{theme.isLight ? 'light/' : ''}{slide.id}.webp" alt={slide.alt} width="1840" height="1162" />
+        <img src="/assets/shots/{theme.isLight ? 'light/' : ''}{slide.id}.webp?v={ASSET_V}" alt={slide.alt} width="1840" height="1162" />
       </button>
     </div>
   {/if}

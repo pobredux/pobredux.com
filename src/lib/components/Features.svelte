@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ASSET_V } from "#lib/asset-version.js";
   import { FEATURES, HIGHLIGHTS, SLIDES, type Highlight } from "#lib/content.js";
 
   let { onview }: { onview?: (i: number) => void } = $props();
@@ -9,7 +10,7 @@
 </script>
 
 {#snippet crop(h: Highlight, sizes: string)}
-  {@const img = { src: `/assets/shots/row-${h.id}.webp`, srcset: `/assets/shots/row-${h.id}-700.webp 700w, /assets/shots/row-${h.id}.webp 1200w` }}
+  {@const img = { src: `/assets/shots/row-${h.id}.webp?v=${ASSET_V}`, srcset: `/assets/shots/row-${h.id}-700.webp?v=${ASSET_V} 700w, /assets/shots/row-${h.id}.webp?v=${ASSET_V} 1200w` }}
   {#if h.slide}
     <button type="button" class="crop" onclick={() => onview?.(slideIndex(h))}>
       <img src={img.src} srcset={img.srcset} {sizes} alt={h.alt} width="1200" height="900" loading="lazy" decoding="async" />

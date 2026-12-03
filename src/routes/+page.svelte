@@ -10,6 +10,7 @@
   import Seo from "#lib/components/Seo.svelte";
   import { DISCORD_URL, FEATURES, HIGHLIGHTS, REPO_URL, SLIDES } from "#lib/content.js";
   import { FRAMES, frameSrc } from "#lib/demo.js";
+  import { ASSET_V } from "#lib/asset-version.js";
   import { LATEST_URL, release } from "#lib/release.svelte.js";
 
   const SITE = "https://pobredux.com/";
@@ -37,7 +38,7 @@
         downloadUrl: LATEST_URL,
         releaseNotes: `${REPO_URL}/releases`,
         softwareHelp: { "@type": "CreativeWork", url: `${SITE}faq` },
-        screenshot: SLIDES.map((s) => `${SITE}assets/shots/${s.id}.webp`),
+        screenshot: SLIDES.map((s) => `${SITE}assets/shots/${s.id}.webp?v=${ASSET_V}`),
         inLanguage: ["en", "de", "es", "fr", "ja", "ko", "pt-BR", "ru", "th"],
         isAccessibleForFree: true,
         license: `${REPO_URL}/blob/main/LICENSE`,

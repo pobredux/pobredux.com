@@ -3,6 +3,7 @@
 import { mkdirSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import sharp from "sharp";
+import { bumpAssetVersion } from "./asset-version.ts";
 
 const args = process.argv.slice(2);
 const light = args.includes("--light");
@@ -18,3 +19,4 @@ for (const file of readdirSync(src).filter((f) => f.endsWith(".png"))) {
     console.log(`${name}${suffix}.webp`, info.width, "x", info.height, Math.round(info.size / 1024), "KB");
   }
 }
+bumpAssetVersion();
