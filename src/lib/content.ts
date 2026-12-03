@@ -205,22 +205,22 @@ export const HIGHLIGHTS: Highlight[] = [
   {
     id: "optimize",
     title: "Optimize",
-    body: "Optimize designs gear from the game’s real mod pool. Here it finds two items worth +898,948 DPS, and every resistance stays at 75%.",
-    alt: "An Optimize result that changes two items for 898,948 more DPS, with every resistance still at 75%",
+    body: "Optimize designs gear from the game’s real mod pool. Here it finds six items worth +1,365,353 DPS, and every resistance stays at 75%.",
+    alt: "An Optimize result that changes six items for 1,365,353 more DPS, with every resistance still at 75%",
     slide: "optimize",
   },
   {
     id: "assistant",
     title: "Assistant",
     body: "Ask about the open build in plain words. The assistant can make the change, then shows a before and after table so you can keep or undo it. It is optional and runs on an AI plan you already have, such as Claude or ChatGPT, or on a local model with Ollama.",
-    alt: "The assistant trading two weak passives for more life, with a before and after table and Keep and Undo buttons",
+    alt: "The assistant upgrading four gear slots for more life and DPS, with a before and after table and Keep and Undo buttons",
     slide: "assistant",
   },
   {
     id: "themes",
-    title: "Seven themes",
-    body: "Dark, Light and five league themes: Wraeclast, Abyss, Breach, Ritual and Delirium. Path of Exile cursors are an option too.",
-    alt: "The theme picker with Dark, Light, Wraeclast, Abyss, Breach, Ritual and Delirium, and the Path of Exile cursors",
+    title: "Eleven themes",
+    body: "Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium, Ezomyr, Harvest, Wildwood and Kingsmarch. Path of Exile cursors are an option too.",
+    alt: "The theme picker with all eleven themes, and the Path of Exile cursors",
   },
 ];
 

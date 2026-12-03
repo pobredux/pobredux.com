@@ -20,7 +20,7 @@
 - Item crafting with each affix's tier, and a Trader with weighted searches and live listings after sign-in.
 - An optional assistant that answers questions about the open build and can change it, with Keep and Undo. It runs on the user's own Claude, ChatGPT, GitHub Copilot, Cursor, Grok, Kimi, OpenCode or Antigravity plan, or on Ollama. It can read poe2db, poedb, the two Path of Exile wikis and pathofexile.com, and asks before each lookup.
 - Imports from share codes, PoB XML, pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry, characters from a Path of Exile sign-in, and GGG planner files for Path of Exile 2.
-- Seven themes (Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium), Path of Exile cursors, and sections you can drag into any order.
+- Eleven themes (Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium, Ezomyr, Harvest, Wildwood, Kingsmarch), Path of Exile cursors, and sections you can drag into any order.
 - An optional local MCP server, so any MCP client can read and edit the open build.
 - Nine interface languages. Builds stay in the same Documents folders Path of Building uses.
 
