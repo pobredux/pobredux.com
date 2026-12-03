@@ -110,7 +110,7 @@ export const IMPORT_GUIDE: TextPage = {
       ],
     },
     {
-      title: "Comparing and optimizing",
+      title: "Compare and optimize",
       items: [
         {
           term: "Side-by-side compare",

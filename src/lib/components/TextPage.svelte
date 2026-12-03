@@ -88,6 +88,8 @@
 
 <style>
   .text {
+    width: 100%;
+    max-width: calc(var(--rail) + var(--rail-gap) + var(--measure) + 2 * var(--gutter));
     padding-top: 96px;
     padding-bottom: 120px;
   }
@@ -137,10 +139,6 @@
     border-bottom: 1px solid var(--line-0);
     color: var(--fg-1);
     text-wrap: pretty;
-  }
-  dt,
-  dd {
-    padding-right: max(0px, calc(100% - 36em));
   }
   .next {
     margin-top: 72px;

@@ -54,8 +54,8 @@
   }
   .person {
     display: grid;
-    grid-template-columns: 160px minmax(0, 36em);
-    gap: 16px 32px;
+    grid-template-columns: var(--rail) minmax(0, var(--measure));
+    gap: 16px var(--rail-gap);
     padding: 32px 0;
     border-top: 1px solid var(--line-0);
   }
@@ -136,9 +136,9 @@
       min-height: 44px;
     }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 860px) {
     .person {
-      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-columns: 64px minmax(0, var(--measure));
       gap: 16px 20px;
     }
     .face.lead,

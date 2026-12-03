@@ -149,7 +149,7 @@
 
 <section class="hero" aria-labelledby="hero-title">
   <div class="title" data-backdrop-text>
-    <h1 id="hero-title">Plan builds with Path of Building’s own engine.</h1>
+    <h1 id="hero-title">Plan builds with <span class="nowrap">Path of Building’s</span> own engine.</h1>
     <p class="lede">A new app for Path of Exile 1 and 2 on Windows, macOS and Linux. It opens the builds you already saved in PoB.</p>
   </div>
 
@@ -241,14 +241,16 @@
     grid-area: title;
   }
   h1 {
-    max-width: 14ch;
     font-size: clamp(36px, 8vw, 52px);
     font-weight: 500;
     line-height: 1.02;
     letter-spacing: -0.04em;
   }
+  .nowrap {
+    white-space: nowrap;
+  }
   .lede {
-    max-width: 36ch;
+    max-width: 32em;
     margin-top: 18px;
     color: var(--fg-1);
     font-size: var(--fs-lead);
@@ -520,7 +522,6 @@
       padding-block: 24px;
     }
     h1 {
-      max-width: none;
       font-size: clamp(40px, 3.1vw, 52px);
     }
     .chapters {

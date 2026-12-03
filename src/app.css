@@ -69,6 +69,9 @@
   --wide-w: 1440px;
   --text-w: 1440px;
   --gutter: 24px;
+  --rail: 14rem;
+  --rail-gap: 48px;
+  --measure: 36em;
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -347,8 +350,8 @@ code {
 
 .doc-section {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 16px 56px;
+  grid-template-columns: var(--rail) minmax(0, var(--measure));
+  gap: 16px var(--rail-gap);
   margin-top: 72px;
 }
 .doc-section > h2 {
@@ -361,7 +364,7 @@ code {
 }
 @media (max-width: 860px) {
   .doc-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, var(--measure));
     margin-top: 48px;
   }
   .doc-section > h2 {
