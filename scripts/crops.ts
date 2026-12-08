@@ -12,9 +12,9 @@ const out = join(import.meta.dir, "..", "static", "assets", "shots");
 // [capture, left, top, width, height] in capture pixels, each 4:3. themes-row is a 1440x1080 viewport, assistant-row has the panel at its 900 px maximum.
 const CROPS: Record<string, [string, number, number, number, number]> = {
   power: ["power", 1000, 130, 1600, 1200],
-  optimize: ["optimize", 1490, 148, 1536, 1152],
+  optimize: ["optimize", 1400, 290, 1640, 1230],
   assistant: ["assistant-row", 1320, 156, 1720, 1290],
-  themes: ["themes-row", 1030, 278, 1840, 1380],
+  themes: ["themes-row", 1102, 282, 1692, 1269],
   games: ["poe1", 360, 0, 2400, 1800],
 };
 

@@ -213,7 +213,7 @@ export const HIGHLIGHTS: Highlight[] = [
     id: "assistant",
     title: "Assistant",
     body: "Ask about the open build in plain words. The assistant can make the change, then shows a before and after table so you can keep or undo it. It is optional and runs on an AI plan you already have, such as Claude or ChatGPT, or on a local model with Ollama.",
-    alt: "The assistant upgrading four gear slots for more life and DPS, with a before and after table and Keep and Undo buttons",
+    alt: "The assistant trading a curse node and a spare Intelligence point for Eldritch Will, with a before and after table and Keep and Undo buttons",
     slide: "assistant",
   },
   {

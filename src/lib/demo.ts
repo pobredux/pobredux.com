@@ -35,7 +35,7 @@ export const CHAPTERS: Chapter[] = [
     still: "theory-4",
     start: "follow-4",
     steps: [
-      { at: [479, 19], frame: "theory-1", hold: 800 },
+      { at: [469, 19], frame: "theory-1", hold: 800 },
       { at: [946, 87], frame: "theory-2", hold: 1300 },
       { at: [1275, 87], frame: "theory-3", hold: 900, then: [1100, 110, 420, 330] },
       { at: [1156, 224], frame: "theory-4", hold: 1900, then: [810, 340, 480, 330] },
@@ -50,9 +50,9 @@ export const CHAPTERS: Chapter[] = [
     still: "follow-3",
     start: "follow-1",
     steps: [
-      { view: [880, 40, 560, 250], at: [1285, 60], frame: "follow-2", hold: 700 },
-      { at: [1026, 259], frame: "follow-3", hold: 1300, paste: true, then: [470, 270, 580, 430] },
-      { at: [1001, 350], frame: "follow-4", hold: 2400, then: [313, 52, 706, 280] },
+      { view: [880, 36, 560, 252], at: [1285, 60], frame: "follow-2", hold: 700 },
+      { at: [1026, 253], frame: "follow-3", hold: 1300, paste: true, then: [470, 257, 580, 446] },
+      { at: [1001, 350], frame: "follow-4", hold: 2400, then: [313, 52, 708, 276] },
     ],
   },
   {
@@ -63,12 +63,12 @@ export const CHAPTERS: Chapter[] = [
     still: "learn-4",
     start: "theory-5",
     steps: [
-      { at: [1018, 19], frame: "learn-1", hold: 500 },
+      { at: [952, 19], frame: "learn-1", hold: 500 },
       { at: [526, 55], frame: "learn-2", hold: 500 },
       { at: [883, 102], frame: "learn-3", hold: 600, paste: true },
       { at: [1478, 103], frame: "learn-4", hold: 2400, then: [300, 30, 1220, 200] },
-      { at: [935, 19], frame: "learn-5", hold: 700, then: null },
-      { at: [804, 259], frame: "learn-6", hold: 3000, then: [740, 270, 560, 340] },
+      { at: [876, 19], frame: "learn-5", hold: 700, then: null },
+      { at: [764, 365], frame: "learn-6", hold: 3000, then: [700, 375, 570, 390] },
     ],
   },
 ];
