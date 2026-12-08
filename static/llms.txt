@@ -22,7 +22,7 @@
 - Imports from share codes, PoB XML, pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry, characters from a Path of Exile sign-in, and GGG planner files for Path of Exile 2.
 - Eleven themes (Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium, Ezomyr, Harvest, Wildwood, Kingsmarch), Path of Exile cursors, and sections you can drag into any order.
 - An optional local MCP server, so any MCP client can read and edit the open build.
-- Nine interface languages. Builds stay in the same Documents folders Path of Building uses.
+- Twelve languages: English, German, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Thai, Turkish, Simplified Chinese and Traditional Chinese. Item, gem and passive names use the game's own translations, except in Turkish and Simplified Chinese. Builds stay in the same Documents folders Path of Building uses.
 
 ## Who makes it
 

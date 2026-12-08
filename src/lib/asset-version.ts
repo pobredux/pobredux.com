@@ -1,1 +1,1 @@
-export const ASSET_V = "mx7x55jp";
+export const ASSET_V = "mxdz8lcr";

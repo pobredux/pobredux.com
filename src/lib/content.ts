@@ -231,31 +231,45 @@ export const FEATURES: { title: string; body: string }[] = [
   { title: "Trade", body: "Run weighted trade searches for every gear slot." },
   { title: "Path of Exile 1 and 2", body: "Switch games from the title bar." },
   { title: "Passive tree", body: "The tree shows the game’s own art at full size." },
-  { title: "Nine languages", body: "Item, skill and passive names stay in English." },
   { title: "Your layout", body: "Arrange sections in the order you like." },
   { title: "MCP server", body: "AI apps that support MCP can read and edit the open build." },
   { title: "Windows, macOS, Linux", body: "Runs natively on all three, without Wine." },
   { title: "Free", body: "Open source under the MIT licence, with no account." },
 ];
 
-const LANGS: Rich[] = [
-  "English, ",
-  { lang: "de", text: "Deutsch" },
-  ", ",
-  { lang: "es", text: "Español" },
-  ", ",
-  { lang: "fr", text: "Français" },
-  ", ",
-  { lang: "ja", text: "日本語" },
-  ", ",
-  { lang: "ko", text: "한국어" },
-  ", ",
-  { lang: "pt-BR", text: "Português (Brasil)" },
-  ", ",
-  { lang: "ru", text: "Русский" },
-  " and ",
-  { lang: "th", text: "ไทย" },
+export interface Language {
+  code: string;
+  name: string;
+  note?: string;
+}
+
+export const LANGUAGES: Language[] = [
+  { code: "en", name: "English" },
+  { code: "de", name: "Deutsch" },
+  { code: "es", name: "Español" },
+  { code: "fr", name: "Français" },
+  { code: "ja", name: "日本語" },
+  { code: "ko", name: "한국어" },
+  { code: "pt-BR", name: "Português (Brasil)" },
+  { code: "ru", name: "Русский" },
+  { code: "th", name: "ไทย", note: "Most item names stay in English, as they do in the Thai version of the game." },
+  { code: "tr", name: "Türkçe", note: "Path of Exile has no Turkish text, so item, gem and passive names stay in English." },
+  { code: "zh-CN", name: "简体中文", note: "Item, gem and passive names stay in English for now. Item modifiers are translated." },
+  { code: "zh-TW", name: "繁體中文" },
 ];
+
+export const LANGUAGE_BAND = {
+  title: "Twelve languages",
+  body: "Menus, stats and item text switch to your language. Item, gem and passive names come from the game’s own translations, and every number stays the same.",
+  width: 2400,
+  height: 1516,
+  alt: (name: string) => `The Items tab in ${name}, with an item tooltip`,
+};
+
+const LANGS: Rich[] = LANGUAGES.flatMap((l, i): Rich[] => [
+  ...(i === 0 ? [] : [i === LANGUAGES.length - 1 ? " and " : ", "]),
+  l.code === "en" ? l.name : { lang: l.code, text: l.name },
+]);
 
 export type Os = "windows" | "mac" | "linux";
 
@@ -387,7 +401,7 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: Rich[] }[] }[] = [
           " for PoE\u00a01. Both apps open the same files.",
         ],
       },
-      { q: "Which languages?", a: [...LANGS, ". Item, skill and passive names stay in English."] },
+      { q: "Which languages?", a: [...LANGS, ". Item, gem and passive names use the game’s own translations, except in Turkish and Simplified Chinese, where they stay in English."] },
       { q: "Which sites can the assistant read?", a: ["Only poe2db, poedb, the two Path of Exile wikis and pathofexile.com. It asks first."] },
     ],
   },
@@ -417,7 +431,7 @@ export const FAQ_PAGE: TextPage = {
         },
         {
           term: "Both games on every system",
-          text: ["One app covers Path of Exile\u00a01 and 2 in 9 languages, on Windows, macOS and Linux."],
+          text: ["One app covers Path of Exile\u00a01 and 2 in 12 languages, on Windows, macOS and Linux."],
         },
         {
           term: "Faster scoring",

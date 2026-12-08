@@ -6,9 +6,10 @@
   import Header from "#lib/components/Header.svelte";
   import Hero from "#lib/components/Hero.svelte";
   import Install from "#lib/components/Install.svelte";
+  import Languages from "#lib/components/Languages.svelte";
   import Proof from "#lib/components/Proof.svelte";
   import Seo from "#lib/components/Seo.svelte";
-  import { DISCORD_URL, FEATURES, HIGHLIGHTS, REPO_URL, SLIDES } from "#lib/content.js";
+  import { DISCORD_URL, FEATURES, HIGHLIGHTS, LANGUAGE_BAND, LANGUAGES, REPO_URL, SLIDES } from "#lib/content.js";
   import { FRAMES, frameSrc } from "#lib/demo.js";
   import { ASSET_V } from "#lib/asset-version.js";
   import { LATEST_URL, release } from "#lib/release.svelte.js";
@@ -34,12 +35,12 @@
         applicationCategory: "GameApplication",
         applicationSubCategory: "Build planner",
         operatingSystem: "Windows, Linux, macOS",
-        featureList: [...HIGHLIGHTS, ...FEATURES].map((f) => `${f.title}: ${f.body}`),
+        featureList: [...HIGHLIGHTS, LANGUAGE_BAND, ...FEATURES].map((f) => `${f.title}: ${f.body}`),
         downloadUrl: LATEST_URL,
         releaseNotes: `${REPO_URL}/releases`,
         softwareHelp: { "@type": "CreativeWork", url: `${SITE}faq` },
         screenshot: SLIDES.map((s) => `${SITE}assets/shots/${s.id}.webp?v=${ASSET_V}`),
-        inLanguage: ["en", "de", "es", "fr", "ja", "ko", "pt-BR", "ru", "th"],
+        inLanguage: LANGUAGES.map((l) => l.code),
         isAccessibleForFree: true,
         license: `${REPO_URL}/blob/main/LICENSE`,
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -116,6 +117,7 @@
       viewing = true;
     }}
   />
+  <Languages />
   <Install />
 </main>
 
