@@ -38,6 +38,7 @@
         <span class="group">
           <a class="link" href="/faq">FAQ</a>
           <a class="link" href="/team">Team</a>
+          <a class="link" href="/developers">Developers</a>
           <a class="link" href="/code-signing">Code signing policy</a>
           <a class="link" href="/privacy">Privacy policy</a>
         </span>

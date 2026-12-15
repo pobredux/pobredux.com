@@ -1,4 +1,5 @@
 <script lang="ts">
+  import CodeBlock from "./CodeBlock.svelte";
   import Footer from "./Footer.svelte";
   import Header from "./Header.svelte";
   import Icon from "./Icon.svelte";
@@ -14,6 +15,7 @@
       .toLowerCase()
       .replace(/\W+/g, "-")
       .replace(/^-|-$/g, "")}`;
+  const wide = $derived(page.sections.some((s) => s.items.some((i) => i.code)));
   const BREADCRUMB = $derived(
     `<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org",
@@ -42,7 +44,7 @@
 
 <Header download />
 
-<main id="main" class="text wrap">
+<main id="main" class="text wrap" class:wide>
   <h1>{page.title}</h1>
   {#if page.lede}
     <p class="lede"><RichText parts={page.lede} /></p>
@@ -70,7 +72,12 @@
         <dl>
           {#each s.items as item (item.term)}
             <dt id={slug(item.term)}>{item.term}</dt>
-            <dd><RichText parts={item.text} /></dd>
+            <dd>
+              <span class="t"><RichText parts={item.text} /></span>
+              {#if item.code}
+                <CodeBlock block={item.code} />
+              {/if}
+            </dd>
           {/each}
         </dl>
       </div>
@@ -92,6 +99,13 @@
     max-width: calc(var(--rail) + var(--rail-gap) + var(--measure) + 2 * var(--gutter));
     padding-top: 96px;
     padding-bottom: 120px;
+  }
+  .wide {
+    --measure: 46em;
+  }
+  .wide .t {
+    display: block;
+    max-width: 36em;
   }
   h1 {
     font-size: clamp(32px, 4.4vw, 48px);

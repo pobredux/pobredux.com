@@ -3,13 +3,19 @@ export type Rich = string | { code: string } | { mono: string } | { lang: string
 export const plain = (parts: Rich[]) =>
   parts.map((p) => (typeof p === "string" ? p : "code" in p ? p.code : "mono" in p ? p.mono : p.text)).join("");
 
+export interface CodeBlock {
+  file?: string;
+  lang: string;
+  text: string;
+}
+
 export interface TextPage {
   path: string;
   title: string;
   description: string;
   updated?: string;
   lede?: Rich[];
-  sections: { title: string; lede?: Rich[]; items: { term: string; text: Rich[] }[] }[];
+  sections: { title: string; lede?: Rich[]; items: { term: string; text: Rich[]; code?: CodeBlock }[] }[];
 }
 
 export const REPO_URL = "https://github.com/pobredux/pob-redux";
@@ -23,7 +29,7 @@ export const githubProfile = (login: string) => `https://github.com/${login}`;
 export const teamAvatar = (login: string) => `/assets/team/${login.toLowerCase()}.webp`;
 export const mergedChanges = (login: string) => `https://github.com/pobredux/pob-redux/pulls?q=is%3Apr+is%3Amerged+author%3A${login}`;
 
-export const CORPUS_BUILDS = "2,858";
+export const CORPUS_BUILDS = "5,382";
 
 const POB_PRS = (repo: string) => `https://github.com/PathOfBuildingCommunity/${repo}/pulls?q=is%3Apr+author%3Ajuddisjudd`;
 
@@ -108,7 +114,7 @@ export interface Slide {
 export const SLIDES: Slide[] = [
   {
     id: "overview",
-    alt: "The Overview tab of a Flameblast Gemling Legionnaire build, with 15,263,396 DPS, defences, gear and build health",
+    alt: "The Overview tab of a Whirling Blades Acolyte of Chayula build, with 2,474 DPS, defences, gear and skills",
     caption: "Damage, defences, gear and skills on one page.",
   },
   {
@@ -118,22 +124,22 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "items",
-    alt: "The Items tab with the Mageblood tooltip and what removing it changes",
+    alt: "The Items tab with the Grip of Kulemak tooltip and what equipping it in the first ring slot changes",
     caption: "PoB’s item tooltips, with what each item changes.",
   },
   {
     id: "calcs",
-    alt: "The Calcs tab with skill hit damage, ignite and cast rate sections",
+    alt: "The Calcs tab with skill hit damage, attack rate, crit and accuracy sections",
     caption: "Every PoB calc section and breakdown.",
   },
   {
     id: "optimize",
-    alt: "The Optimize tab with a gear result that adds 1,365,353 DPS and keeps every resistance at 75%",
+    alt: "The Optimize tab with a gear result that adds 5,406 DPS and raises fire, cold and lightning resistance to 75%",
     caption: "Optimize designs gear from the real mod pool.",
   },
   {
     id: "skills",
-    alt: "The Skills tab with socket groups and the DPS each support gem adds",
+    alt: "The Skills tab with socket groups and the DPS each gem adds, such as 298 DPS from Despair",
     caption: "The DPS each gem adds.",
   },
   {
@@ -143,44 +149,44 @@ export const SLIDES: Slide[] = [
   },
   {
     id: "poe1",
-    alt: "The Path of Exile 1 passive tree of a Righteous Fire Chieftain build, with the game menu set to POE1",
+    alt: "The Path of Exile 1 passive tree of a Righteous Fire Chieftain build, with PoB 2.69.1 in the status bar",
     caption: "Path of Exile 1 runs its own Path of Building.",
   },
 ];
 
-export type Tone = "life" | "mana" | "spirit" | "fire" | "cold" | "lightning" | "chaos";
+export type Tone = "life" | "mana" | "es" | "spirit" | "fire" | "cold" | "lightning" | "chaos";
 
 export const PROOF = {
-  build: "Flameblast Oil Grenade",
-  level: "Level 98",
-  ascendancy: "Gemling Legionnaire",
-  source: "Fubgun’s build, imported from Mobalytics.",
-  engine: "PoB 0.23.1 2450f2fc",
+  build: "Whirling Blades",
+  level: "Level 96",
+  ascendancy: "Acolyte of Chayula",
+  source: "The Acolyte of Decay build, imported from Mobalytics.",
+  engine: "PoB 0.26.0 3d6df1a6",
   groups: [
     {
       title: "Offence",
       rows: [
-        { label: "Hit DPS", value: "181,267.2" },
-        { label: "Ignite DPS", value: "15,082,128.8" },
-        { label: "Total DPS inc. Ignite", value: "15,263,396.0" },
+        { label: "Average Damage", value: "1,737.1" },
+        { label: "Attack Rate", value: "1.42" },
+        { label: "Hit DPS", value: "2,473.7" },
       ],
     },
     {
       title: "Resources",
       rows: [
-        { label: "Total Life", value: "3,257", tone: "life" },
-        { label: "Total Mana", value: "805", tone: "mana" },
-        { label: "Total Spirit", value: "150", tone: "spirit" },
+        { label: "Energy Shield", value: "4,795", tone: "es" },
+        { label: "Total Mana", value: "806", tone: "mana" },
+        { label: "Total Spirit", value: "113", tone: "spirit" },
       ],
     },
     {
       title: "Mitigation",
       rows: [
-        { label: "Effective Hit Pool", value: "138,304" },
-        { label: "Fire Max Hit", value: "23,777", tone: "fire" },
-        { label: "Cold Max Hit", value: "22,982", tone: "cold" },
-        { label: "Lightning Max Hit", value: "22,982", tone: "lightning" },
-        { label: "Chaos Max Hit", value: "15,516", tone: "chaos" },
+        { label: "Effective Hit Pool", value: "8,953" },
+        { label: "Phys Max Hit", value: "4,796" },
+        { label: "Fire Max Hit", value: "8,564", tone: "fire" },
+        { label: "Cold Max Hit", value: "10,426", tone: "cold" },
+        { label: "Lightning Max Hit", value: "11,698", tone: "lightning" },
       ],
     },
   ] as { title: string; rows: { label: string; value: string; tone?: Tone }[] }[],
@@ -205,15 +211,15 @@ export const HIGHLIGHTS: Highlight[] = [
   {
     id: "optimize",
     title: "Optimize",
-    body: "Optimize designs gear from the game’s real mod pool. Here it finds six items worth +1,365,353 DPS, and every resistance stays at 75%.",
-    alt: "An Optimize result that changes six items for 1,365,353 more DPS, with every resistance still at 75%",
+    body: "Optimize designs gear from the game’s real mod pool. Here it changes seven items. DPS goes from 2,591 to 7,997, and fire, cold and lightning resistance reach 75%.",
+    alt: "An Optimize result that changes seven items for 5,406 more DPS and raises fire, cold and lightning resistance to 75%",
     slide: "optimize",
   },
   {
     id: "assistant",
     title: "Assistant",
     body: "Ask about the open build in plain words. The assistant can make the change, then shows a before and after table so you can keep or undo it. It is optional and runs on an AI plan you already have, such as Claude or ChatGPT, or on a local model with Ollama.",
-    alt: "The assistant trading a curse node and a spare Intelligence point for Eldritch Will, with a before and after table and Keep and Undo buttons",
+    alt: "The assistant removing the Convalescence gem group to fix over-reserved Spirit for 0.8% of the DPS, with a before and after table and Keep and Undo buttons",
     slide: "assistant",
   },
   {
@@ -229,9 +235,11 @@ export const FEATURES: { title: string; body: string }[] = [
   { title: "Compare", body: "Put two builds side by side and compare them stat by stat." },
   { title: "Crafting", body: "Craft from the real mod pool and pick each affix tier." },
   { title: "Trade", body: "Run weighted trade searches for every gear slot." },
-  { title: "Path of Exile 1 and 2", body: "Switch games from the title bar." },
+  { title: "Path of Exile 1 and 2", body: "Switch games on the Builds page." },
   { title: "Passive tree", body: "The tree shows the game’s own art at full size." },
-  { title: "Your layout", body: "Arrange sections in the order you like." },
+  { title: "Your layout", body: "Build pages from any views side by side, and put the sidebar on either side." },
+  { title: "Bosses", body: "Measure damage against any PoE 2 boss, with its armour, evasion and resistances from the game files." },
+  { title: "Plugins", body: "Switch on the Atlas planner or the PoE 2 loot filter in Settings." },
   { title: "MCP server", body: "AI apps that support MCP can read and edit the open build." },
   { title: "Windows, macOS, Linux", body: "Runs natively on all three, without Wine." },
   { title: "Free", body: "Open source under the MIT licence, with no account." },
@@ -382,7 +390,7 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: Rich[] }[] }[] = [
   {
     title: "Using PoB Redux",
     items: [
-      { q: "Path of Exile 1 or 2?", a: ["Both. Switch from the title bar. The PoE\u00a01 assistant is in beta."] },
+      { q: "Path of Exile 1 or 2?", a: ["Both. Switch games on the Builds page. The PoE\u00a01 assistant is in beta."] },
       {
         q: "Which builds can I import?",
         a: [
@@ -427,6 +435,14 @@ export const FAQ_PAGE: TextPage = {
           term: "Assistant and MCP server",
           text: [
             "The optional assistant answers questions about your build and can change it. The MCP server lets other AI apps that support MCP read and edit the open build.",
+          ],
+        },
+        {
+          term: "Plugins",
+          text: [
+            "Optional features, each off until you switch it on in Settings > Plugins. The Atlas planner plans the atlas passive tree in both games, and the loot filter edits a PoE 2 filter built on NeverSink’s. The ",
+            { href: "/developers", text: "developer guide" },
+            " shows how to write one.",
           ],
         },
         {

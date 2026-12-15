@@ -25,7 +25,7 @@ export const MAC_GUIDE: TextPage = {
     {
       title: "Compatibility with PoB",
       items: [
-        { term: "Path of Exile 1 and 2", text: ["Both games run inside one app. Switch between PoE 1 and PoE 2 from the title bar."] },
+        { term: "Path of Exile 1 and 2", text: ["Both games run inside one app. Switch between PoE 1 and PoE 2 on the Builds page."] },
         {
           term: "Shared build folders",
           text: [

@@ -8,6 +8,7 @@
 - Build import guide: https://pobredux.com/import
 - FAQ, AI use disclosure and what PoB Redux adds to Path of Building: https://pobredux.com/faq
 - Team and contributors: https://pobredux.com/team
+- Write a plugin (developer guide): https://pobredux.com/developers
 - Source code and releases: https://github.com/pobredux/pob-redux
 - Bug reports: https://github.com/pobredux/pob-redux/issues
 - Discord: https://discord.pobredux.com/
@@ -20,7 +21,10 @@
 - Item crafting with each affix's tier, and a Trader with weighted searches and live listings after sign-in.
 - An optional assistant that answers questions about the open build and can change it, with Keep and Undo. It runs on the user's own Claude, ChatGPT, GitHub Copilot, Cursor, Grok, Kimi, OpenCode or Antigravity plan, or on Ollama. It can read poe2db, poedb, the two Path of Exile wikis and pathofexile.com, and asks before each lookup.
 - Imports from share codes, PoB XML, pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry, characters from a Path of Exile sign-in, and GGG planner files for Path of Exile 2.
-- Eleven themes (Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium, Ezomyr, Harvest, Wildwood, Kingsmarch), Path of Exile cursors, and sections you can drag into any order.
+- Eleven themes (Dark, Light, Wraeclast, Abyss, Breach, Ritual, Delirium, Ezomyr, Harvest, Wildwood, Kingsmarch), Path of Exile cursors, and a custom layout: pages built from any views side by side, with the sidebar on either side.
+- An enemy picker that measures damage against any Path of Exile 2 boss, with its armour, evasion and resistances from the game files.
+- Optional plugins, each off until switched on: an Atlas planner for both games and a Path of Exile 2 loot filter built on NeverSink's filter. Plugins are written in the open repository; the developer guide is at https://pobredux.com/developers.
+- Path of Exile 1 and 2 in one app. Switch games on the Builds page.
 - An optional local MCP server, so any MCP client can read and edit the open build.
 - Twelve languages: English, German, Spanish, French, Japanese, Korean, Brazilian Portuguese, Russian, Thai, Turkish, Simplified Chinese and Traditional Chinese. Item, gem and passive names use the game's own translations, except in Turkish and Simplified Chinese. Builds stay in the same Documents folders Path of Building uses.
 

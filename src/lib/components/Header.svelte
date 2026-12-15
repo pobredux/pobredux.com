@@ -11,6 +11,7 @@
   const PAGES = [
     { href: "/faq", label: "FAQ" },
     { href: "/team", label: "Team" },
+    { href: "/developers", label: "Developers", wide: true },
   ];
 </script>
 
@@ -20,7 +21,7 @@
     {#if links}
       <nav aria-label="Main">
         {#each PAGES as p (p.href)}
-          <a class="text-link" href={p.href} aria-current={page.url.pathname === p.href ? "page" : undefined}>{p.label}</a>
+          <a class="text-link" class:wide={p.wide} href={p.href} aria-current={page.url.pathname === p.href ? "page" : undefined}>{p.label}</a>
         {/each}
         <a class="icon-link" href={REPO_URL} aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
         <a class="icon-link" href={DISCORD_URL} aria-label="Discord" title="Discord"><Icon name="discord" /></a>
@@ -144,7 +145,8 @@
     }
   }
   @media (max-width: 480px) {
-    .icon-link {
+    .icon-link,
+    .wide {
       display: none;
     }
     .text-link {
