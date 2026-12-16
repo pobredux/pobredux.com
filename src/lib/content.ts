@@ -261,7 +261,7 @@ export const LANGUAGES: Language[] = [
   { code: "pt-BR", name: "Português (Brasil)" },
   { code: "ru", name: "Русский" },
   { code: "th", name: "ไทย", note: "Most item names stay in English, as they do in the Thai version of the game." },
-  { code: "tr", name: "Türkçe", note: "Path of Exile has no Turkish text, so item, gem and passive names stay in English." },
+  { code: "tr", name: "Türkçe", note: "Item, gem and passive names come from Path of Exile 2’s Turkish text. Path of Exile 1 has no Turkish yet, so they stay in English there." },
   { code: "zh-CN", name: "简体中文", note: "Item, gem and passive names stay in English for now. Item modifiers are translated." },
   { code: "zh-TW", name: "繁體中文" },
 ];
@@ -409,7 +409,7 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: Rich[] }[] }[] = [
           " for PoE\u00a01. Both apps open the same files.",
         ],
       },
-      { q: "Which languages?", a: [...LANGS, ". Item, gem and passive names use the game’s own translations, except in Turkish and Simplified Chinese, where they stay in English."] },
+      { q: "Which languages?", a: [...LANGS, ". Item, gem and passive names use the game’s own translations, except in Simplified Chinese and in Path of Exile 1 in Turkish, where they stay in English."] },
       { q: "Which sites can the assistant read?", a: ["Only poe2db, poedb, the two Path of Exile wikis and pathofexile.com. It asks first."] },
     ],
   },
