@@ -1,0 +1,27 @@
+{
+  "title": "在 Linux 上使用 Path of Building",
+  "description": "在 Linux 上使用 Path of Exile 1 和 2 的 Path of Building，不需要 Wine 或 Proton。提供 AppImage、.deb、.rpm 和 AUR，支持 x86_64 和 ARM64。",
+  "lede": "PoB Redux 是原生 Linux 应用。不需要 Wine、Lutris 或 Proton，就能运行 Path of Building 的计算。",
+  "artAlt": "Martial Artist 摆出低姿架势，周身环绕蓝光",
+  "install": "安装",
+  "sections": [
+    {
+      "id": "troubleshooting",
+      "title": "疑难解答",
+      "items": [
+        {
+          "term": "窗口一直是黑的",
+          "text": "用 `WEBKIT_DISABLE_DMABUF_RENDERER=1` 启动应用，并确认没有设置 `POB_REDUX_GPU`。如果仍是黑屏，请在[问题报告](issues)中告诉我们你的发行版和显卡。"
+        },
+        {
+          "term": "天赋树卡顿",
+          "text": "试试设置中的“图形”选项。如果更改后窗口变成空白，应用会自行恢复。"
+        },
+        {
+          "term": "更新",
+          "text": "AppImage 会自动更新。`.deb` 和 `.rpm` 会给出新版本的下载链接，AUR 包通过你的 AUR 助手更新。"
+        }
+      ]
+    }
+  ]
+}

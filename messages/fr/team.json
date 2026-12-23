@@ -1,0 +1,42 @@
+{
+  "title": "Équipe",
+  "description": "Qui fait PoB Redux. Judd dirige le projet avec une petite équipe, et des contributeurs envoient des changements sur GitHub.",
+  "lede": "PoB Redux est open source. Le code est sur [GitHub](repo), et tout le monde peut envoyer un changement.",
+  "artAlt": "Le Tacticien lève un pistolet au milieu de bannières rouges",
+  "lead": {
+    "role": "Responsable du projet",
+    "about": "Je dirige PoB Redux. J’envoie aussi des corrections et des données du jeu à Path of Building Community. Voici mes changements pour [Path of Exile 1](prs1) et [Path of Exile 2](prs2). J’ai écrit [ggpk-explorer](explorer), l’outil open source qui exporte les arbres des passifs depuis les fichiers du jeu. Je développe des logiciels depuis une vingtaine d’années. Pour en savoir plus sur moi : [juddscript.dev](judd)."
+  },
+  "member": {
+    "role": "Membre de l’équipe", "about": "Développe [Scalpel](scalpel), un outil pour modifier votre filtre de butin sans quitter la carte."
+  },
+  "contributors": {
+    "title": "Contributeurs",
+    "body": "Des personnes extérieures à l’équipe qui ont envoyé des changements. Chaque nom mène à leurs pull requests acceptées.",
+    "thanks": "Merci à toutes les personnes qui ont envoyé un changement. La liste complète est sur [GitHub](contributors)."
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "Contribuer",
+      "items": [
+        {
+          "term": "Relecture",
+          "text": "Rien ne vient d’un contributeur sans la relecture de Judd. La [FAQ](/faq#faq-ai-use-disclosure) explique comment les outils d’IA sont utilisés."
+        },
+        {
+          "term": "Versions signées",
+          "text": "Les propriétaires de l’équipe pobredux approuvent à la main chaque version Windows signée. La [politique de signature du code](/code-signing) donne les détails."
+        },
+        {
+          "term": "Path of Building",
+          "text": "PoB Redux utilise le code de calcul de Path of Building Community et lui renvoie des corrections. L’équipe de Path of Building ne développe pas PoB Redux et ne le cautionne pas."
+        },
+        {
+          "term": "Envoyer un changement",
+          "text": "Lisez le [guide de contribution](contributing), puis ouvrez une pull request sur [GitHub](repo). Les corrections de traduction sont aussi les bienvenues."
+        }
+      ]
+    }
+  ]
+}

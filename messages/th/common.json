@@ -1,0 +1,39 @@
+{
+  "skip": "ข้ามไปที่เนื้อหา",
+  "nav": {
+    "label": "เว็บไซต์",
+    "install": "ติดตั้ง",
+    "import": "นำเข้า",
+    "faq": "คำถามที่พบบ่อย",
+    "developers": "นักพัฒนา",
+    "team": "ทีมงาน",
+    "privacy": "ความเป็นส่วนตัว",
+    "signing": "การเซ็นโค้ด",
+    "language": "ภาษา"
+  },
+  "download": {
+    "windows": "ดาวน์โหลดสำหรับ Windows",
+    "mac": "ดาวน์โหลดสำหรับ macOS",
+    "linux": "ดาวน์โหลดสำหรับ Linux",
+    "alsoWindows": "มีสำหรับ [macOS](dmg) และ [Linux](appimage) ด้วย ใช้ฟรี",
+    "alsoMac": "มีสำหรับ [Windows](exe) และ [Linux](appimage) ด้วย ใช้ฟรี",
+    "alsoLinux": "มีสำหรับ [Windows](exe) และ [macOS](dmg) ด้วย ใช้ฟรี",
+    "phone": "PoB Redux ใช้งานบนคอมพิวเตอร์ ส่งหน้านี้ให้ตัวเองแล้วไปดาวน์โหลดบนเครื่องนั้น",
+    "share": "แชร์หรือคัดลอกลิงก์",
+    "copied": "คัดลอกลิงก์แล้ว"
+  },
+  "table": {
+    "windows": "ตัวติดตั้งที่เซ็นแล้ว",
+    "mac": "macOS 11 ขึ้นไป, Apple Silicon",
+    "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) หรือ [AUR](aur) สำหรับ x86_64 และ ARM64",
+    "version": "เวอร์ชัน {version}, {date}"
+  },
+  "footer": {
+    "label": "ส่วนท้าย",
+    "bug": "แจ้งบั๊ก",
+    "support": "สนับสนุนบน Ko-fi",
+    "independent": "PoB Redux เป็นโปรเจกต์อิสระ ทีม [Path of Building](pob) ไม่ได้เป็นผู้พัฒนาหรือให้การรับรอง และไม่มีส่วนเกี่ยวข้องกับ Grinding Gear Games"
+  },
+  "copy": "คัดลอก",
+  "copyDone": "คัดลอกแล้ว"
+}

@@ -1,0 +1,48 @@
+{
+  "title": "导入构筑",
+  "description": "从 pobb.in、Maxroll、Mobalytics、poe.ninja、分享码、你自己的角色或游戏内规划器打开 Path of Exile 1 和 2 的构筑。",
+  "lede": "把链接或分享码粘贴到构筑页面的输入框。PoB Redux 会自动识别格式。",
+  "artAlt": "Pathfinder 在绿光中拉弓",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "支持的来源",
+      "items": [
+        {
+          "term": "链接",
+          "text": "pobb.in、pob.codes、Maxroll、Mobalytics、poe.ninja、poe2db、poedb、Pastebin 和 Rentry。"
+        },
+        {
+          "term": "分享码和文件",
+          "text": "Path of Building 导出的任何代码，以及它的任何 XML 文件。"
+        },
+        {
+          "term": "你的角色",
+          "text": "在构筑页面使用 Path of Exile 登录，然后选择角色。PoB Redux 会载入它的天赋树、宝石和装备。"
+        },
+        {
+          "term": "游戏内规划器",
+          "text": "Path of Exile 2 把构筑方案保存为 `.build` 文件。PoB Redux 可以打开它们，也可以把构筑存成这种文件。"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "导入之后",
+      "items": [
+        {
+          "term": "沿着升级路线走",
+          "text": "Maxroll 规划器的链接带有升级步骤。拖动天赋树下方的滑块，就能查看任意等级的天赋树。"
+        },
+        {
+          "term": "和自己的对比",
+          "text": "打开“对比”标签页，添加第二个构筑。两者经过同样的计算。"
+        },
+        {
+          "term": "寻找提升空间",
+          "text": "“收益”按构筑给每个天赋打分，“优化”寻找更好的装备。"
+        }
+      ]
+    }
+  ]
+}

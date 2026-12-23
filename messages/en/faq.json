@@ -1,0 +1,62 @@
+{
+  "title": "Questions",
+  "seoTitle": "Frequently asked questions",
+  "description": "Quick answers about PoB Redux, what it adds to Path of Building, and how AI tools are used to build it.",
+  "lede": "[Judd](/team), the project lead, wrote these answers. If your question is not here, ask on [Discord](discord).",
+  "artAlt": "The Oracle holding a staff below a floating red crystal",
+  "sections": [
+    {
+      "id": "before-you-install",
+      "title": "Before you install",
+      "items": [
+        { "term": "Is it free?", "text": "Yes. It is open source under the MIT licence and needs no account. The assistant is optional, and runs on an AI plan you already have or on a local model." },
+        { "term": "Are the numbers the same as Path of Building?", "text": "It runs the same calculation code. Where they differ, PoB Redux carries a fix or a missing calculation that Path of Building has not released yet. The [list of those changes](patches) is on GitHub, and each one is tested on {builds} real builds." },
+        { "term": "Is the Windows installer signed?", "text": "Yes. Each release is built in public on GitHub and signed with a SignPath Foundation certificate. The [code signing policy](/code-signing) explains who approves it." },
+        { "term": "Does it send my data anywhere?", "text": "No analytics, telemetry or crash reports. It contacts pathofexile.com when you import your characters or search for trades. The [privacy policy](/privacy) lists every service and when it is used." }
+      ]
+    },
+    {
+      "id": "install-and-updates",
+      "title": "Install and updates",
+      "items": [
+        { "term": "Does it run on a Mac?", "text": "Yes, on macOS 11 or later with Apple Silicon. The first launch needs one extra step, which the [Mac guide](/mac) shows." },
+        { "term": "Does it run on Linux?", "text": "Yes, on x86_64 and ARM64. There is an AppImage, a `.deb`, an `.rpm` and an AUR package. See the [Linux guide](/linux)." },
+        { "term": "Does it update itself?", "text": "The Windows installer, the macOS app and the AppImage do. The `.deb` and `.rpm` link to the new download, and the AUR package updates through your AUR helper." }
+      ]
+    },
+    {
+      "id": "using-pob-redux",
+      "title": "Using PoB Redux",
+      "items": [
+        { "term": "Path of Exile 1 or 2?", "text": "Both. Switch games on the Builds page. The assistant for Path of Exile 1 is in beta." },
+        { "term": "Where are my builds?", "text": "In Path of Building’s own folders. Both apps open the same files. The [install page](/install#builds) has the paths." },
+        { "term": "Which builds can I import?", "text": "Share codes, Path of Building XML, and links from pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry. You can also sign in and [import your characters](/import)." },
+        { "term": "Which languages does it support?", "text": "The same twelve as this site. Item, gem and passive names use the game’s own translations. Simplified Chinese keeps those names in English, and so does Path of Exile 1 in Turkish." },
+        { "term": "Which sites can the assistant read?", "text": "Only poe2db, poedb, the two Path of Exile wikis and pathofexile.com. It asks first." }
+      ]
+    },
+    {
+      "id": "what-pob-redux-adds",
+      "title": "What it adds",
+      "items": [
+        { "term": "Optimize", "text": "It lists what is wrong with a build and suggests a fix for each problem. It can also design rare items from the game’s real mod pool." },
+        { "term": "Assistant and MCP server", "text": "The assistant answers questions about your build and can change it. The MCP server lets other AI apps that support MCP read and edit the open build." },
+        { "term": "Plugins", "text": "Optional features, each off until you switch it on in Settings. The [developer guide](/developers) shows how to write one." },
+        { "term": "Faster scoring", "text": "Power and other scans use all of your CPU cores. A test checks that the results match a run on one core." },
+        { "term": "Data from the game files", "text": "The passive trees and their art come straight from the game. I export them with [ggpk-explorer](explorer), an open-source tool I wrote." },
+        { "term": "Work sent to Path of Building", "text": "I send fixes and game data to Path of Building Community too. See my changes for [Path of Exile 1](prs1) and [Path of Exile 2](prs2)." }
+      ]
+    },
+    {
+      "id": "ai-use-disclosure",
+      "title": "How AI is used",
+      "lede": "I write code by hand and with AI tools. No code goes into the app until I have reviewed it, and I am responsible for every line.",
+      "items": [
+        { "term": "What AI does", "text": "It writes code and tests from a plan that I make. It also helps me search large projects, such as Path of Building’s own code. The translations of this site and the app start with AI too, and players correct them." },
+        { "term": "What I do", "text": "I design each feature and decide how it works. I write code by hand, and I rewrite AI code that does not meet my standards. I test each change on real builds in the app." },
+        { "term": "Checks on every change", "text": "Automatic checks and tests run on every change. My own tools also load real player builds from both games and compare their numbers before and after. I review every number that moves." },
+        { "term": "Contributions", "text": "Contributors can use AI tools too. They must name the tool, read every line, and run the checks themselves. The [contributing guide](aitools) has the full rules." }
+      ]
+    }
+  ]
+}

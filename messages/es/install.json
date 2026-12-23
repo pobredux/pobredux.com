@@ -1,0 +1,54 @@
+{
+  "title": "Instalar PoB Redux",
+  "description": "Instala PoB Redux en Windows, macOS o Linux. Usa tus carpetas actuales de Path of Building.",
+  "lede": "Para Windows, macOS y Linux. PoB Redux usa tus carpetas actuales de Path of Building.",
+  "artAlt": "El Herrero de Kitava golpea una espada en una forja al rojo vivo",
+  "windows": {
+    "steps": [
+      "Ejecuta el instalador. Está [firmado](/code-signing) con un certificado de SignPath Foundation.",
+      "Abre PoB Redux. La página Builds muestra lo que guardaste en Path of Building.",
+      "Cuando sale una versión nueva, la aplicación te ofrece instalarla."
+    ]
+  },
+  "mac": {
+    "steps": [
+      "Arrastra la aplicación del `.dmg` a Aplicaciones.",
+      "Ábrela. macOS bloquea el primer inicio porque Apple todavía no ha certificado la aplicación.",
+      "Abre Ajustes del Sistema, entra en Privacidad y seguridad y haz clic en Abrir igualmente. En macOS 14 o anterior, haz clic derecho en la aplicación y elige Abrir."
+    ],
+    "note": "Necesitas macOS 11 o posterior y Apple Silicon. La aplicación se actualiza sola.",
+    "guide": "Guía para Mac"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "[`pob-redux-bin`](aur) desde el AUR"
+      },
+      {
+        "name": "Debian, Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora, openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "Cualquier otra",
+        "how": "[AppImage](appimage). Ejecuta antes `chmod +x` sobre el archivo. Este paquete se actualiza solo."
+      },
+      {
+        "name": "Chromebook",
+        "how": "Activa Linux en Configuración y abre el [`.deb`](deb)."
+      }
+    ],
+    "note": "Todos los paquetes están en x86_64 y ARM64. Si el árbol va lento, prueba las opciones de Gráficos en Ajustes.",
+    "guide": "Guía para Linux"
+  },
+  "builds": {
+    "title": "Carpetas de builds",
+    "body": "Las dos aplicaciones abren los mismos archivos, así que puedes ir y volver.",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

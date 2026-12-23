@@ -1,12 +1,13 @@
 <script lang="ts">
-  import type { CodeBlock } from "#lib/content.js";
+  import { page } from "$app/state";
+  import type { CodeBlock } from "#lib/plugin-code.js";
 
   let { block }: { block: CodeBlock } = $props();
 
-  const LANG: Record<string, string> = { ts: "TypeScript", json: "JSON", svelte: "Svelte", toml: "TOML", rust: "Rust", sh: "Shell", text: "Text" };
-
   let copied = $state(false);
   let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const c = $derived(page.data.common);
 
   async function copy() {
     await navigator.clipboard.writeText(block.text);
@@ -16,84 +17,57 @@
   }
 </script>
 
-<figure class="code">
+<figure translate="no">
   <figcaption>
-    <span class="name">{block.file ?? LANG[block.lang] ?? block.lang}</span>
-    <button type="button" class="copy" onclick={copy} aria-label={copied ? "Copied" : `Copy ${block.file ?? "the code"}`}>
-      {copied ? "Copied" : "Copy"}
-    </button>
+    <span>{block.file ?? ""}</span>
+    <button type="button" onclick={copy} aria-live="polite">{copied ? c.copyDone : c.copy}</button>
   </figcaption>
   <pre><code>{block.text}</code></pre>
 </figure>
 
 <style>
-  .code {
-    margin: 14px 0 0;
-    border: 1px solid var(--line-1);
-    border-radius: var(--r-2);
+  figure {
+    margin-top: 14px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
     background: var(--bg-1);
-    overflow: hidden;
   }
   figcaption {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 34px;
-    padding: 0 4px 0 14px;
-    border-bottom: 1px solid var(--line-0);
+    padding-left: 16px;
+    border-bottom: 1px solid var(--line);
     color: var(--fg-2);
-    font-family: var(--font-mono);
-    font-size: var(--fs-sm);
+    font: 14px var(--font-mono);
   }
-  .name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  span {
+    overflow-wrap: anywhere;
   }
-  .copy {
+  button {
     appearance: none;
-    flex: none;
-    height: 26px;
-    padding: 0 10px;
+    min-height: 44px;
+    padding: 0 16px;
     border: 0;
-    border-radius: var(--r-1);
     background: none;
-    color: var(--fg-2);
-    font: inherit;
-    font-family: var(--font-ui);
+    color: var(--fg-1);
+    font: 500 15px var(--font-ui);
     cursor: pointer;
-    transition:
-      background-color 120ms linear,
-      color 120ms linear;
   }
-  .copy:hover {
-    background: var(--bg-hover);
-    color: var(--fg-0);
+  button:hover {
+    color: var(--hover);
   }
   pre {
     margin: 0;
-    padding: 12px 14px 14px;
+    padding: 14px 16px 16px;
     overflow-x: auto;
-    font-size: var(--fs-md);
-    line-height: 1.6;
     tab-size: 2;
   }
   pre code {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--fg-0);
-    font-size: inherit;
+    color: var(--fg-1);
+    font: 14px/1.6 var(--font-mono);
     white-space: pre;
-  }
-
-  @media (max-width: 600px) {
-    .copy {
-      height: 34px;
-    }
-    pre {
-      font-size: var(--fs-sm);
-    }
+    overflow-wrap: normal;
   }
 </style>

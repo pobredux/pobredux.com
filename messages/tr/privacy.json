@@ -1,0 +1,93 @@
+{
+  "title": "Gizlilik politikası",
+  "description": "PoB Redux'un ağ üzerinden neyi, kime ve ne zaman gönderdiği. Analiz verisi, telemetri veya çökme raporu göndermez.",
+  "updated": "Son güncelleme: 23 Aralık 2026",
+  "lede": "PoB Redux sizin bilgisayarınızda çalışır. Kendine ait bir hesabı yoktur ve analiz verisi, telemetri veya çökme raporu göndermez. Build'leriniz siz paylaşana kadar bilgisayarınızda kalır.",
+  "sections": [
+    {
+      "id": "on-its-own",
+      "title": "Kendiliğinden",
+      "items": [
+        {
+          "term": "Güncelleme denetimi",
+          "text": "Uygulama açıldıktan birkaç saniye sonra pobredux.com'a ve GitHub'a daha yeni bir sürüm olup olmadığını sorar."
+        },
+        {
+          "term": "Oyun dosyaları",
+          "text": "Dosyaları kurulum programında bulunmayan bir pasif ağacı veya özellik açtığınızda uygulama bunları art.pobredux.com'dan indirir."
+        },
+        {
+          "term": "Bu isteklerin gösterdikleri",
+          "text": "Her indirmede olduğu gibi sunucu IP adresinizi ve uygulama sürümünü görür. pobredux.com ve art.pobredux.com Cloudflare üzerinden çalışır, sürümler GitHub'dadır. İkisi de kendi gizlilik politikalarına göre olağan istek kayıtları tutar."
+        }
+      ]
+    },
+    {
+      "id": "when-you-ask",
+      "title": "Siz istediğinizde",
+      "items": [
+        {
+          "term": "Build bağlantısı açmak",
+          "text": "Uygulama build'i pobb.in, Maxroll veya poe.ninja gibi bağlantıdaki siteden indirir."
+        },
+        {
+          "term": "Build paylaşmak",
+          "text": "Uygulama build kodunu seçtiğiniz siteye yükler."
+        },
+        {
+          "term": "Path of Exile ile oturum açmak",
+          "text": "Uygulama karakterlerinizi listelemek, içe aktarmak ve ticarette arama yapmak için pathofexile.com ile konuşur. Oturum belirtecini sisteminizin kimlik bilgisi deposu saklar ve uygulama onu yalnızca pathofexile.com'a gönderir."
+        },
+        {
+          "term": "Asistan",
+          "text": "Asistan; Claude Code, Codex, GitHub Copilot veya Ollama gibi seçtiğiniz yapay zekâ uygulamasını çalıştırır. Mesajlarınız ve açık build, kendi hesabınızla ve o sağlayıcının gizlilik politikasına göre uygulamanın sağlayıcısına gider. Ollama bilgisayarınızda çalışır. 0.7.5 sürümüne kadar uygulama, Antigravity'yi ilk seçtiğinizde Google'dan bir bağlayıcı indirir. Sonraki sürümler, sizin kurduğunuz Google Antigravity CLI'yi kullanır. Asistan bir web sitesini okumadan önce sorar."
+        },
+        {
+          "term": "Kendi API anahtarlarınız",
+          "text": "TypeSafe, Cloudflare veya OpenRouter gibi deneysel bir model sağlayıcısı için API anahtarı eklerseniz, sorduğunuz build verisi o sağlayıcıya gider."
+        },
+        {
+          "term": "Sesle giriş",
+          "text": "İlk kullanımda uygulama Hugging Face'ten bir konuşma modeli indirir. Konuşma, bilgisayarınızda metne dönüştürülür."
+        },
+        {
+          "term": "MCP sunucusu",
+          "text": "Ayarlar'dan açana kadar kapalıdır. Açıldığında yalnızca bilgisayarınızdan gelen bağlantıları dinler ve bir belirteç ister."
+        }
+      ]
+    },
+    {
+      "id": "this-website",
+      "title": "Bu web sitesi",
+      "items": [
+        {
+          "term": "Ziyaret istatistikleri",
+          "text": "Ana sayfa, kendi sunucumuzdaki analiz aracı Umami'yi kullanır. Ziyaretleri sayar; tarayıcıyı, ülkeyi ve ziyaretçinin geldiği siteyi gösterir. Ziyaretlerin yaklaşık %15'inde ana sayfadaki kaydırma ve tıklamaları da kaydeder, yazılan her şeyi gizler."
+        },
+        {
+          "term": "Tarayıcınızın sakladıkları",
+          "text": "Seçtiğiniz dil ve on dakika boyunca son sürüm bilgisi. Çerez kullanmıyoruz."
+        },
+        {
+          "term": "Sürüm bilgisi",
+          "text": "İndirme düğmeleri doğru dosyayı göstersin diye tarayıcınız GitHub'a son sürümü sorar. Bu sırada GitHub IP adresinizi görür."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Sorular",
+      "items": [
+        {
+          "term": "Bu politikadaki değişiklikler",
+          "text": "Uygulama yeni bir şey göndermeye başlamadan önce bu sayfayı güncelleriz."
+        },
+        {
+          "term": "İletişim",
+          "text": "[GitHub](issues) veya [Discord](discord) üzerinden sorun."
+        }
+      ]
+    }
+  ],
+  "artAlt": "Suikastçı parmaklıklı bir pencerenin önünden atlıyor"
+}

@@ -1,0 +1,30 @@
+{
+  "title": "程式碼簽署政策",
+  "description": "PoB Redux 如何簽署 Windows 版本：由 SignPath.io 提供免費程式碼簽署，由 SignPath Foundation 提供憑證。",
+  "lede": "免費程式碼簽署由 [SignPath.io](signpath) 提供，憑證由 [SignPath Foundation](signpathorg) 提供。",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "政策",
+      "items": [
+        {
+          "term": "簽署哪些檔案",
+          "text": "Windows 安裝程式，以及它所安裝的 PoB Redux 程式。我們只簽署用本專案原始碼建置的檔案。開始簽署之前發布的版本沒有簽署。"
+        },
+        {
+          "term": "已簽署版本的製作過程",
+          "text": "公開的 [GitHub 儲存庫](repo)中的發行工作流程在 GitHub 代管的執行器上建置每個待簽署的檔案。SignPath 會核對每個檔案是否來自該工作流程。每次簽署請求都由核准人手動檢查並核准，之後 SignPath 才會簽署。"
+        },
+        {
+          "term": "團隊角色",
+          "text": "提交者和審查者：[pobredux 團隊成員](members)。核准人：[pobredux 團隊擁有者](owners)。擔任這些角色的每個人都使用雙重驗證登入 GitHub 和 SignPath。"
+        },
+        {
+          "term": "隱私權",
+          "text": "PoB Redux 不傳送使用分析、遙測或當機報告。[隱私權政策](/privacy)列出了應用程式連線的每項服務以及時機。"
+        }
+      ]
+    }
+  ],
+  "artAlt": "萬兵之主在夕陽下舉起長劍"
+}

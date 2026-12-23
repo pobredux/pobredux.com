@@ -1,0 +1,54 @@
+{
+  "title": "安裝 PoB Redux",
+  "description": "在 Windows、macOS 或 Linux 上安裝 PoB Redux。它使用你現有的 Path of Building 資料夾。",
+  "lede": "支援 Windows、macOS 和 Linux。PoB Redux 使用你現有的 Path of Building 資料夾。",
+  "artAlt": "奇塔弗工匠在熾熱的熔爐旁鍛打一把劍",
+  "windows": {
+    "steps": [
+      "執行安裝程式。它使用 SignPath Foundation 的憑證[簽署](/code-signing)。",
+      "開啟 PoB Redux。構築頁面會列出你在 Path of Building 中儲存的內容。",
+      "有新版本時，應用程式會提示你安裝。"
+    ]
+  },
+  "mac": {
+    "steps": [
+      "把應用程式從 `.dmg` 拖到「應用程式」。",
+      "開啟應用程式。Apple 尚未公證它，所以 macOS 會阻擋第一次啟動。",
+      "開啟「系統設定」，進入「隱私權與安全性」，按一下「強制打開」。在 macOS 14 或更早的版本上，在應用程式上按右鍵並選擇「打開」。"
+    ],
+    "note": "需要 macOS 11 或更新版本以及 Apple Silicon。應用程式會自動更新。",
+    "guide": "Mac 指南"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "AUR 中的 [`pob-redux-bin`](aur)"
+      },
+      {
+        "name": "Debian、Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora、openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "其他發行版",
+        "how": "[AppImage](appimage)。請先對它執行 `chmod +x`。這種套件會自動更新。"
+      },
+      {
+        "name": "Chromebook",
+        "how": "在設定中開啟 Linux，然後開啟 [`.deb`](deb)。"
+      }
+    ],
+    "note": "每種套件都有 x86_64 和 ARM64 版本。如果天賦樹不順暢，請試試設定中的「圖形」選項。",
+    "guide": "Linux 指南"
+  },
+  "builds": {
+    "title": "構築資料夾",
+    "body": "兩款應用程式開啟的是同一批檔案，可以隨時來回切換。",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

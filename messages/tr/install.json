@@ -1,0 +1,54 @@
+{
+  "title": "PoB Redux'u kurun",
+  "description": "PoB Redux'u Windows, macOS veya Linux'a kurun. Mevcut Path of Building klasörlerinizi kullanır.",
+  "lede": "Windows, macOS ve Linux için. PoB Redux mevcut Path of Building klasörlerinizi kullanır.",
+  "artAlt": "Kitava'nın Demircisi kor halindeki ocakta bir kılıcı dövüyor",
+  "windows": {
+    "steps": [
+      "Kurulum programını çalıştırın. SignPath Foundation sertifikasıyla [imzalıdır](/code-signing).",
+      "PoB Redux'u açın. Build'ler sayfası, Path of Building'de kaydettiklerinizi listeler.",
+      "Yeni bir sürüm çıktığında uygulama onu kurmayı önerir."
+    ]
+  },
+  "mac": {
+    "steps": [
+      "Uygulamayı `.dmg` içinden Uygulamalar klasörüne sürükleyin.",
+      "Açın. Apple uygulamayı henüz onaylamadığı için macOS ilk açılışı engeller.",
+      "Sistem Ayarları'nı, ardından Gizlilik ve Güvenlik'i açın ve Yine de Aç'a tıklayın. macOS 14 veya daha eskisinde uygulamaya sağ tıklayıp Aç'ı seçin."
+    ],
+    "note": "macOS 11 veya üstü ve Apple Silicon gerekir. Uygulama kendini günceller.",
+    "guide": "Mac rehberi"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "AUR'daki [`pob-redux-bin`](aur)"
+      },
+      {
+        "name": "Debian, Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora, openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "Diğerleri",
+        "how": "[AppImage](appimage). Önce dosya üzerinde `chmod +x` çalıştırın. Bu paket kendini günceller."
+      },
+      {
+        "name": "Chromebook",
+        "how": "Ayarlardan Linux'u açın, sonra [`.deb`](deb) dosyasını açın."
+      }
+    ],
+    "note": "Bütün paketler x86_64 ve ARM64 için var. Ağaç yavaşsa Ayarlar'daki Grafik seçeneklerini deneyin.",
+    "guide": "Linux rehberi"
+  },
+  "builds": {
+    "title": "Build klasörleri",
+    "body": "İki uygulama da aynı dosyaları açar, yani istediğiniz zaman birinden öbürüne geçebilirsiniz.",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

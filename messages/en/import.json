@@ -1,0 +1,27 @@
+{
+  "title": "Import a build",
+  "description": "Open Path of Exile 1 and 2 builds from pobb.in, Maxroll, Mobalytics, poe.ninja, a share code, your own character or the in-game planner.",
+  "lede": "Paste a link or a share code into the box on the Builds page. PoB Redux detects the format.",
+  "artAlt": "The Pathfinder drawing a bow in green light",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Supported sources",
+      "items": [
+        { "term": "Links", "text": "pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin and Rentry." },
+        { "term": "Share codes and files", "text": "Any code Path of Building exports, and any of its XML files." },
+        { "term": "Your characters", "text": "Sign in with Path of Exile on the Builds page, then pick a character. PoB Redux loads its tree, gems and gear." },
+        { "term": "The in-game planner", "text": "Path of Exile 2 saves its build plans as `.build` files. PoB Redux opens them and can save a build back as one." }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "After importing",
+      "items": [
+        { "term": "Follow the levelling path", "text": "Maxroll planner links include levelling steps. Drag the slider under the tree to see it at any level." },
+        { "term": "Compare it with yours", "text": "Open the Compare tab and add a second build. Both use the same calculations." },
+        { "term": "Look for upgrades", "text": "Power scores every passive against the build, and Optimize looks for better gear." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "title": "PoB Redux: build planning for Path of Exile 1 and 2",
+  "description": "A free desktop app for Path of Exile 1 and 2 that runs Path of Building’s own calculations. For Windows, macOS and Linux.",
+  "h1": "Build planning for Path of Exile 1 and 2",
+  "lede": "PoB Redux is a desktop app that uses Path of Building’s calculations. Your existing builds show up automatically.",
+  "castAlt": "Twelve Path of Exile 2 characters side by side, from the Smith of Kitava at his red forge to the Acolyte of Chayula in violet light",
+  "overviewAlt": "The Overview page with a level 97 Smith of Kitava: DPS, effective HP, gear, skills and defences",
+  "tree": {
+    "title": "The passive tree",
+    "body": "Hover over a passive to see how it changes your stats before you spend the point. Each ascendancy uses its full artwork from the game.",
+    "alt": "The passive tree around the Spirit Walker ascendancy, with the allocated path in gold"
+  },
+  "power": {
+    "title": "Find the best passives",
+    "body": "Turn on Power to score every passive for your build. Red adds damage and blue adds defence.",
+    "alt": "The tree with Power on. Red halos mark passives that add damage and blue halos mark defence"
+  },
+  "items": {
+    "title": "See what each item adds",
+    "body": "The tooltip shows the stats you lose without the item. Removing this helmet lowers effective HP by 21%.",
+    "more": "Paste gear straight from the game, craft your own from the real mod pool, or search trade for something better.",
+    "alt": "An item tooltip for a rare helmet, listing its mods and the stats lost by removing it"
+  },
+  "calcs": {
+    "title": "See where every number comes from",
+    "body": "Calcs has the same sections as Path of Building. Click a number to see every modifier behind it and the item, gem or passive it came from.",
+    "alt": "The Calcs page for a Storm Wave build, with the skill’s damage broken down by type"
+  },
+  "optimize": {
+    "title": "Optimize your gear",
+    "body": "Pick the slots, and Optimize designs rare items from the game’s mod pool. For this Spirit Walker it found 40,469 more DPS in a few seconds and capped fire and cold resistance.",
+    "more": "This result assumes perfect rolls. Use it as a target when you craft or trade.",
+    "alt": "An Optimize result for a Spirit Walker: DPS goes from 57,111 to 97,580"
+  },
+  "games": {
+    "title": "Path of Exile 1 and 2",
+    "body": "Each game uses its own version of Path of Building. Switch between them on the Builds page.",
+    "poe1": "Gladiator, Path of Exile 1",
+    "poe2": "Spirit Walker, Path of Exile 2",
+    "poe1Alt": "A level 100 Gladiator in Path of Exile 1",
+    "poe2Alt": "A level 95 Spirit Walker in Path of Exile 2"
+  },
+  "bring": {
+    "title": "Import a build",
+    "items": [
+      { "term": "Your existing builds", "text": "PoB Redux reads Path of Building’s folders, so your builds are listed the first time you open it." },
+      { "term": "Links and share codes", "text": "Paste a share code, or a link from Maxroll, Mobalytics, poe.ninja, pobb.in and [others](/import)." },
+      { "term": "Your character", "text": "Sign in with Path of Exile and choose a character." },
+      { "term": "The in-game planner", "text": "Open and save `.build` files from Path of Exile 2." }
+    ]
+  },
+  "also": {
+    "title": "More features",
+    "items": [
+      { "term": "Levelling paths", "text": "Step through a build’s passive tree level by level. Maxroll planner links include the levelling path." },
+      { "term": "Bosses", "text": "Test your damage against a specific boss in Path of Exile 2." },
+      { "term": "Atlas planner and loot filter editor", "text": "Both are plugins. Turn them on in Settings, or [write your own](/developers)." },
+      { "term": "Assistant", "text": "Optional. It runs on your own Claude or ChatGPT plan, or on a local model." }
+    ]
+  },
+  "cast2Alt": "Twelve more characters, from the Infernalist to the Oracle",
+  "get": { "title": "Download", "body": "Free and open source. No account, no telemetry." }
+}

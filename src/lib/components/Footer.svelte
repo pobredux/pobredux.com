@@ -1,162 +1,106 @@
 <script lang="ts">
+  import { page } from "$app/state";
   import Brand from "./Brand.svelte";
-  import Icon, { type IconName } from "./Icon.svelte";
-  import { DISCORD_URL, ISSUES_URL, KOFI_URL, POB_URL, REPO_URL } from "#lib/content.js";
+  import Rich from "./Rich.svelte";
+  import { DISCORD_URL, ISSUES_URL, KOFI_URL, REPO_URL } from "#lib/links.js";
+  import { localePath } from "#lib/locales.js";
 
-  const LINKS: { href: string; label: string; icon: IconName }[] = [
-    { href: DISCORD_URL, label: "Discord", icon: "discord" },
-    { href: REPO_URL, label: "GitHub", icon: "github" },
-    { href: ISSUES_URL, label: "Report a bug", icon: "bug" },
-    { href: KOFI_URL, label: "Support on Ko-fi", icon: "coffee" },
-  ];
+  const c = $derived(page.data.common);
+  const to = (path: string) => localePath(page.data.locale, path);
+  const groups = $derived([
+    [
+      [DISCORD_URL, "Discord"],
+      [REPO_URL, "GitHub"],
+      [KOFI_URL, c.footer.support],
+    ],
+    [
+      [ISSUES_URL, c.footer.bug],
+      [to("/privacy"), c.nav.privacy],
+      [to("/code-signing"), c.nav.signing],
+    ],
+  ]);
 </script>
 
-<footer class="foot">
-  <div class="in">
-    <div class="top">
-      <div class="who">
-        <Brand />
-        <p>A desktop build planner for Path of Exile 1 and 2.</p>
-      </div>
-      <nav aria-label="Community">
+<footer class="wrap">
+  <div class="grid">
+    <div class="about">
+      <Brand href={to("/")} />
+      <p><Rich text={c.footer.independent} /></p>
+    </div>
+    <nav aria-label={c.footer.label}>
+      {#each groups as links (links[0][0])}
         <ul>
-          {#each LINKS as l (l.href)}
-            <li><a href={l.href}><Icon name={l.icon} />{l.label}</a></li>
+          {#each links as [href, label] (href)}
+            <li><a {href}>{label}</a></li>
           {/each}
         </ul>
-      </nav>
-    </div>
-    <div class="legal">
-      <p>MIT licence. Calculations by <a class="link nowrap" href={POB_URL}>Path of Building Community</a>.</p>
-      <p>Not affiliated with Grinding Gear Games.</p>
-      <nav aria-label="Pages">
-        <span class="group">
-          <a class="link" href="/mac">Mac</a>
-          <a class="link" href="/linux">Linux</a>
-          <a class="link" href="/import">Import guide</a>
-        </span>
-        <span class="group">
-          <a class="link" href="/faq">FAQ</a>
-          <a class="link" href="/team">Team</a>
-          <a class="link" href="/developers">Developers</a>
-          <a class="link" href="/code-signing">Code signing policy</a>
-          <a class="link" href="/privacy">Privacy policy</a>
-        </span>
-      </nav>
-    </div>
+      {/each}
+    </nav>
   </div>
 </footer>
 
 <style>
-  .foot {
-    border-top: 1px solid var(--line-0);
-    background: var(--bg-1);
+  footer {
+    margin-top: 72px;
+    padding-bottom: 64px;
+    font-size: 16px;
   }
-  .in {
-    max-width: var(--wide-w);
-    margin: 0 auto;
-    padding: 40px var(--gutter) env(safe-area-inset-bottom);
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 40px 72px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
   }
-  .top {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 28px 40px;
-    padding-bottom: 36px;
-  }
-  .who p {
-    max-width: 320px;
-    margin-top: 12px;
+  p {
+    max-width: 22em;
+    margin-top: 8px;
     color: var(--fg-2);
-    font-size: var(--fs-md);
-    text-wrap: balance;
+    font-size: 15px;
+  }
+  p :global(a) {
+    color: inherit;
+    white-space: nowrap;
+  }
+  p :global(a:hover) {
+    color: var(--hover);
+  }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
   }
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin: 0;
+    margin: 4px 0 0;
     padding: 0;
     list-style: none;
   }
-  ul a {
+  li a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    min-height: 36px;
     color: var(--fg-1);
-    font-size: var(--fs-md);
-    transition: color 120ms linear;
+    line-height: 1.3;
+    text-decoration: none;
   }
-  ul a :global(svg) {
-    color: var(--fg-2);
-    font-size: 15px;
-    transition: color 120ms linear;
-  }
-  ul a:hover,
-  ul a:hover :global(svg) {
-    color: var(--fg-0);
-  }
-  .legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px 16px;
-    padding: 14px 0 16px;
-    border-top: 1px solid var(--line-0);
-    color: var(--fg-2);
-    font-size: var(--fs-sm);
-  }
-  .legal nav,
-  .group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
-  }
-  .legal nav {
-    column-gap: 40px;
-  }
-  .nowrap {
-    white-space: nowrap;
+  li a:hover {
+    color: var(--hover);
   }
 
-  @media (max-width: 600px) {
-    .in {
-      padding-top: 32px;
+  @media (max-width: 820px) {
+    footer {
+      margin-top: 56px;
+      padding-bottom: 40px;
     }
-    .top {
-      flex-direction: column;
-      gap: 24px;
-      padding-bottom: 24px;
-    }
-    nav[aria-label="Community"] {
-      width: 100%;
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 28px;
     }
     ul {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0 16px;
+      margin-top: 0;
     }
-    li {
-      border-top: 1px solid var(--line-0);
-    }
-    ul a {
-      display: flex;
-      width: 100%;
-      height: 44px;
-    }
-    .legal {
-      flex-direction: column;
-      gap: 8px;
-      padding: 16px 0 24px;
-      line-height: 1.6;
-    }
-    .legal nav {
-      margin-top: 6px;
-    }
-    .legal nav a {
-      display: inline-flex;
-      align-items: center;
-      min-height: 32px;
+    li a {
+      min-height: 44px;
     }
   }
 </style>

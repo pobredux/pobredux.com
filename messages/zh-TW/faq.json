@@ -1,0 +1,128 @@
+{
+  "title": "問題",
+  "seoTitle": "常見問題",
+  "description": "關於 PoB Redux 的簡短解答：它為 Path of Building 增加了什麼，以及開發中如何使用 AI 工具。",
+  "lede": "這些回答由專案負責人 [Judd](/team) 撰寫。沒找到你的問題，可以到 [Discord](discord) 發問。",
+  "artAlt": "天啟先知在懸浮的紅色水晶下手持法杖",
+  "sections": [
+    {
+      "id": "before-you-install",
+      "title": "安裝之前",
+      "items": [
+        {
+          "term": "免費嗎？",
+          "text": "免費。它以 MIT 授權條款開源，不需要帳號。助手是選用功能，使用你已有的 AI 方案或本機模型。"
+        },
+        {
+          "term": "數值和 Path of Building 一樣嗎？",
+          "text": "它執行同樣的計算程式碼。有差異的地方，是 PoB Redux 加入了 Path of Building 尚未發布的修正，或補上了缺少的計算。[這些修改的清單](patches)在 GitHub 上，每一項都用 {builds} 個真實構築測試過。"
+        },
+        {
+          "term": "Windows 安裝程式有簽署嗎？",
+          "text": "有。每個版本都在 GitHub 上公開建置，並使用 SignPath Foundation 的憑證簽署。由誰核准，見[程式碼簽署政策](/code-signing)。"
+        },
+        {
+          "term": "它會把我的資料傳到別處嗎？",
+          "text": "它不傳送使用分析、遙測或當機報告。匯入角色或搜尋交易時，它會連線到 pathofexile.com。[隱私權政策](/privacy)列出了每項服務以及使用的時機。"
+        }
+      ]
+    },
+    {
+      "id": "install-and-updates",
+      "title": "安裝和更新",
+      "items": [
+        {
+          "term": "能在 Mac 上執行嗎？",
+          "text": "能，需要 macOS 11 或更新版本以及 Apple Silicon。第一次啟動要多做一步，見 [Mac 指南](/mac)。"
+        },
+        {
+          "term": "能在 Linux 上執行嗎？",
+          "text": "能，支援 x86_64 和 ARM64。提供 AppImage、`.deb`、`.rpm` 和 AUR 套件。見 [Linux 指南](/linux)。"
+        },
+        {
+          "term": "會自動更新嗎？",
+          "text": "Windows 版、macOS 應用程式和 AppImage 會。`.deb` 和 `.rpm` 會提供新版本的下載連結，AUR 套件則透過你的 AUR 助手更新。"
+        }
+      ]
+    },
+    {
+      "id": "using-pob-redux",
+      "title": "使用",
+      "items": [
+        {
+          "term": "支援 Path of Exile 1 還是 2？",
+          "text": "兩款都支援。在構築頁面切換遊戲。Path of Exile 1 的助手還在測試階段。"
+        },
+        {
+          "term": "我的構築在哪裡？",
+          "text": "在 Path of Building 自己的資料夾裡。兩款應用程式開啟同一批檔案。路徑見[安裝頁面](/install#builds)。"
+        },
+        {
+          "term": "可以匯入哪些構築？",
+          "text": "分享碼、Path of Building 的 XML，以及 pobb.in、pob.codes、Maxroll、Mobalytics、poe.ninja、poe2db、poedb、Pastebin 和 Rentry 的連結。你也可以登入並[匯入自己的角色](/import)。"
+        },
+        {
+          "term": "支援哪些語言？",
+          "text": "與本網站相同的十二種。物品、寶石和天賦的名稱使用遊戲自己的翻譯。在簡體中文中，這些名稱保留英文，土耳其文的 Path of Exile 1 也是如此。"
+        },
+        {
+          "term": "助手能讀取哪些網站？",
+          "text": "只有 poe2db、poedb、兩個 Path of Exile 維基和 pathofexile.com。讀取前會先詢問。"
+        }
+      ]
+    },
+    {
+      "id": "what-pob-redux-adds",
+      "title": "它增加了什麼",
+      "items": [
+        {
+          "term": "最佳化",
+          "text": "它會列出構築的問題，並為每個問題提出解決辦法。它還能用遊戲真實的詞綴池設計稀有物品。"
+        },
+        {
+          "term": "助手和 MCP 伺服器",
+          "text": "助手可以回答關於構築的問題，也可以修改構築。透過 MCP 伺服器，其他支援 MCP 的 AI 應用程式可以讀取和編輯目前開啟的構築。"
+        },
+        {
+          "term": "外掛程式",
+          "text": "選用功能，在設定中開啟之前都是關閉的。[開發者指南](/developers)介紹了如何撰寫外掛程式。"
+        },
+        {
+          "term": "更快的評分",
+          "text": "「收益」等掃描會用上 CPU 的所有核心。有測試檢查結果與單核心執行一致。"
+        },
+        {
+          "term": "來自遊戲檔案的資料",
+          "text": "天賦樹和畫作直接來自遊戲。我用自己寫的開源工具 [ggpk-explorer](explorer) 匯出它們。"
+        },
+        {
+          "term": "提交給 Path of Building 的工作",
+          "text": "我也向 Path of Building Community 提交修正和遊戲資料。可以檢視我為 [Path of Exile 1](prs1) 和 [Path of Exile 2](prs2) 提交的修改。"
+        }
+      ]
+    },
+    {
+      "id": "ai-use-disclosure",
+      "title": "如何使用 AI",
+      "lede": "我手寫程式碼，也使用 AI 工具。任何程式碼在我審查之前都不會進入應用程式，每一行都由我負責。",
+      "items": [
+        {
+          "term": "AI 做什麼",
+          "text": "它依照我訂的計畫撰寫程式碼和測試，也幫我在大型專案中查找內容，例如 Path of Building 的程式碼。本網站和應用程式的翻譯同樣先由 AI 完成，再由玩家修正。"
+        },
+        {
+          "term": "我做什麼",
+          "text": "我設計每項功能，決定它如何運作。我手寫程式碼，也會重寫達不到我要求的 AI 程式碼。每項修改我都會在應用程式裡用真實構築測試。"
+        },
+        {
+          "term": "每次修改的檢查",
+          "text": "每次修改都會執行自動檢查和測試。我自己的工具還會載入兩款遊戲中玩家的真實構築，比較修改前後的數值。每個變動的數值我都會檢視。"
+        },
+        {
+          "term": "貢獻",
+          "text": "貢獻者也可以使用 AI 工具，但必須寫明所用工具、讀過每一行，並親自執行檢查。完整規則見[貢獻指南](aitools)。"
+        }
+      ]
+    }
+  ]
+}

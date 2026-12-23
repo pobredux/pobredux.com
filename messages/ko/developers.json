@@ -1,0 +1,258 @@
+{
+  "title": "개발자",
+  "description": "PoB Redux 플러그인을 만드는 방법. 플러그인은 도구 아래에 탭을 추가하고, 자체 텍스트, 데이터, Rust 명령, 어시스턴트 도구를 가질 수 있습니다.",
+  "lede": "플러그인은 PoB Redux에 선택 기능을 더합니다. 앱과 함께 배포되며, 사용자가 설정 > 플러그인에서 켜기 전까지는 꺼져 있습니다. 플러그인 하나가 [pob-redux 저장소](repo)의 폴더 하나이므로 풀 리퀘스트로 보냅니다.",
+  "artAlt": "피부에 빛나는 젬을 박은 젬링 리저네어",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "플러그인의 작동 방식",
+      "items": [
+        {
+          "term": "플러그인이 보이는 곳",
+          "text": "플러그인이 켜져 있으면 각 화면이 도구의 하위 탭이 되고 검색에도 나옵니다. 빌드 없이 열리는 화면도 만들 수 있습니다."
+        },
+        {
+          "term": "앱에 들어가는 것",
+          "text": "플러그인 코드는 설치 프로그램에 들어갑니다. 게임 데이터와 그림 같은 큰 파일은 사용자가 플러그인을 켤 때 내려받습니다. 끄면 그 파일은 지워지고 플러그인이 저장한 작업은 남습니다."
+        },
+        {
+          "term": "두 게임 모두",
+          "text": "플러그인 하나로 Path of Exile 1, 2, 또는 둘 다 지원할 수 있습니다. 화면과 도구는 지정한 게임에서만 나타납니다."
+        },
+        {
+          "term": "예시",
+          "text": "[아틀라스 플래너](src:plugins/atlas)는 두 게임의 아틀라스 특성 트리를 계획하며 이 안내의 모든 내용을 씁니다. [아이템 필터](src:plugins/loot-filter)는 NeverSink 필터를 바탕으로 한 PoE 2 필터를 편집합니다."
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "플러그인 시작하기",
+      "items": [
+        {
+          "term": "시작하기 전에",
+          "text": "먼저 앱을 빌드할 수 있게 준비하세요. Rust, Bun, 두 가지 Path of Building 체크아웃 등 필요한 것은 [기여 안내](src:CONTRIBUTING.md#build)에 있습니다. `bun run sync`와 `bun run tauri dev`를 차례로 실행해 앱이 켜지는지 확인하세요."
+        },
+        {
+          "term": "폴더 만들기",
+          "text": "`plugins/`에 폴더를 만드세요. 이 안내에서는 열려 있는 빌드의 직업과 레벨을 보여 주는 hello 플러그인을 만듭니다.",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "ID 정하기",
+          "text": "폴더 이름이 ID입니다. 소문자, 숫자, 하이픈을 2~40자로 쓰고 글자로 시작하세요. `page-`로 시작할 수 없고 `sidebar`나 `import`도 쓸 수 없습니다. 플러그인의 메시지 키, 이벤트, 폴더 이름도 이 ID로 시작합니다."
+        },
+        {
+          "term": "플러그인 정의하기",
+          "text": "`src/index.ts`가 정의를 내보냅니다. `author`와 `games`는 필수이며, 설정 > 플러그인에 이름, 설명과 함께 나옵니다. `games`는 `[\"poe1\"]`, `[\"poe2\"]` 또는 둘 다입니다.",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "화면",
+          "text": "화면마다 ID, 라벨, 어시스턴트용 영어 이름, 아이콘, 컴포넌트가 필요합니다. `minWidth`는 가장 좁은 너비(픽셀)이며 기본값은 480입니다. `needsBuild: false`로 하면 빌드 없이 열립니다. `games`는 화면을 플러그인이 지원하는 게임 중 일부로 제한합니다."
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "텍스트와 언어",
+      "items": [
+        {
+          "term": "메시지",
+          "text": "영어 텍스트를 `messages/en.json`에 넣으세요. 모든 키는 ID로 시작하고 하이픈은 밑줄로 바꿉니다. hello는 `hello_`, loot-filter는 `loot_filter_`입니다.",
+          "code": "messages"
+        },
+        {
+          "term": "파일 등록하기",
+          "text": "`project.inlang/settings.json`의 `pathPattern`에 플러그인의 메시지를 추가하세요.",
+          "code": "register-the-files"
+        },
+        {
+          "term": "다른 언어",
+          "text": "`en.json` 옆에 `de.json`처럼 언어마다 파일을 추가하세요. 어떤 언어에 없는 키는 영어로 나오므로 일부만 번역해도 괜찮습니다."
+        },
+        {
+          "term": "텍스트 쓰기",
+          "text": "코드에서 `m.hello_view()`를 호출하세요. 자리표시자가 있는 메시지는 `m.hello_build({ name, level, className })`처럼 객체를 받습니다. 라벨 표는 `$derived` 안에서 만드세요. 모듈 최상위에서 만들면 처음 만든 언어에 머무릅니다."
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "화면 만들기",
+      "items": [
+        {
+          "term": "Svelte 컴포넌트",
+          "text": "화면은 룬을 쓰는 Svelte 5 컴포넌트입니다. 이 예시는 PoB가 빌드를 다시 계산할 때마다 플러그인의 Rust 쪽에 요약을 요청합니다. `openBuild.rev`는 다시 계산할 때마다 바뀝니다.",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "가져오기",
+          "text": "플러그인은 `$lib/plugin-api`로만 앱을 가져옵니다. `svelte`, `svelte/*`, `@tauri-apps/plugin-dialog`와 자기 파일도 쓸 수 있습니다. 테스트에서는 `node:test`와 `node:assert/strict`를 쓸 수 있습니다. 그 밖의 것은 `bun run check:plugins`가 거부합니다."
+        },
+        {
+          "term": "스타일",
+          "text": "`--fg-1`, `--bg-2`, `--line-1` 같은 앱의 CSS 변수를 써서 사용자의 테마를 따르게 하세요. 앱은 어둡고 단색이며 가는 테두리를 씁니다. 색은 생명력, 마나, 희귀도처럼 뜻이 있을 때만 씁니다."
+        },
+        {
+          "term": "키보드 단축키",
+          "text": "사용자 지정 레이아웃 페이지에는 여러 화면이 함께 보일 수 있습니다. 단축키를 처리하기 전에 `moduleScope().owns()`를 확인하면 마지막으로 클릭한 화면만 반응합니다. `isTextField(e.target)`는 사용자가 글자를 입력하는 중인지 알려 줍니다."
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "플러그인 API",
+      "lede": "플러그인이 앱에서 쓸 수 있는 것은 모두 `$lib/plugin-api`에 있습니다.",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded`와 `blank`는 실제 빌드가 열려 있는지 알려 주고, `name`은 빌드 이름이며, `rev`는 PoB가 다시 계산할 때마다 바뀝니다."
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id`는 `\"poe1\"` 또는 `\"poe2\"`입니다."
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)`는 Rust 쪽의 명령을 실행합니다. `listen(event, handler)`는 거기서 보내는 이벤트를 받습니다. `file(path)`와 `json(path)`는 내려받은 플러그인 파일을 읽습니다."
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "입력란에 문장을 넣은 채로 어시스턴트를 엽니다. 보낼지는 사용자가 정합니다."
+        },
+        {
+          "term": "m",
+          "text": "플러그인의 메시지를 포함한 앱의 모든 메시지입니다."
+        },
+        {
+          "term": "컴포넌트",
+          "text": "`Icon`, `Kbd`, `MoreMenu`. `TreeCanvas`는 이동, 확대, 클릭 판정, 툴팁이 있는 특성 트리를 WebGL로 그리며, 레이어에는 `DrawList`, `LINE`, `cssColor`를 씁니다. 아틀라스 플래너가 사용합니다."
+        },
+        {
+          "term": "도우미",
+          "text": "`readClipboard`, `writeClipboard`, `openUrl`, `isTextField`, `modKey`, `keycaps`, `osKeys`, `moduleScope`, `scrollHint`."
+        },
+        {
+          "term": "소스",
+          "text": "전체 목록은 [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts)에, 타입은 [src/lib/view-registry.ts](src:src/lib/view-registry.ts)에 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "내려받는 데이터",
+      "lede": "게임 데이터와 그림 같은 큰 파일은 저장소와 설치 프로그램에 넣지 않습니다. 사용자가 플러그인을 켤 때 앱이 내려받습니다.",
+      "items": [
+        {
+          "term": "파일 만들기",
+          "text": "`scripts/`의 스크립트가 파일마다 SHA-256 해시를 이름으로 삼아 `target/plugin-data/<id>/store/`에 쓰고 `data.json`에 기록합니다. 저장소 폴더에서 실행하세요.",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "스크립트는 파일을 게임별로, 소문자 SHA-256 해시와 바이트 크기와 함께 적습니다. 확장자는 소문자나 숫자 1~8자입니다.",
+          "code": "data-json"
+        },
+        {
+          "term": "플러그인에 넘기기",
+          "text": "`src/index.ts`에서 `data.json`을 가져오세요.",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "파일 읽기",
+          "text": "`file(path)`는 이미지나 요청에 쓸 URL을 돌려주며, 열려 있는 게임에 그 파일이 없으면 null을 돌려줍니다. `json(path)`는 파일을 받아 해석합니다.",
+          "code": "read-the-files"
+        },
+        {
+          "term": "사용자 컴퓨터에서",
+          "text": "사용자가 플러그인을 켜면 앱이 열려 있는 게임의 파일을 내려받고 크기와 해시를 확인합니다. 준비될 때까지 화면에는 진행 상황과 다시 시도 버튼이 나옵니다."
+        },
+        {
+          "term": "업로드",
+          "text": "다운로드 서버에는 관리자가 파일을 올립니다. 접근 권한은 필요 없습니다. 개발용 빌드는 `target/plugin-data`를 바로 읽으므로 올리기 전에 시험할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Rust 쪽",
+      "lede": "PoB로 열린 빌드를 읽거나, 파일을 저장하거나, 어시스턴트에 도구를 제공하는 등 화면이 할 수 없는 일에는 `native/`를 추가하세요.",
+      "items": [
+        {
+          "term": "크레이트",
+          "text": "크레이트 이름은 `pobredux-plugin-<id>`로 하세요. 앱에서 의존하는 것은 `crates/pobredux-plugin-api`뿐입니다.",
+          "code": "the-crate"
+        },
+        {
+          "term": "Plugin 트레이트",
+          "text": "`Plugin`을 구현한 정적 `PLUGIN`을 내보내세요. `command`는 화면에서 온 `invoke`에 답합니다. `command`와 `call_tool`은 백그라운드 스레드에서 돌기 때문에 오래 걸려도 됩니다.",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "명령",
+          "text": "앱은 플러그인이 켜져 있고 열려 있는 게임이 지원 대상일 때만 명령을 실행합니다. 실패하면 사용자가 이해할 수 있는 메시지를 `Err`로 돌려주세요."
+        },
+        {
+          "term": "호스트",
+          "text": "`engine(method, params)`는 [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua)의 `get_build` 같은 메서드를 열려 있는 빌드에 실행합니다. `game()`은 열려 있는 게임입니다. `download`는 파일을 받고, 크기나 SHA-256이 다르면 거부합니다. `write_atomic`은 파일을 한 번에 씁니다. `emit(event, payload)`는 `listen`이 받는 이벤트를 보냅니다."
+        },
+        {
+          "term": "폴더",
+          "text": "`dir(Dir::Data)`는 저장한 계획처럼 계속 두는 작업을 위한 플러그인 전용 폴더입니다. `Dir::Config`는 설정용입니다. `Dir::Cache`는 다시 내려받을 수 있는 파일용이며, 플러그인을 끄면 앱이 지웁니다. `Dir::Documents`와 `Dir::Home`은 사용자의 폴더입니다."
+        },
+        {
+          "term": "크레이트 등록하기",
+          "text": "`Cargo.toml`의 워크스페이스 멤버에 `\"plugins/hello/native\"`를 넣고, `src-tauri/Cargo.toml`에 `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }`를 넣고, 플러그인을 `PLUGINS`에 추가하세요.",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "어시스턴트와 MCP",
+      "items": [
+        {
+          "term": "도구",
+          "text": "`tools`는 플러그인의 도구를 나열하고 `call_tool`이 실행합니다. 플러그인이 켜져 있고 열려 있는 게임이 지원 대상인 동안 앱의 MCP 서버에 포함됩니다. `assistant: true`로 하면 앱 안의 어시스턴트도 쓸 수 있습니다."
+        },
+        {
+          "term": "도구 결과",
+          "text": "인수가 잘못되면 `ToolError::Invalid`를, 작업이 실패하면 `ToolError::Failed`를 돌려주세요. 다른 창에 보이는 것을 바꿨다면 `changed: true`로 해서 그 창이 다시 읽게 하세요."
+        },
+        {
+          "term": "안내",
+          "text": "`guide`는 어시스턴트가 보는 앱 안내에서 플러그인 부분을 돌려줍니다. 버튼과 설정은 사용자가 보는 이름으로 적어야 어시스턴트가 설명할 수 있습니다."
+        },
+        {
+          "term": "지침과 주제",
+          "text": "`instructions`는 MCP 서버 지침에 한두 문장을 더합니다. `topics`는 어시스턴트의 자료실에 페이지를 더하며, 질문에 필요할 때 읽습니다."
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "확인하고 보내기",
+      "items": [
+        {
+          "term": "검사 실행하기",
+          "text": "`check:plugins`는 ID, 가져오기, 메시지 키, `data.json`, Rust 연결을 검사합니다. `check`는 앱과 모든 플러그인의 타입을 검사합니다. Rust 쪽이 있으면 Rust 테스트도 실행하세요.",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "앱에서 써 보기",
+          "text": "`bun run tauri dev`를 실행하고 설정 > 플러그인에서 켠 다음 도구를 여세요. 개발용 앱은 `src-tauri/`의 파일이 바뀔 때만 다시 빌드하므로, Rust 쪽을 바꾼 뒤에는 다시 시작하세요."
+        },
+        {
+          "term": "풀 리퀘스트 열기",
+          "text": "[기여 안내](src:CONTRIBUTING.md#write-a-plugin)를 읽고 플러그인 하나를 담은 풀 리퀘스트를 여세요. AI 도구를 썼다면 도구와 모델 이름을 밝히고, 모든 줄을 읽고, 검사를 직접 실행하세요. 단계별 설명은 [AI 도구 규칙](src:CONTRIBUTING.md#ai-tools)에 있습니다."
+        },
+        {
+          "term": "질문",
+          "text": "[Discord](discord)에서 묻거나 GitHub에 [이슈](issues)를 여세요."
+        }
+      ]
+    }
+  ]
+}

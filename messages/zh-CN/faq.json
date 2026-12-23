@@ -1,0 +1,128 @@
+{
+  "title": "问题",
+  "seoTitle": "常见问题",
+  "description": "关于 PoB Redux 的简短解答：它为 Path of Building 增加了什么，以及开发中如何使用 AI 工具。",
+  "lede": "这些回答由项目负责人 [Judd](/team) 撰写。没找到你的问题，可以到 [Discord](discord) 提问。",
+  "artAlt": "Oracle 在悬浮的红色水晶下手持法杖",
+  "sections": [
+    {
+      "id": "before-you-install",
+      "title": "安装之前",
+      "items": [
+        {
+          "term": "免费吗？",
+          "text": "免费。它以 MIT 许可证开源，不需要账号。助手是可选功能，使用你已有的 AI 套餐或本地模型。"
+        },
+        {
+          "term": "数值和 Path of Building 一样吗？",
+          "text": "它运行同样的计算代码。有差异的地方，是 PoB Redux 加入了 Path of Building 尚未发布的修复，或补上了缺失的计算。[这些改动的列表](patches)在 GitHub 上，每一项都用 {builds} 个真实构筑测试过。"
+        },
+        {
+          "term": "Windows 安装程序有签名吗？",
+          "text": "有。每个版本都在 GitHub 上公开构建，并使用 SignPath Foundation 的证书签名。由谁批准，见[代码签名政策](/code-signing)。"
+        },
+        {
+          "term": "它会把我的数据发到别处吗？",
+          "text": "它不发送使用分析、遥测或崩溃报告。导入角色或搜索交易时，它会连接 pathofexile.com。[隐私政策](/privacy)列出了每项服务以及使用的时机。"
+        }
+      ]
+    },
+    {
+      "id": "install-and-updates",
+      "title": "安装和更新",
+      "items": [
+        {
+          "term": "能在 Mac 上运行吗？",
+          "text": "能，需要 macOS 11 或更高版本以及 Apple Silicon。第一次启动要多做一步，见 [Mac 指南](/mac)。"
+        },
+        {
+          "term": "能在 Linux 上运行吗？",
+          "text": "能，支持 x86_64 和 ARM64。提供 AppImage、`.deb`、`.rpm` 和 AUR 包。见 [Linux 指南](/linux)。"
+        },
+        {
+          "term": "会自动更新吗？",
+          "text": "Windows 版、macOS 应用和 AppImage 会。`.deb` 和 `.rpm` 会给出新版本的下载链接，AUR 包通过你的 AUR 助手更新。"
+        }
+      ]
+    },
+    {
+      "id": "using-pob-redux",
+      "title": "使用",
+      "items": [
+        {
+          "term": "支持 Path of Exile 1 还是 2？",
+          "text": "两款都支持。在构筑页面切换游戏。Path of Exile 1 的助手还在测试阶段。"
+        },
+        {
+          "term": "我的构筑在哪里？",
+          "text": "在 Path of Building 自己的文件夹里。两款应用打开同一批文件。路径见[安装页面](/install#builds)。"
+        },
+        {
+          "term": "可以导入哪些构筑？",
+          "text": "分享码、Path of Building 的 XML，以及 pobb.in、pob.codes、Maxroll、Mobalytics、poe.ninja、poe2db、poedb、Pastebin 和 Rentry 的链接。你也可以登录并[导入自己的角色](/import)。"
+        },
+        {
+          "term": "支持哪些语言？",
+          "text": "与本网站相同的十二种。物品、宝石和天赋的名称使用游戏自己的翻译。在简体中文中，这些名称保留英文，土耳其语的 Path of Exile 1 也是如此。"
+        },
+        {
+          "term": "助手能读取哪些网站？",
+          "text": "只有 poe2db、poedb、两个 Path of Exile 维基和 pathofexile.com。读取前会先询问。"
+        }
+      ]
+    },
+    {
+      "id": "what-pob-redux-adds",
+      "title": "它增加了什么",
+      "items": [
+        {
+          "term": "优化",
+          "text": "它会列出构筑的问题，并为每个问题提出解决办法。它还能用游戏真实的词缀池设计稀有物品。"
+        },
+        {
+          "term": "助手和 MCP 服务器",
+          "text": "助手可以回答关于构筑的问题，也可以修改构筑。通过 MCP 服务器，其他支持 MCP 的 AI 应用可以读取和编辑当前打开的构筑。"
+        },
+        {
+          "term": "插件",
+          "text": "可选功能，在设置中打开之前都是关闭的。[开发者指南](/developers)介绍了如何编写插件。"
+        },
+        {
+          "term": "更快的打分",
+          "text": "“收益”等扫描会用上 CPU 的所有核心。有测试检查结果与单核运行一致。"
+        },
+        {
+          "term": "来自游戏文件的数据",
+          "text": "天赋树和画作直接来自游戏。我用自己写的开源工具 [ggpk-explorer](explorer) 导出它们。"
+        },
+        {
+          "term": "提交给 Path of Building 的工作",
+          "text": "我也向 Path of Building Community 提交修复和游戏数据。可以查看我为 [Path of Exile 1](prs1) 和 [Path of Exile 2](prs2) 提交的改动。"
+        }
+      ]
+    },
+    {
+      "id": "ai-use-disclosure",
+      "title": "如何使用 AI",
+      "lede": "我手写代码，也使用 AI 工具。任何代码在我审核之前都不会进入应用，每一行都由我负责。",
+      "items": [
+        {
+          "term": "AI 做什么",
+          "text": "它按照我制定的计划编写代码和测试，也帮我在大型项目中查找内容，例如 Path of Building 的代码。本网站和应用的翻译同样先由 AI 完成，再由玩家修正。"
+        },
+        {
+          "term": "我做什么",
+          "text": "我设计每项功能，决定它如何工作。我手写代码，也会重写达不到我要求的 AI 代码。每项改动我都会在应用里用真实构筑测试。"
+        },
+        {
+          "term": "每次改动的检查",
+          "text": "每次改动都会运行自动检查和测试。我自己的工具还会载入两款游戏中玩家的真实构筑，对比改动前后的数值。每个变动的数值我都会查看。"
+        },
+        {
+          "term": "贡献",
+          "text": "贡献者也可以使用 AI 工具，但必须写明所用工具、读过每一行，并亲自运行检查。完整规则见[贡献指南](aitools)。"
+        }
+      ]
+    }
+  ]
+}

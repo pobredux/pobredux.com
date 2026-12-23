@@ -1,0 +1,258 @@
+{
+  "title": "开发者",
+  "description": "为 PoB Redux 编写插件。插件会在“工具”下增加一个标签页，拥有自己的文本、数据、Rust 命令和助手工具。",
+  "lede": "插件为 PoB Redux 增加可选功能。它随应用一起发布，在用户于“设置 > 插件”中打开之前保持关闭。每个插件都是 [pob-redux 仓库](repo)中的一个文件夹，所以通过拉取请求提交。",
+  "artAlt": "皮肤中嵌着发光宝石的 Gemling Legionnaire",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "插件如何工作",
+      "items": [
+        {
+          "term": "插件显示在哪里",
+          "text": "插件打开时，它的每个视图都是“工具”的子标签页，也能在搜索中找到。视图可以在没有构筑时打开。"
+        },
+        {
+          "term": "随应用发布的内容",
+          "text": "插件的代码包含在安装程序中。游戏数据和图片等大文件在用户打开插件时下载。关闭插件会删除这些文件，但保留插件保存的内容。"
+        },
+        {
+          "term": "两款游戏都支持",
+          "text": "一个插件可以支持 Path of Exile 1、2 或两者。它的视图和工具只在它列出的游戏中出现。"
+        },
+        {
+          "term": "示例",
+          "text": "[异界天赋规划器](src:plugins/atlas)规划两款游戏的异界天赋树，用到了本指南的所有内容。[掉落过滤器](src:plugins/loot-filter)编辑基于 NeverSink 过滤器的 PoE 2 过滤器。"
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "开始编写插件",
+      "items": [
+        {
+          "term": "开始之前",
+          "text": "先准备好应用的构建环境。[贡献指南](src:CONTRIBUTING.md#build)列出了所需内容，例如 Rust、Bun 和两份 Path of Building 代码。依次运行 `bun run sync` 和 `bun run tauri dev`，确认应用能启动。"
+        },
+        {
+          "term": "新建文件夹",
+          "text": "在 `plugins/` 中新建一个文件夹。本指南会制作一个名为 hello 的插件，显示当前构筑的职业和等级。",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "选择 id",
+          "text": "文件夹名就是 id。使用 2 到 40 个小写字母、数字和连字符，并以字母开头。id 不能以 `page-` 开头，也不能是 `sidebar` 或 `import`。插件的文本键、事件和文件夹同样以 id 开头。"
+        },
+        {
+          "term": "定义插件",
+          "text": "`src/index.ts` 导出插件定义。`author` 和 `games` 是必填项，“设置 > 插件”会把它们与名称和说明一起显示。`games` 可以是 `[\"poe1\"]`、`[\"poe2\"]` 或两者。",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "视图",
+          "text": "每个视图都需要 id、标签、供助手使用的英文名、图标和组件。`minWidth` 是最小宽度，单位为像素，默认 480。`needsBuild: false` 让视图在没有构筑时也能打开。`games` 把视图限制在插件支持的部分游戏中。"
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "文本和语言",
+      "items": [
+        {
+          "term": "文本",
+          "text": "把英文文本放进 `messages/en.json`。每个键都以 id 开头，连字符换成下划线：hello 用 `hello_`，loot-filter 用 `loot_filter_`。",
+          "code": "messages"
+        },
+        {
+          "term": "登记文件",
+          "text": "把插件的文本加入 `project.inlang/settings.json` 的 `pathPattern`。",
+          "code": "register-the-files"
+        },
+        {
+          "term": "其他语言",
+          "text": "在 `en.json` 旁边为每种语言添加一个文件，例如 `de.json`。某种语言缺少的键会显示英文，所以只翻译一部分也没问题。"
+        },
+        {
+          "term": "使用文本",
+          "text": "在代码中调用 `m.hello_view()`。带占位符的文本接收一个对象，例如 `m.hello_build({ name, level, className })`。标签表要在 `$derived` 中创建，不要放在模块作用域，否则会一直保持最初的语言。"
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "视图",
+      "items": [
+        {
+          "term": "Svelte 组件",
+          "text": "视图是使用符文的 Svelte 5 组件。这个例子在 PoB 每次重新计算构筑时，向插件的 Rust 部分请求摘要。`openBuild.rev` 在每次重新计算后都会变化。",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "导入",
+          "text": "插件只能通过 `$lib/plugin-api` 导入应用的内容，还可以导入 `svelte`、`svelte/*`、`@tauri-apps/plugin-dialog` 和自己的文件。测试可以导入 `node:test` 和 `node:assert/strict`。`bun run check:plugins` 会拒绝其他任何导入。"
+        },
+        {
+          "term": "样式",
+          "text": "使用应用的 CSS 变量，例如 `--fg-1`、`--bg-2` 和 `--line-1`，让视图跟随用户的主题。应用采用深色单色风格和细边框。颜色只用来表达含义，例如生命、魔力和稀有度。"
+        },
+        {
+          "term": "键盘快捷键",
+          "text": "自定义布局页面可以同时显示多个视图。处理快捷键之前先检查 `moduleScope().owns()`，这样只有用户最后点击的视图会响应。`isTextField(e.target)` 可以判断用户是否正在输入。"
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "插件 API",
+      "lede": "插件能从应用中使用的一切都来自 `$lib/plugin-api`。",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` 和 `blank` 表示是否打开了真正的构筑，`name` 是它的名称，`rev` 在 PoB 每次重新计算时变化。"
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` 是 `\"poe1\"` 或 `\"poe2\"`。"
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` 运行 Rust 部分的命令。`listen(event, handler)` 接收它发出的事件。`file(path)` 和 `json(path)` 读取插件已下载的文件。"
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "打开助手，并把提示填入输入框。是否发送由用户决定。"
+        },
+        {
+          "term": "m",
+          "text": "应用中的所有文本，也包括插件自己的。"
+        },
+        {
+          "term": "组件",
+          "text": "`Icon`、`Kbd` 和 `MoreMenu`。`TreeCanvas` 用 WebGL 绘制天赋树，支持平移、缩放、命中检测和提示，并提供 `DrawList`、`LINE` 和 `cssColor` 用于图层。异界天赋规划器就使用它。"
+        },
+        {
+          "term": "辅助函数",
+          "text": "`readClipboard`、`writeClipboard`、`openUrl`、`isTextField`、`modKey`、`keycaps`、`osKeys`、`moduleScope` 和 `scrollHint`。"
+        },
+        {
+          "term": "源代码",
+          "text": "完整列表见 [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts)，类型见 [src/lib/view-registry.ts](src:src/lib/view-registry.ts)。"
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "下载数据",
+      "lede": "游戏数据和图片等大文件不放进仓库和安装程序。用户打开插件时，应用才会下载它们。",
+      "items": [
+        {
+          "term": "生成文件",
+          "text": "`scripts/` 中的脚本把每个文件以其 SHA-256 哈希命名，写入 `target/plugin-data/<id>/store/`，并登记到 `data.json`。请在仓库文件夹中运行。",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "脚本的输出把每个文件列在所属游戏下，附上小写的 SHA-256 哈希和以字节为单位的大小。扩展名为 1 到 8 个小写字母或数字。",
+          "code": "data-json"
+        },
+        {
+          "term": "传给插件",
+          "text": "在 `src/index.ts` 中导入 `data.json`。",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "读取文件",
+          "text": "`file(path)` 返回可用于图片或 fetch 的 URL；如果当前游戏没有该文件，则返回 null。`json(path)` 获取文件并解析。",
+          "code": "read-the-files"
+        },
+        {
+          "term": "在用户的电脑上",
+          "text": "用户打开插件时，应用会下载当前游戏的文件，并核对每个文件的大小和哈希。文件就绪之前，视图会显示进度和重试按钮。"
+        },
+        {
+          "term": "上传",
+          "text": "由维护者把文件上传到下载服务器，你不需要访问权限。开发版直接读取 `target/plugin-data`，所以上传之前就能测试。"
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Rust 部分",
+      "lede": "视图做不到的工作放在 `native/` 中：通过 PoB 读取当前构筑、保存文件，或为助手提供工具。",
+      "items": [
+        {
+          "term": "crate",
+          "text": "把 crate 命名为 `pobredux-plugin-<id>`。它依赖 `crates/pobredux-plugin-api`，不依赖应用的其他部分。",
+          "code": "the-crate"
+        },
+        {
+          "term": "Plugin trait",
+          "text": "导出一个实现了 `Plugin` 的静态 `PLUGIN`。`command` 响应视图发来的 `invoke`。`command` 和 `call_tool` 在后台线程中运行，可以阻塞。",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "命令",
+          "text": "只有在插件已打开、且当前游戏是它支持的游戏时，应用才会运行命令。出错时返回 `Err`，并附上用户能看懂的消息。"
+        },
+        {
+          "term": "宿主",
+          "text": "`engine(method, params)` 对当前构筑运行 [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) 中的方法，例如 `get_build`。`game()` 是当前游戏。`download` 下载文件，大小或 SHA-256 不符时会拒绝。`write_atomic` 一步写完文件。`emit(event, payload)` 发送由 `listen` 接收的事件。"
+        },
+        {
+          "term": "文件夹",
+          "text": "`dir(Dir::Data)` 是插件自己的文件夹，存放需要保留的内容，例如已保存的方案。`Dir::Config` 用于设置。`Dir::Cache` 用于可以重新下载的文件，关闭插件时应用会删除它。`Dir::Documents` 和 `Dir::Home` 是用户自己的文件夹。"
+        },
+        {
+          "term": "登记 crate",
+          "text": "把 `\"plugins/hello/native\"` 加入 `Cargo.toml` 的工作区成员，把 `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` 加入 `src-tauri/Cargo.toml`，再把插件加入 `PLUGINS`。",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "助手和 MCP",
+      "items": [
+        {
+          "term": "工具",
+          "text": "`tools` 列出插件的工具，`call_tool` 运行它们。插件打开且当前游戏受支持时，这些工具会加入应用的 MCP 服务器。设置 `assistant: true` 后，应用内的助手也能使用该工具。"
+        },
+        {
+          "term": "工具结果",
+          "text": "参数错误时返回 `ToolError::Invalid`，执行失败时返回 `ToolError::Failed`。如果调用改变了其他窗口显示的内容，请设置 `changed: true`，让它们重新读取。"
+        },
+        {
+          "term": "助手指南",
+          "text": "`guide` 返回助手所用应用指南中关于本插件的部分。按钮和设置请使用用户看到的名称，这样助手才能解释它们。"
+        },
+        {
+          "term": "说明和主题",
+          "text": "`instructions` 为 MCP 服务器的说明增加一两句话。`topics` 为助手的资料库增加页面，问题需要时助手会去阅读。"
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "检查并提交",
+      "items": [
+        {
+          "term": "运行检查",
+          "text": "`check:plugins` 检查 id、导入、文本键、`data.json` 和 Rust 接线。`check` 对应用和所有插件做类型检查。插件有 Rust 部分时，也要运行 Rust 测试。",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "在应用中试用",
+          "text": "运行 `bun run tauri dev`，在“设置 > 插件”中打开插件，然后打开“工具”。开发版只在 `src-tauri/` 中的文件变化时重新构建，所以修改 Rust 部分后请重启应用。"
+        },
+        {
+          "term": "发起拉取请求",
+          "text": "阅读[贡献指南](src:CONTRIBUTING.md#write-a-plugin)，然后发起一个只包含一个插件的拉取请求。如果用了 AI 工具，请写明工具和模型，读过每一行，并亲自运行检查。[AI 工具规则](src:CONTRIBUTING.md#ai-tools)解释了每个步骤。"
+        },
+        {
+          "term": "问题",
+          "text": "到 [Discord](discord) 提问，或在 GitHub 上新建 [issue](issues)。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "title": "Politique de confidentialité",
+  "description": "Ce que PoB Redux envoie sur le réseau, à qui et quand. Il n’envoie ni statistiques, ni télémétrie, ni rapports de plantage.",
+  "updated": "Mise à jour le 23 décembre 2026",
+  "lede": "PoB Redux fonctionne sur votre ordinateur. Il n’a pas de compte à lui et n’envoie ni statistiques, ni télémétrie, ni rapports de plantage. Vos builds restent sur votre ordinateur jusqu’à ce que vous en partagiez un.",
+  "sections": [
+    {
+      "id": "on-its-own",
+      "title": "De lui-même",
+      "items": [
+        {
+          "term": "Recherche de mises à jour",
+          "text": "Quelques secondes après son démarrage, l’application demande à pobredux.com et à GitHub s’il existe une version plus récente."
+        },
+        {
+          "term": "Fichiers du jeu",
+          "text": "Quand vous ouvrez un arbre des passifs ou une fonction dont les fichiers ne sont pas dans le programme d’installation, l’application les télécharge depuis art.pobredux.com."
+        },
+        {
+          "term": "Ce que montrent ces requêtes",
+          "text": "Comme tout téléchargement, elles montrent au serveur votre adresse IP et la version de l’application. pobredux.com et art.pobredux.com passent par Cloudflare, et GitHub héberge les versions. Tous deux gardent des journaux de requêtes habituels selon leurs propres politiques de confidentialité."
+        }
+      ]
+    },
+    {
+      "id": "when-you-ask",
+      "title": "À votre demande",
+      "items": [
+        {
+          "term": "Ouvrir le lien d’un build",
+          "text": "L’application télécharge le build depuis le site du lien, comme pobb.in, Maxroll ou poe.ninja."
+        },
+        {
+          "term": "Partager un build",
+          "text": "L’application envoie le code du build au site que vous choisissez."
+        },
+        {
+          "term": "Se connecter avec Path of Exile",
+          "text": "L’application communique avec pathofexile.com pour lister et importer vos personnages et pour chercher sur le site d’échange. Le gestionnaire d’identifiants de votre système garde le jeton de connexion, et l’application ne l’envoie qu’à pathofexile.com."
+        },
+        {
+          "term": "L’assistant",
+          "text": "L’assistant lance l’application d’IA de votre choix, comme Claude Code, Codex, GitHub Copilot ou Ollama. Vos messages et le build ouvert vont au fournisseur de cette application, avec votre propre compte et selon sa politique de confidentialité. Ollama fonctionne sur votre ordinateur. Jusqu’à la version 0.7.5, l’application télécharge un connecteur de Google la première fois que vous choisissez Antigravity. Les versions suivantes utilisent l’Antigravity CLI de Google, que vous installez vous-même. L’assistant demande avant de lire un site web."
+        },
+        {
+          "term": "Vos propres clés d’API",
+          "text": "Si vous ajoutez une clé d’API pour un fournisseur de modèles expérimental, comme TypeSafe, Cloudflare ou OpenRouter, les données du build sur lesquelles vous posez des questions vont à ce fournisseur."
+        },
+        {
+          "term": "Saisie vocale",
+          "text": "À la première utilisation, l’application télécharge un modèle vocal depuis Hugging Face. Il transforme la parole en texte sur votre ordinateur."
+        },
+        {
+          "term": "Le serveur MCP",
+          "text": "Il reste éteint jusqu’à ce que vous l’activiez dans les Paramètres. Il n’écoute ensuite que sur votre ordinateur et demande un jeton."
+        }
+      ]
+    },
+    {
+      "id": "this-website",
+      "title": "Ce site web",
+      "items": [
+        {
+          "term": "Statistiques de visite",
+          "text": "La page d’accueil utilise Umami, un outil de statistiques sur notre propre serveur. Il compte les visites et nous montre le navigateur, le pays et le site d’où vient un visiteur. Pour environ 15 % des visites, il enregistre aussi le défilement et les clics sur la page d’accueil, en masquant tout texte saisi."
+        },
+        {
+          "term": "Ce que garde votre navigateur",
+          "text": "La langue que vous choisissez et, pendant dix minutes, la dernière version. Nous ne déposons aucun cookie."
+        },
+        {
+          "term": "Informations de version",
+          "text": "Votre navigateur demande la dernière version à GitHub, pour que les boutons de téléchargement mènent au bon fichier. GitHub voit alors votre adresse IP."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "items": [
+        {
+          "term": "Changements de cette politique",
+          "text": "Nous mettons cette page à jour avant que l’application commence à envoyer quoi que ce soit de nouveau."
+        },
+        {
+          "term": "Contact",
+          "text": "Posez vos questions sur [GitHub](issues) ou [Discord](discord)."
+        }
+      ]
+    }
+  ],
+  "artAlt": "L’Assassin bondit devant une fenêtre à barreaux"
+}

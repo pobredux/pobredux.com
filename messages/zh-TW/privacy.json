@@ -1,0 +1,93 @@
+{
+  "title": "隱私權政策",
+  "description": "PoB Redux 透過網路傳送什麼、傳給誰、何時傳送。它不傳送使用分析、遙測或當機報告。",
+  "updated": "更新於 2026 年 12 月 23 日",
+  "lede": "PoB Redux 在你的電腦上執行。它沒有自己的帳號系統，不傳送使用分析、遙測或當機報告。在你分享之前，構築一直留在你的電腦上。",
+  "sections": [
+    {
+      "id": "on-its-own",
+      "title": "自動進行的連線",
+      "items": [
+        {
+          "term": "檢查更新",
+          "text": "啟動幾秒後，應用程式會向 pobredux.com 和 GitHub 查詢是否有新版本。"
+        },
+        {
+          "term": "遊戲檔案",
+          "text": "如果你開啟的天賦樹或功能所需檔案不在安裝程式中，應用程式會從 art.pobredux.com 下載。"
+        },
+        {
+          "term": "這些請求會透露什麼",
+          "text": "和任何下載一樣，伺服器會看到你的 IP 位址和應用程式版本。pobredux.com 和 art.pobredux.com 透過 Cloudflare 運作，發行版本存放在 GitHub。兩者都會依各自的隱私權政策保留一般的請求記錄。"
+        }
+      ]
+    },
+    {
+      "id": "when-you-ask",
+      "title": "由你發起的連線",
+      "items": [
+        {
+          "term": "開啟構築連結",
+          "text": "應用程式從連結所指的網站下載構築，例如 pobb.in、Maxroll 或 poe.ninja。"
+        },
+        {
+          "term": "分享構築",
+          "text": "應用程式把構築代碼上傳到你選擇的網站。"
+        },
+        {
+          "term": "使用 Path of Exile 登入",
+          "text": "應用程式與 pathofexile.com 通訊，以列出和匯入你的角色，並搜尋交易。登入權杖由系統的認證儲存區保管，應用程式只會把它傳送給 pathofexile.com。"
+        },
+        {
+          "term": "助手",
+          "text": "助手會執行你選擇的 AI 應用程式，例如 Claude Code、Codex、GitHub Copilot 或 Ollama。你的訊息和目前開啟的構築會透過你自己的帳號傳送給該應用程式的供應商，並適用其隱私權政策。Ollama 在你的電腦上執行。在 0.7.5 及更早版本中，首次選擇 Antigravity 時，應用程式會從 Google 下載一個連接器。之後的版本使用由你自行安裝的 Google Antigravity CLI。助手在讀取網站前會先詢問。"
+        },
+        {
+          "term": "你自己的 API 金鑰",
+          "text": "如果你為 TypeSafe、Cloudflare 或 OpenRouter 等實驗性模型供應商加入 API 金鑰，你詢問的構築資料會傳送給該供應商。"
+        },
+        {
+          "term": "語音輸入",
+          "text": "第一次使用時，應用程式會從 Hugging Face 下載語音模型。語音在你的電腦上轉換為文字。"
+        },
+        {
+          "term": "MCP 伺服器",
+          "text": "在設定中開啟之前，它一直關閉。開啟後，它只接受來自你電腦本身的連線，並要求權杖。"
+        }
+      ]
+    },
+    {
+      "id": "this-website",
+      "title": "本網站",
+      "items": [
+        {
+          "term": "造訪統計",
+          "text": "首頁使用 Umami，這是在我們自己伺服器上執行的分析工具。它統計造訪次數，並顯示訪客的瀏覽器、國家和來源網站。對於約 15% 的造訪，它還會記錄首頁上的捲動和點擊，輸入的內容會被隱藏。"
+        },
+        {
+          "term": "瀏覽器保存的內容",
+          "text": "你選擇的語言，以及保留十分鐘的最新版本資訊。我們不使用 Cookie。"
+        },
+        {
+          "term": "版本資訊",
+          "text": "瀏覽器會向 GitHub 查詢最新版本，讓下載按鈕指向正確的檔案。這時 GitHub 會看到你的 IP 位址。"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "問題",
+      "items": [
+        {
+          "term": "本政策的變更",
+          "text": "在應用程式開始傳送任何新內容之前，我們會先更新本頁。"
+        },
+        {
+          "term": "聯絡方式",
+          "text": "請到 [GitHub](issues) 或 [Discord](discord) 發問。"
+        }
+      ]
+    }
+  ],
+  "artAlt": "刺客從帶鐵欄的窗前躍過"
+}

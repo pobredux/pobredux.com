@@ -1,0 +1,258 @@
+{
+  "title": "Desarrolladores",
+  "description": "Escribe un complemento para PoB Redux. Añade una pestaña en Herramientas, con su propio texto, datos, comandos de Rust y herramientas para el asistente.",
+  "lede": "Un complemento añade una función opcional a PoB Redux. Viene con la aplicación y está apagado hasta que el usuario lo activa en Ajustes > Complementos. Cada complemento es una carpeta del [repositorio pob-redux](repo), así que se envía como pull request.",
+  "artAlt": "El Legionario gemita con gemas brillantes incrustadas en la piel",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "Cómo funcionan los complementos",
+      "items": [
+        {
+          "term": "Dónde aparece",
+          "text": "Mientras el complemento está activo, cada una de sus vistas es una subpestaña de Herramientas y aparece en la búsqueda. Una vista puede abrirse sin una build."
+        },
+        {
+          "term": "Qué viene con la aplicación",
+          "text": "El código del complemento viene en el instalador. Los archivos grandes, como datos del juego e ilustraciones, se descargan cuando el usuario lo activa. Al desactivarlo se borran, y se conserva lo que el complemento guardó."
+        },
+        {
+          "term": "Los dos juegos",
+          "text": "Un complemento puede servir para Path of Exile 1, 2 o los dos. Sus vistas y herramientas solo aparecen en los juegos que indica."
+        },
+        {
+          "term": "Ejemplos",
+          "text": "El [planificador del Atlas](src:plugins/atlas) planifica el árbol de pasivas del Atlas en los dos juegos y usa todas las partes de esta guía. El [filtro de botín](src:plugins/loot-filter) edita un filtro para PoE 2 basado en el de NeverSink."
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "Empezar un complemento",
+      "items": [
+        {
+          "term": "Antes de empezar",
+          "text": "Prepara primero la compilación de la aplicación. La [guía para colaborar](src:CONTRIBUTING.md#build) enumera lo que necesitas, como Rust, Bun y las dos copias de Path of Building. Ejecuta `bun run sync` y luego `bun run tauri dev` para comprobar que la aplicación arranca."
+        },
+        {
+          "term": "Crea una carpeta",
+          "text": "Crea una carpeta en `plugins/`. Esta guía construye un complemento llamado hello que muestra la clase y el nivel de la build abierta.",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "Elige un id",
+          "text": "El nombre de la carpeta es el id. Usa de 2 a 40 letras minúsculas, dígitos y guiones, y empieza por una letra. El id no puede empezar por `page-` ni ser `sidebar` o `import`. También es el comienzo de las claves de texto, los eventos y las carpetas del complemento."
+        },
+        {
+          "term": "Define el complemento",
+          "text": "`src/index.ts` exporta la definición. `author` y `games` son obligatorios, y Ajustes > Complementos los muestra con el nombre y la descripción. `games` es `[\"poe1\"]`, `[\"poe2\"]` o ambos.",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "Vistas",
+          "text": "Cada vista necesita un id, una etiqueta, un nombre en inglés para el asistente, un icono y un componente. `minWidth` es el ancho mínimo en píxeles, 480 por defecto. `needsBuild: false` permite abrir la vista sin una build. `games` limita una vista a algunos de los juegos del complemento."
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "Texto e idiomas",
+      "items": [
+        {
+          "term": "Mensajes",
+          "text": "Pon el texto en inglés en `messages/en.json`. Cada clave empieza por el id, con guiones bajos en lugar de guiones: `hello_` para hello y `loot_filter_` para loot-filter.",
+          "code": "messages"
+        },
+        {
+          "term": "Registra los archivos",
+          "text": "Añade los mensajes del complemento a `pathPattern` en `project.inlang/settings.json`.",
+          "code": "register-the-files"
+        },
+        {
+          "term": "Otros idiomas",
+          "text": "Añade un archivo por idioma junto a `en.json`, como `de.json`. Si a un idioma le falta una clave, se muestra el texto en inglés, así que una traducción parcial no rompe nada."
+        },
+        {
+          "term": "Usa el texto",
+          "text": "Llama a `m.hello_view()` en el código. Un mensaje con marcadores recibe un objeto, como `m.hello_build({ name, level, className })`. Construye las tablas de etiquetas dentro de `$derived`, nunca en el ámbito del módulo, o conservarán el idioma con el que se crearon."
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "La vista",
+      "items": [
+        {
+          "term": "Un componente de Svelte",
+          "text": "Una vista es un componente de Svelte 5 que usa runas. Este pide un resumen a la mitad en Rust cada vez que PoB recalcula la build. `openBuild.rev` cambia en cada recálculo.",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "Importaciones",
+          "text": "Un complemento importa la aplicación solo a través de `$lib/plugin-api`. También puede importar `svelte`, `svelte/*`, `@tauri-apps/plugin-dialog` y sus propios archivos. Las pruebas pueden importar `node:test` y `node:assert/strict`. `bun run check:plugins` rechaza cualquier otra importación."
+        },
+        {
+          "term": "Estilo",
+          "text": "Usa las variables CSS de la aplicación, como `--fg-1`, `--bg-2` y `--line-1`, para que la vista siga el tema del usuario. La aplicación es oscura, monocroma y usa bordes finos. El color siempre significa algo, como vida, maná o rareza."
+        },
+        {
+          "term": "Atajos de teclado",
+          "text": "Una página de diseño personalizado puede mostrar varias vistas a la vez. Comprueba `moduleScope().owns()` antes de atender un atajo, para que solo responda la última vista en la que el usuario hizo clic. `isTextField(e.target)` indica si el usuario está escribiendo."
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "API de complementos",
+      "lede": "Todo lo que un complemento puede usar de la aplicación viene de `$lib/plugin-api`.",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` y `blank` indican si hay una build real abierta, `name` es su nombre y `rev` cambia cada vez que PoB la recalcula."
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` es `\"poe1\"` o `\"poe2\"`."
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` ejecuta un comando en la mitad en Rust. `listen(event, handler)` recibe los eventos que emite. `file(path)` y `json(path)` leen los archivos descargados del complemento."
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "Abre el asistente con el texto en su cuadro de entrada. El usuario decide si lo envía."
+        },
+        {
+          "term": "m",
+          "text": "Todos los mensajes de la aplicación, incluidos los del complemento."
+        },
+        {
+          "term": "Componentes",
+          "text": "`Icon`, `Kbd` y `MoreMenu`. `TreeCanvas` dibuja un árbol de pasivas en WebGL con desplazamiento, zoom, detección de clics y descripción emergente, con `DrawList`, `LINE` y `cssColor` para sus capas. Lo usa el planificador del Atlas."
+        },
+        {
+          "term": "Utilidades",
+          "text": "`readClipboard`, `writeClipboard`, `openUrl`, `isTextField`, `modKey`, `keycaps`, `osKeys`, `moduleScope` y `scrollHint`."
+        },
+        {
+          "term": "Código fuente",
+          "text": "La lista completa está en [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts) y los tipos en [src/lib/view-registry.ts](src:src/lib/view-registry.ts)."
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "Datos descargables",
+      "lede": "Los archivos grandes, como datos del juego e ilustraciones, quedan fuera del repositorio y del instalador. La aplicación los descarga cuando el usuario activa el complemento.",
+      "items": [
+        {
+          "term": "Genera los archivos",
+          "text": "Un script en `scripts/` escribe cada archivo en `target/plugin-data/<id>/store/`, con su hash SHA-256 como nombre, y lo anota en `data.json`. Ejecútalo desde la carpeta del repositorio.",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "La salida del script lista cada archivo bajo su juego, con su hash SHA-256 en minúsculas y su tamaño en bytes. La extensión tiene de 1 a 8 letras minúsculas o dígitos.",
+          "code": "data-json"
+        },
+        {
+          "term": "Pásalo al complemento",
+          "text": "Importa `data.json` en `src/index.ts`.",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "Lee los archivos",
+          "text": "`file(path)` devuelve una URL para una imagen o una petición, o null si el juego abierto no tiene ese archivo. `json(path)` descarga el archivo y lo interpreta.",
+          "code": "read-the-files"
+        },
+        {
+          "term": "En el ordenador del usuario",
+          "text": "Cuando el usuario activa el complemento, la aplicación descarga los archivos del juego abierto y comprueba cada tamaño y hash. La vista muestra el progreso y un botón para reintentar hasta que están listos."
+        },
+        {
+          "term": "Subida",
+          "text": "Un responsable del proyecto sube los archivos al servidor de descargas. No necesitas acceso. Las compilaciones de desarrollo leen `target/plugin-data` directamente, así que puedes probar antes de la subida."
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "La mitad en Rust",
+      "lede": "Añade `native/` para lo que la vista no puede hacer: leer la build abierta a través de PoB, guardar archivos u ofrecer herramientas al asistente.",
+      "items": [
+        {
+          "term": "El crate",
+          "text": "Llama al crate `pobredux-plugin-<id>`. Depende de `crates/pobredux-plugin-api` y de nada más de la aplicación.",
+          "code": "the-crate"
+        },
+        {
+          "term": "El trait Plugin",
+          "text": "Exporta un `PLUGIN` estático que implemente `Plugin`. `command` responde a `invoke` desde la vista. `command` y `call_tool` se ejecutan en un hilo en segundo plano, así que pueden bloquear.",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "Comandos",
+          "text": "La aplicación solo ejecuta un comando mientras el complemento está activo y el juego abierto es uno de los suyos. Devuelve `Err` con un mensaje que el usuario pueda entender."
+        },
+        {
+          "term": "El host",
+          "text": "`engine(method, params)` ejecuta un método de [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) sobre la build abierta, como `get_build`. `game()` es el juego abierto. `download` descarga un archivo y lo rechaza si su tamaño o SHA-256 no coincide. `write_atomic` escribe un archivo en un solo paso. `emit(event, payload)` envía un evento que recibe `listen`."
+        },
+        {
+          "term": "Carpetas",
+          "text": "`dir(Dir::Data)` es la carpeta propia del complemento para lo que conserva, como planes guardados. `Dir::Config` es para ajustes. `Dir::Cache` es para archivos que puede volver a descargar, y la aplicación la borra al desactivar el complemento. `Dir::Documents` y `Dir::Home` son las carpetas del usuario."
+        },
+        {
+          "term": "Registra el crate",
+          "text": "Añade `\"plugins/hello/native\"` a los miembros del workspace en `Cargo.toml`, añade `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` a `src-tauri/Cargo.toml` y añade el complemento a `PLUGINS`.",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "Asistente y MCP",
+      "items": [
+        {
+          "term": "Herramientas",
+          "text": "`tools` lista las herramientas del complemento y `call_tool` las ejecuta. Se unen al servidor MCP de la aplicación mientras el complemento está activo y el juego abierto es uno de los suyos. Con `assistant: true`, el asistente de la aplicación también puede usar la herramienta."
+        },
+        {
+          "term": "Resultados",
+          "text": "Devuelve `ToolError::Invalid` si los argumentos son incorrectos y `ToolError::Failed` si el trabajo falla. Pon `changed: true` cuando la llamada cambie algo que muestran otras ventanas, para que lo vuelvan a leer."
+        },
+        {
+          "term": "Guía",
+          "text": "`guide` devuelve la sección del complemento en la guía de la aplicación que usa el asistente. Nombra los botones y ajustes tal como los ve el usuario, para que el asistente pueda explicarlos."
+        },
+        {
+          "term": "Instrucciones y temas",
+          "text": "`instructions` añade una o dos frases a las instrucciones del servidor MCP. `topics` añade páginas a la biblioteca del asistente, que las lee cuando una pregunta las necesita."
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "Comprobar y enviar",
+      "items": [
+        {
+          "term": "Ejecuta las comprobaciones",
+          "text": "`check:plugins` revisa el id, las importaciones, las claves de los mensajes, `data.json` y la conexión con Rust. `check` revisa los tipos de la aplicación y de todos los complementos. Ejecuta las pruebas de Rust si el complemento tiene esa mitad.",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "Pruébalo en la aplicación",
+          "text": "Ejecuta `bun run tauri dev`, activa el complemento en Ajustes > Complementos y abre Herramientas. La aplicación de desarrollo solo se recompila cuando cambian archivos de `src-tauri/`, así que reiníciala después de cambiar la mitad en Rust."
+        },
+        {
+          "term": "Abre un pull request",
+          "text": "Lee la [guía para colaborar](src:CONTRIBUTING.md#write-a-plugin) y abre un pull request con un solo complemento. Si usaste herramientas de IA, di cuál y qué modelo, lee cada línea y ejecuta tú las comprobaciones. Las [reglas sobre herramientas de IA](src:CONTRIBUTING.md#ai-tools) explican cada paso."
+        },
+        {
+          "term": "Preguntas",
+          "text": "Pregunta en [Discord](discord) o abre una [incidencia](issues) en GitHub."
+        }
+      ]
+    }
+  ]
+}

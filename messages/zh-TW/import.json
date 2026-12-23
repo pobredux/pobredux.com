@@ -1,0 +1,48 @@
+{
+  "title": "匯入構築",
+  "description": "從 pobb.in、Maxroll、Mobalytics、poe.ninja、分享碼、你自己的角色或遊戲內規劃器開啟 Path of Exile 1 和 2 的構築。",
+  "lede": "把連結或分享碼貼到構築頁面的輸入框。PoB Redux 會自動辨識格式。",
+  "artAlt": "追獵者在綠光中拉弓",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "支援的來源",
+      "items": [
+        {
+          "term": "連結",
+          "text": "pobb.in、pob.codes、Maxroll、Mobalytics、poe.ninja、poe2db、poedb、Pastebin 和 Rentry。"
+        },
+        {
+          "term": "分享碼和檔案",
+          "text": "Path of Building 匯出的任何代碼，以及它的任何 XML 檔案。"
+        },
+        {
+          "term": "你的角色",
+          "text": "在構築頁面使用 Path of Exile 登入，然後選擇角色。PoB Redux 會載入它的天賦樹、寶石和裝備。"
+        },
+        {
+          "term": "遊戲內規劃器",
+          "text": "Path of Exile 2 把構築計畫存成 `.build` 檔案。PoB Redux 可以開啟它們，也可以把構築存成這種檔案。"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "匯入之後",
+      "items": [
+        {
+          "term": "沿著升級路線走",
+          "text": "Maxroll 規劃器的連結帶有升級步驟。拖曳天賦樹下方的滑桿，就能檢視任意等級的天賦樹。"
+        },
+        {
+          "term": "和自己的對比",
+          "text": "開啟「對比」分頁，加入第二個構築。兩者經過同樣的計算。"
+        },
+        {
+          "term": "尋找提升空間",
+          "text": "「收益」依構築為每個天賦評分，「最佳化」尋找更好的裝備。"
+        }
+      ]
+    }
+  ]
+}

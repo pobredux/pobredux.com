@@ -1,0 +1,30 @@
+{
+  "title": "Política de firma de código",
+  "description": "Cómo firma PoB Redux sus versiones para Windows: firma de código gratuita de SignPath.io, certificado de SignPath Foundation.",
+  "lede": "Firma de código gratuita proporcionada por [SignPath.io](signpath), certificado de [SignPath Foundation](signpathorg).",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Política",
+      "items": [
+        {
+          "term": "Qué se firma",
+          "text": "El instalador de Windows y el programa PoB Redux que instala. Solo firmamos archivos compilados a partir del código fuente de este proyecto. Las versiones anteriores al inicio de la firma no están firmadas."
+        },
+        {
+          "term": "Cómo se hace una versión firmada",
+          "text": "El flujo de publicación del [repositorio público de GitHub](repo) compila cada archivo firmado en máquinas de GitHub. SignPath comprueba que cada archivo proviene de ese flujo. Un responsable revisa y aprueba a mano cada solicitud antes de que SignPath la firme."
+        },
+        {
+          "term": "Funciones del equipo",
+          "text": "Quienes suben y revisan cambios: [miembros del equipo pobredux](members). Quienes aprueban: [propietarios del equipo pobredux](owners). Todas las personas con estas funciones entran en GitHub y SignPath con autenticación de dos factores."
+        },
+        {
+          "term": "Privacidad",
+          "text": "PoB Redux no envía analíticas, telemetría ni informes de fallos. La [política de privacidad](/privacy) enumera cada servicio con el que se conecta la aplicación y cuándo."
+        }
+      ]
+    }
+  ],
+  "artAlt": "El Maestro de armas levanta una espada al atardecer"
+}

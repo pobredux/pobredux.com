@@ -1,0 +1,90 @@
+{
+  "title": "PoB Redux: planifica builds para Path of Exile 1 y 2",
+  "description": "Una aplicación de escritorio gratuita para Path of Exile 1 y 2 que usa los cálculos de Path of Building. Para Windows, macOS y Linux.",
+  "h1": "Planifica builds para Path of Exile 1 y 2",
+  "lede": "PoB Redux es una aplicación de escritorio que usa los cálculos de Path of Building. Tus builds actuales aparecen automáticamente.",
+  "castAlt": "Doce personajes de Path of Exile 2 uno junto a otro, desde el Herrero de Kitava en su forja roja hasta el Acólito de Chayula en luz violeta",
+  "overviewAlt": "La página Resumen con un Herrero de Kitava de nivel 97: DPS, vida efectiva, equipo, habilidades y defensas",
+  "tree": {
+    "title": "El árbol de pasivas",
+    "body": "Pasa el cursor por una pasiva para ver cómo cambia tus estadísticas antes de gastar el punto. Cada ascendencia usa su ilustración completa del juego.",
+    "alt": "El árbol de pasivas alrededor de la ascendencia Caminante espiritual, con el camino elegido en dorado"
+  },
+  "power": {
+    "title": "Encuentra las mejores pasivas",
+    "body": "Activa Poder y cada pasiva recibe una puntuación para tu build. El rojo suma daño. El azul suma defensa.",
+    "alt": "El árbol con Poder activado. Los halos rojos marcan pasivas que suman daño y los azules, defensa"
+  },
+  "items": {
+    "title": "Qué aporta cada objeto",
+    "body": "La descripción muestra lo que pierdes sin el objeto. Sin este casco, la vida efectiva baja un 21 %.",
+    "more": "Pega equipo directamente desde el juego, fabrica el tuyo con los modificadores reales o busca algo mejor en el comercio.",
+    "alt": "La descripción de un casco raro, con sus modificadores y las estadísticas que se pierden al quitarlo"
+  },
+  "calcs": {
+    "title": "De dónde sale cada número",
+    "body": "Cálculos tiene las mismas secciones que Path of Building. Haz clic en un número y verás cada modificador que hay detrás, y el objeto, la gema o la pasiva de donde viene.",
+    "alt": "La página Cálculos de una build de Ola de tormenta, con el daño desglosado por tipo"
+  },
+  "optimize": {
+    "title": "Optimiza tu equipo",
+    "body": "Elige las ranuras y Optimizar crea objetos raros para ellas con los modificadores del juego. A esta Caminante espiritual le encontró 40 469 DPS más en unos segundos, y de paso llevó al máximo las resistencias al fuego y al frío.",
+    "more": "Ese cálculo supone valores perfectos. Tómalo como una meta al fabricar o comprar.",
+    "alt": "Un resultado de Optimizar para una Caminante espiritual: el DPS pasa de 57 111 a 97 580"
+  },
+  "games": {
+    "title": "Path of Exile 1 y 2",
+    "body": "Cada juego usa su propia versión de Path of Building. Cambia de juego en la página Builds.",
+    "poe1": "Gladiador, Path of Exile 1",
+    "poe2": "Caminante espiritual, Path of Exile 2",
+    "poe1Alt": "Un Gladiador de nivel 100 en Path of Exile 1",
+    "poe2Alt": "Una Caminante espiritual de nivel 95 en Path of Exile 2"
+  },
+  "bring": {
+    "title": "Importar una build",
+    "items": [
+      {
+        "term": "Tus builds actuales",
+        "text": "PoB Redux lee las carpetas de Path of Building. Tus builds aparecen en la lista la primera vez que lo abres."
+      },
+      {
+        "term": "Enlaces y códigos para compartir",
+        "text": "Pega un código para compartir o un enlace de Maxroll, Mobalytics, poe.ninja, pobb.in y [otros sitios](/import)."
+      },
+      {
+        "term": "Tu personaje",
+        "text": "Inicia sesión con Path of Exile y elige uno."
+      },
+      {
+        "term": "El planificador del juego",
+        "text": "Abre y guarda sus archivos `.build`."
+      }
+    ]
+  },
+  "also": {
+    "title": "Más funciones",
+    "items": [
+      {
+        "term": "Rutas de subida de nivel",
+        "text": "Recorre el árbol de una build nivel a nivel. Los enlaces del planificador de Maxroll incluyen la ruta de subida de nivel."
+      },
+      {
+        "term": "Jefes",
+        "text": "Prueba tu daño contra un jefe concreto en Path of Exile 2."
+      },
+      {
+        "term": "Planificador del Atlas y editor de filtros de botín",
+        "text": "Los dos son complementos. Actívalos en Ajustes o [escribe el tuyo](/developers)."
+      },
+      {
+        "term": "Asistente",
+        "text": "Opcional. Funciona con tu propio plan de Claude o ChatGPT, o con un modelo local."
+      }
+    ]
+  },
+  "cast2Alt": "Otros doce personajes, desde la Infernalista hasta el Oráculo",
+  "get": {
+    "title": "Descargar",
+    "body": "Gratis y de código abierto. Sin cuenta ni telemetría."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Build içe aktarma",
+  "description": "Path of Exile 1 ve 2 build'lerini pobb.in, Maxroll, Mobalytics, poe.ninja, bir paylaşım kodu, kendi karakteriniz veya oyun içi planlayıcıdan açın.",
+  "lede": "Build'ler sayfasındaki kutuya bir bağlantı veya paylaşım kodu yapıştırın. PoB Redux biçimi otomatik olarak algılar.",
+  "artAlt": "Öncü yeşil ışıkta yayını geriyor",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Desteklenen kaynaklar",
+      "items": [
+        {
+          "term": "Bağlantılar",
+          "text": "pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin ve Rentry."
+        },
+        {
+          "term": "Paylaşım kodları ve dosyalar",
+          "text": "Path of Building'in dışa aktardığı her kod ve bütün XML dosyaları."
+        },
+        {
+          "term": "Karakterleriniz",
+          "text": "Build'ler sayfasında Path of Exile ile oturum açın ve bir karakter seçin. PoB Redux ağacını, taşlarını ve ekipmanını yükler."
+        },
+        {
+          "term": "Oyun içi planlayıcı",
+          "text": "Path of Exile 2, build planlarını `.build` dosyalarında saklar. PoB Redux bunları açar ve bir build'i aynı biçimde kaydedebilir."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "İçe aktardıktan sonra",
+      "items": [
+        {
+          "term": "Seviye atlama yolunu izleyin",
+          "text": "Maxroll planlayıcı bağlantıları seviye atlama adımlarını da getirir. Ağacı istediğiniz seviyede görmek için altındaki kaydırıcıyı sürükleyin."
+        },
+        {
+          "term": "Kendinizinkiyle karşılaştırın",
+          "text": "Karşılaştır sekmesini açın ve ikinci bir build ekleyin. İkisi de aynı hesaplardan geçer."
+        },
+        {
+          "term": "Geliştirecek yer arayın",
+          "text": "Etki her pasifi build'e göre puanlar, İyileştir daha iyi ekipman arar."
+        }
+      ]
+    }
+  ]
+}

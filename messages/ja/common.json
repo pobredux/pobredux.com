@@ -1,0 +1,39 @@
+{
+  "skip": "本文へ移動",
+  "nav": {
+    "label": "サイト",
+    "install": "インストール",
+    "import": "インポート",
+    "faq": "よくある質問",
+    "developers": "開発者向け",
+    "team": "チーム",
+    "privacy": "プライバシー",
+    "signing": "コード署名",
+    "language": "言語"
+  },
+  "download": {
+    "windows": "Windows 版をダウンロード",
+    "mac": "macOS 版をダウンロード",
+    "linux": "Linux 版をダウンロード",
+    "alsoWindows": "[macOS](dmg) 版と [Linux](appimage) 版もあります。無料です。",
+    "alsoMac": "[Windows](exe) 版と [Linux](appimage) 版もあります。無料です。",
+    "alsoLinux": "[Windows](exe) 版と [macOS](dmg) 版もあります。無料です。",
+    "phone": "PoB Redux はパソコン用のアプリです。このページを自分に送って、パソコンでダウンロードしてください。",
+    "share": "リンクを共有またはコピー",
+    "copied": "リンクをコピーしました"
+  },
+  "table": {
+    "windows": "署名済みインストーラー",
+    "mac": "macOS 11 以降、Apple Silicon",
+    "linux": "[AppImage](appimage)、[.deb](deb)、[.rpm](rpm)、[AUR](aur)。x86_64 と ARM64 に対応",
+    "version": "バージョン {version}、{date}"
+  },
+  "footer": {
+    "label": "フッター",
+    "bug": "不具合を報告",
+    "support": "Ko-fi で支援",
+    "independent": "PoB Redux は独立したプロジェクトです。[Path of Building](pob) のチームが開発・推奨しているものではありません。Grinding Gear Games とも提携していません。"
+  },
+  "copy": "コピー",
+  "copyDone": "コピーしました"
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Equipe",
+  "description": "Quem faz o PoB Redux. Judd lidera o projeto com uma equipe pequena, e colaboradores enviam mudanças pelo GitHub.",
+  "lede": "O PoB Redux é de código aberto. O código está no [GitHub](repo), e qualquer pessoa pode enviar uma mudança.",
+  "artAlt": "O Estrategista ergue uma pistola entre estandartes vermelhos",
+  "lead": {
+    "role": "Líder do projeto",
+    "about": "Eu lidero o PoB Redux. Também envio correções e dados do jogo para o Path of Building Community. Veja minhas mudanças para [Path of Exile 1](prs1) e [Path of Exile 2](prs2). Escrevi o [ggpk-explorer](explorer), a ferramenta de código aberto que exporta as árvores de passivas dos arquivos do jogo. Desenvolvo software há cerca de 20 anos. Há mais sobre mim em [juddscript.dev](judd)."
+  },
+  "member": {
+    "role": "Membro da equipe", "about": "Desenvolve o [Scalpel](scalpel), uma ferramenta para editar seu filtro de itens sem sair do mapa."
+  },
+  "contributors": {
+    "title": "Colaboradores",
+    "body": "Pessoas de fora da equipe que enviaram mudanças. Cada nome leva aos pull requests aceitos.",
+    "thanks": "Obrigado a todos que enviaram uma mudança. A lista completa está no [GitHub](contributors)."
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "Como contribuir",
+      "items": [
+        {
+          "term": "Revisão",
+          "text": "Nada de um colaborador entra sem a revisão do Judd. As [perguntas frequentes](/faq#faq-ai-use-disclosure) explicam como as ferramentas de IA são usadas."
+        },
+        {
+          "term": "Versões assinadas",
+          "text": "Os proprietários da equipe pobredux aprovam à mão cada versão assinada para Windows. A [política de assinatura de código](/code-signing) tem os detalhes."
+        },
+        {
+          "term": "Path of Building",
+          "text": "O PoB Redux usa o código de cálculo do Path of Building Community e envia correções de volta. A equipe do Path of Building não desenvolve nem endossa o PoB Redux."
+        },
+        {
+          "term": "Enviar uma mudança",
+          "text": "Leia o [guia de contribuição](contributing) e abra um pull request no [GitHub](repo). Correções nas traduções também são bem-vindas."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "title": "開発者向け",
+  "description": "PoB Redux のプラグインを書く方法。「ツール」にタブを追加し、独自の文章、データ、Rust コマンド、アシスタント用ツールを持てます。",
+  "lede": "プラグインは、PoB Redux に任意の機能を加えます。アプリに同梱され、「設定 > プラグイン」でオンにするまで動きません。プラグインは [pob-redux リポジトリ](repo)のフォルダー1つなので、プルリクエストで送ります。",
+  "artAlt": "肌に光るジェムを埋め込んだジェムリングリージョネア",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "プラグインの仕組み",
+      "items": [
+        {
+          "term": "表示される場所",
+          "text": "プラグインがオンの間、各ビューは「ツール」のサブタブになり、検索にも出ます。ビルドなしで開けるビューも作れます。"
+        },
+        {
+          "term": "アプリに入るもの",
+          "text": "プラグインのコードはインストーラーに入ります。ゲームデータや絵などの大きなファイルは、ユーザーがオンにしたときにダウンロードされます。オフにするとそれらは消え、プラグインが保存したものは残ります。"
+        },
+        {
+          "term": "どちらのゲームも",
+          "text": "1つのプラグインで Path of Exile 1、2、または両方に対応できます。ビューとツールは、指定したゲームでだけ表示されます。"
+        },
+        {
+          "term": "例",
+          "text": "[アトラスプランナー](src:plugins/atlas)は両方のゲームのアトラスパッシブツリーを計画するもので、このガイドの内容をすべて使っています。[ルートフィルター](src:plugins/loot-filter)は、NeverSink のフィルターを元にした PoE 2 のフィルターを編集します。"
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "プラグインを始める",
+      "items": [
+        {
+          "term": "始める前に",
+          "text": "先にアプリをビルドできるようにします。Rust、Bun、2つの Path of Building のチェックアウトなど、必要なものは[コントリビューションガイド](src:CONTRIBUTING.md#build)にあります。`bun run sync`、続けて `bun run tauri dev` を実行し、アプリが起動することを確かめてください。"
+        },
+        {
+          "term": "フォルダーを作る",
+          "text": "`plugins/` にフォルダーを作ります。このガイドでは、開いているビルドのクラスとレベルを表示する hello というプラグインを作ります。",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "ID を決める",
+          "text": "フォルダー名が ID になります。小文字、数字、ハイフンを2〜40文字で使い、最初は文字にします。`page-` で始めることはできず、`sidebar` と `import` も使えません。プラグインのメッセージキー、イベント、フォルダーもこの ID で始まります。"
+        },
+        {
+          "term": "プラグインを定義する",
+          "text": "`src/index.ts` が定義をエクスポートします。`author` と `games` は必須で、「設定 > プラグイン」に名前や説明と一緒に表示されます。`games` は `[\"poe1\"]`、`[\"poe2\"]`、または両方です。",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "ビュー",
+          "text": "ビューには ID、ラベル、アシスタント用の英語名、アイコン、コンポーネントが必要です。`minWidth` は最小の幅（ピクセル）で、既定は 480 です。`needsBuild: false` にすると、ビルドなしで開けます。`games` は、ビューをプラグインの一部のゲームに限ります。"
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "文章と言語",
+      "items": [
+        {
+          "term": "メッセージ",
+          "text": "英語の文章を `messages/en.json` に書きます。キーは必ず ID で始め、ハイフンはアンダースコアにします。hello なら `hello_`、loot-filter なら `loot_filter_` です。",
+          "code": "messages"
+        },
+        {
+          "term": "ファイルを登録する",
+          "text": "`project.inlang/settings.json` の `pathPattern` に、プラグインのメッセージを追加します。",
+          "code": "register-the-files"
+        },
+        {
+          "term": "ほかの言語",
+          "text": "`en.json` の隣に、`de.json` のように言語ごとのファイルを置きます。その言語にないキーは英語で表示されるので、途中までの翻訳でも問題ありません。"
+        },
+        {
+          "term": "文章を使う",
+          "text": "コードでは `m.hello_view()` を呼びます。プレースホルダーのあるメッセージには、`m.hello_build({ name, level, className })` のようにオブジェクトを渡します。ラベルの表は `$derived` の中で作ってください。モジュールの直下で作ると、最初の言語のままになります。"
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "ビュー",
+      "items": [
+        {
+          "term": "Svelte コンポーネント",
+          "text": "ビューは、ルーンを使う Svelte 5 のコンポーネントです。この例では、PoB がビルドを再計算するたびに、プラグインの Rust 側に概要を尋ねます。`openBuild.rev` は再計算のたびに変わります。",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "インポート",
+          "text": "プラグインがアプリからインポートできるのは `$lib/plugin-api` だけです。ほかに `svelte`、`svelte/*`、`@tauri-apps/plugin-dialog` と自分のファイルを使えます。テストでは `node:test` と `node:assert/strict` も使えます。それ以外は `bun run check:plugins` がエラーにします。"
+        },
+        {
+          "term": "見た目",
+          "text": "`--fg-1`、`--bg-2`、`--line-1` などアプリの CSS 変数を使うと、ユーザーのテーマに合います。アプリは暗い単色で、細い罫線を使います。色を使うのは、ライフ、マナ、レアリティなど意味があるときだけです。"
+        },
+        {
+          "term": "キーボードショートカット",
+          "text": "カスタムレイアウトのページでは、複数のビューが同時に表示されることがあります。ショートカットを処理する前に `moduleScope().owns()` を確かめると、最後にクリックされたビューだけが反応します。`isTextField(e.target)` で、入力中かどうかが分かります。"
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "プラグイン API",
+      "lede": "プラグインがアプリから使えるものは、すべて `$lib/plugin-api` にあります。",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` と `blank` は実際のビルドが開いているかどうか、`name` はその名前です。`rev` は PoB が再計算するたびに変わります。"
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` は `\"poe1\"` か `\"poe2\"` です。"
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` は Rust 側のコマンドを実行します。`listen(event, handler)` は Rust 側が出すイベントを受け取ります。`file(path)` と `json(path)` は、ダウンロードしたプラグインのファイルを読みます。"
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "入力欄に文章を入れた状態でアシスタントを開きます。送信するかどうかはユーザーが決めます。"
+        },
+        {
+          "term": "m",
+          "text": "アプリのすべてのメッセージ。プラグイン自身のものも含みます。"
+        },
+        {
+          "term": "コンポーネント",
+          "text": "`Icon`、`Kbd`、`MoreMenu`。`TreeCanvas` は WebGL でパッシブツリーを描き、移動、拡大縮小、当たり判定、ツールチップに対応します。レイヤーには `DrawList`、`LINE`、`cssColor` を使います。アトラスプランナーで使っています。"
+        },
+        {
+          "term": "補助関数",
+          "text": "`readClipboard`、`writeClipboard`、`openUrl`、`isTextField`、`modKey`、`keycaps`、`osKeys`、`moduleScope`、`scrollHint`。"
+        },
+        {
+          "term": "ソース",
+          "text": "全体の一覧は [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts)、型は [src/lib/view-registry.ts](src:src/lib/view-registry.ts) にあります。"
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "ダウンロードするデータ",
+      "lede": "ゲームデータや絵などの大きなファイルは、リポジトリにもインストーラーにも入れません。ユーザーがプラグインをオンにしたときに、アプリがダウンロードします。",
+      "items": [
+        {
+          "term": "ファイルを作る",
+          "text": "`scripts/` のスクリプトが、各ファイルを SHA-256 ハッシュの名前で `target/plugin-data/<id>/store/` に書き出し、`data.json` に記録します。リポジトリのフォルダーで実行してください。",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "スクリプトは、各ファイルをゲームごとに、小文字の SHA-256 ハッシュとバイト単位のサイズと一緒に出力します。拡張子は小文字か数字で1〜8文字です。",
+          "code": "data-json"
+        },
+        {
+          "term": "プラグインに渡す",
+          "text": "`src/index.ts` で `data.json` をインポートします。",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "ファイルを読む",
+          "text": "`file(path)` は画像や fetch に使う URL を返し、開いているゲームにそのファイルがなければ null を返します。`json(path)` はファイルを取得して解析します。",
+          "code": "read-the-files"
+        },
+        {
+          "term": "ユーザーのパソコンで起きること",
+          "text": "プラグインをオンにすると、アプリは開いているゲームのファイルをダウンロードし、サイズとハッシュを確かめます。準備ができるまで、ビューには進み具合と再試行ボタンが出ます。"
+        },
+        {
+          "term": "アップロード",
+          "text": "ダウンロード用サーバーへのアップロードはメンテナーが行います。アクセス権は要りません。開発版は `target/plugin-data` を直接読むので、アップロード前に試せます。"
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Rust 側",
+      "lede": "開いているビルドを PoB で読む、ファイルを保存する、アシスタントにツールを渡すなど、ビューだけではできない処理のために `native/` を追加します。",
+      "items": [
+        {
+          "term": "クレート",
+          "text": "クレート名は `pobredux-plugin-<id>` にします。アプリの中で依存するのは `crates/pobredux-plugin-api` だけです。",
+          "code": "the-crate"
+        },
+        {
+          "term": "Plugin トレイト",
+          "text": "`Plugin` を実装した static の `PLUGIN` をエクスポートします。`command` は、ビューからの `invoke` に答えます。`command` と `call_tool` はバックグラウンドのスレッドで動くので、処理を待たせても構いません。",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "コマンド",
+          "text": "アプリがコマンドを実行するのは、プラグインがオンで、開いているゲームが対象のときだけです。失敗したら、ユーザーが読んで分かるメッセージを `Err` で返してください。"
+        },
+        {
+          "term": "ホスト",
+          "text": "`engine(method, params)` は、`get_build` など [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) のメソッドを、開いているビルドに対して実行します。`game()` は開いているゲームです。`download` はファイルを取得し、サイズか SHA-256 が違えば拒否します。`write_atomic` はファイルを一度に書き込みます。`emit(event, payload)` は、`listen` が受け取るイベントを送ります。"
+        },
+        {
+          "term": "フォルダー",
+          "text": "`dir(Dir::Data)` は、保存したプランなどを残しておくプラグイン専用のフォルダーです。`Dir::Config` は設定用です。`Dir::Cache` はもう一度ダウンロードできるファイル用で、プラグインをオフにするとアプリが削除します。`Dir::Documents` と `Dir::Home` はユーザー自身のフォルダーです。"
+        },
+        {
+          "term": "クレートを登録する",
+          "text": "`Cargo.toml` のワークスペースメンバーに `\"plugins/hello/native\"` を、`src-tauri/Cargo.toml` に `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` を加え、プラグインを `PLUGINS` に追加します。",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "アシスタントと MCP",
+      "items": [
+        {
+          "term": "ツール",
+          "text": "`tools` はプラグインのツールを並べ、`call_tool` が実行します。プラグインがオンで、開いているゲームが対象の間、アプリの MCP サーバーに加わります。`assistant: true` にすると、アプリ内のアシスタントからも使えます。"
+        },
+        {
+          "term": "ツールの結果",
+          "text": "引数が正しくなければ `ToolError::Invalid`、処理に失敗したら `ToolError::Failed` を返します。ほかのウィンドウに表示中のものを変えたときは `changed: true` にすると、そのウィンドウが読み直します。"
+        },
+        {
+          "term": "ガイド",
+          "text": "`guide` は、アシスタントが読むアプリの案内のうち、プラグインの部分を返します。ボタンや設定は画面に出ている名前で書いてください。アシスタントが説明できるようになります。"
+        },
+        {
+          "term": "指示とトピック",
+          "text": "`instructions` は、MCP サーバーの指示に1〜2文を加えます。`topics` は、アシスタントのライブラリにページを加えます。質問に必要なときに読まれます。"
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "確認して送る",
+      "items": [
+        {
+          "term": "チェックを実行する",
+          "text": "`check:plugins` は ID、インポート、メッセージキー、`data.json`、Rust とのつながりを調べます。`check` は、アプリとすべてのプラグインの型を調べます。Rust 側があるときは Rust のテストも実行してください。",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "アプリで試す",
+          "text": "`bun run tauri dev` を実行し、「設定 > プラグイン」でオンにして「ツール」を開きます。開発版が再ビルドされるのは `src-tauri/` のファイルが変わったときだけなので、Rust 側を変えたら再起動してください。"
+        },
+        {
+          "term": "プルリクエストを開く",
+          "text": "[コントリビューションガイド](src:CONTRIBUTING.md#write-a-plugin)を読んでから、プラグイン1つにつき1つのプルリクエストを開いてください。AI ツールを使った場合は、ツールとモデルの名前を書き、すべての行を読み、チェックを自分で実行してください。手順は [AI ツールの決まり](src:CONTRIBUTING.md#ai-tools)で説明しています。"
+        },
+        {
+          "term": "質問",
+          "text": "[Discord](discord) で聞くか、GitHub で [issue](issues) を開いてください。"
+        }
+      ]
+    }
+  ]
+}

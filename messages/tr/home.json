@@ -1,0 +1,90 @@
+{
+  "title": "PoB Redux: Path of Exile 1 ve 2 için build planlama",
+  "description": "Path of Exile 1 ve 2 için ücretsiz bir masaüstü uygulaması. Path of Building'in kendi hesaplarını çalıştırır. Windows, macOS ve Linux için.",
+  "h1": "Path of Exile 1 ve 2 için build planlayın",
+  "lede": "PoB Redux, Path of Building'in hesaplarını kullanan bir masaüstü uygulamasıdır. Mevcut build'leriniz otomatik olarak listelenir.",
+  "castAlt": "Yan yana on iki Path of Exile 2 karakteri: kızıl ocağının başındaki Kitava'nın Demircisi'nden mor ışıktaki Chayula'nın Yardımcısı'na",
+  "overviewAlt": "97. seviye bir Kitava'nın Demircisi için Genel Bakış sayfası: DPS, etkili can, ekipman, yetenekler ve savunmalar",
+  "tree": {
+    "title": "Pasif ağacı",
+    "body": "İmleci bir pasifin üzerine getirerek puanı harcamadan önce değerlerinizi nasıl değiştirdiğini görün. Her yükseliş, oyundaki tam görselini kullanır.",
+    "alt": "Ruh Gezgini yükselişinin çevresindeki pasif ağacı, seçilen yol altın renginde"
+  },
+  "power": {
+    "title": "En iyi pasifleri bulun",
+    "body": "Etki'yi açın, her pasif build'inize göre puanlansın. Kırmızı hasar, mavi savunma ekler.",
+    "alt": "Etki açıkken ağaç. Kırmızı haleler hasar, mavi haleler savunma ekleyen pasifleri gösterir"
+  },
+  "items": {
+    "title": "Her eşyanın katkısını görün",
+    "body": "İpucu kutusu, eşya olmadan neler kaybedeceğinizi listeler. Bu miğferi çıkarırsanız etkili can %21 düşer.",
+    "more": "Ekipmanı doğrudan oyundan yapıştırın, gerçek mod havuzundan kendinizinkini üretin veya ticarette daha iyisini arayın.",
+    "alt": "Nadir bir miğferin ipucu kutusu: modları ve çıkarınca kaybedilen değerler"
+  },
+  "calcs": {
+    "title": "Her sayının kaynağını görün",
+    "body": "Hesaplar'da Path of Building'deki bölümlerin aynısı var. Bir sayıya tıklayın; arkasındaki her modu ve modun geldiği eşyayı, taşı veya pasifi görün.",
+    "alt": "Fırtına Dalgası kullanan bir build için Hesaplar sayfası, hasar türlere ayrılmış"
+  },
+  "optimize": {
+    "title": "Ekipmanınızı iyileştirin",
+    "body": "Yuvaları seçin, İyileştir oyunun mod havuzundan onlara nadir eşyalar kursun. Bu Ruh Gezgini için birkaç saniyede 40.469 DPS daha buldu, ateş ve soğuk direncini de üst sınıra çıkardı.",
+    "more": "Bu sonuç kusursuz mod değerleri varsayar. Üretirken veya satın alırken hedef olarak kullanın.",
+    "alt": "Bir Ruh Gezgini için İyileştir sonucu: DPS 57.111'den 97.580'e çıkıyor"
+  },
+  "games": {
+    "title": "Path of Exile 1 ve 2",
+    "body": "Her oyun kendi Path of Building sürümünü kullanır. Oyunu Build'ler sayfasından değiştirin.",
+    "poe1": "Gladiator, Path of Exile 1",
+    "poe2": "Ruh Gezgini, Path of Exile 2",
+    "poe1Alt": "Path of Exile 1'de 100. seviye bir Gladiator",
+    "poe2Alt": "Path of Exile 2'de 95. seviye bir Ruh Gezgini"
+  },
+  "bring": {
+    "title": "Build içe aktarma",
+    "items": [
+      {
+        "term": "Mevcut build'leriniz",
+        "text": "PoB Redux, Path of Building'in klasörlerini okur. Build'leriniz ilk açılışta listededir."
+      },
+      {
+        "term": "Bağlantılar ve paylaşım kodları",
+        "text": "Bir paylaşım kodu ya da Maxroll, Mobalytics, poe.ninja, pobb.in ve [diğer sitelerden](/import) bir bağlantı yapıştırın."
+      },
+      {
+        "term": "Karakteriniz",
+        "text": "Path of Exile ile oturum açın ve birini seçin."
+      },
+      {
+        "term": "Oyun içi planlayıcı",
+        "text": "`.build` dosyalarını açın ve kaydedin."
+      }
+    ]
+  },
+  "also": {
+    "title": "Diğer özellikler",
+    "items": [
+      {
+        "term": "Seviye atlama yolları",
+        "text": "Bir build'in ağacını seviye seviye inceleyin. Maxroll planlayıcı bağlantıları seviye atlama yolunu da içerir."
+      },
+      {
+        "term": "Boss'lar",
+        "text": "Path of Exile 2'de hasarınızı belirli bir boss'a karşı deneyin."
+      },
+      {
+        "term": "Atlas planlayıcı ve ganimet filtresi düzenleyici",
+        "text": "İkisi de eklenti. Ayarlar'dan açın veya [kendinizinkini yazın](/developers)."
+      },
+      {
+        "term": "Asistan",
+        "text": "İsteğe bağlı. Kendi Claude veya ChatGPT aboneliğinizle ya da yerel bir modelle çalışır."
+      }
+    ]
+  },
+  "cast2Alt": "Cehennem Büyücüsü'nden Kâhin'e on iki karakter daha",
+  "get": {
+    "title": "İndir",
+    "body": "Ücretsiz ve açık kaynak. Hesap yok, telemetri yok."
+  }
+}

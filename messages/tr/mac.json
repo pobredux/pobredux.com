@@ -1,0 +1,31 @@
+{
+  "title": "Mac'te Path of Building",
+  "description": "Path of Exile 1 ve 2 için Path of Building'i Apple Silicon bir Mac'te Wine, CrossOver veya Windows sanal makinesi olmadan çalıştırın.",
+  "lede": "PoB Redux, Path of Building'in hesaplarını yerel bir Mac uygulamasında çalıştırır. Wine, CrossOver veya sanal makine gerekmez.",
+  "artAlt": "Aziz bir şelalenin önünde tek ayak üzerinde dengede duruyor",
+  "install": "Kurulum",
+  "sections": [
+    {
+      "id": "good-to-know",
+      "title": "Bilmekte fayda var",
+      "items": [
+        {
+          "term": "Hangi Mac'ler",
+          "text": "macOS 11 veya üstünü çalıştıran her Apple Silicon Mac. Intel sürümü yok."
+        },
+        {
+          "term": "macOS neden engelliyor",
+          "text": "Apple uygulamayı henüz onaylamadı, bu yüzden bir kez izin vermeniz gerekir. Sonrasında diğer uygulamalar gibi açılır."
+        },
+        {
+          "term": "İki oyun da",
+          "text": "Path of Exile 1 ve 2 aynı uygulamada. Oyunu Build'ler sayfasından değiştirin."
+        },
+        {
+          "term": "Windows bilgisayardaki build'ler",
+          "text": "XML dosyalarını yukarıdaki klasörlere kopyalayın veya bir paylaşım kodu yapıştırın."
+        }
+      ]
+    }
+  ]
+}

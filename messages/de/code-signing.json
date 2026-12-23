@@ -1,0 +1,30 @@
+{
+  "title": "Richtlinie zur Codesignierung",
+  "description": "Wie PoB Redux seine Windows-Versionen signiert: kostenlose Codesignierung durch SignPath.io, Zertifikat der SignPath Foundation.",
+  "lede": "Kostenlose Codesignierung durch [SignPath.io](signpath), Zertifikat der [SignPath Foundation](signpathorg).",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Richtlinie",
+      "items": [
+        {
+          "term": "Was signiert wird",
+          "text": "Das Windows-Installationsprogramm und das Programm PoB Redux, das es installiert. Wir signieren nur Dateien, die aus dem Quellcode dieses Projekts gebaut wurden. Versionen aus der Zeit vor der Signierung sind nicht signiert."
+        },
+        {
+          "term": "Wie eine signierte Version entsteht",
+          "text": "Der Release-Workflow im öffentlichen [GitHub-Repository](repo) baut jede signierte Datei auf Runnern von GitHub. SignPath prüft, dass jede Datei aus diesem Workflow stammt. Ein Freigebender prüft und genehmigt jede Signieranfrage von Hand, bevor SignPath signiert."
+        },
+        {
+          "term": "Rollen im Team",
+          "text": "Committer und Prüfer: [Mitglieder des Teams pobredux](members). Freigebende: [Eigentümer des Teams pobredux](owners). Alle in diesen Rollen melden sich bei GitHub und SignPath mit Zwei-Faktor-Authentifizierung an."
+        },
+        {
+          "term": "Datenschutz",
+          "text": "PoB Redux sendet keine Analysedaten, keine Telemetrie und keine Absturzberichte. Die [Datenschutzerklärung](/privacy) nennt jeden Dienst, den die App kontaktiert, und wann."
+        }
+      ]
+    }
+  ],
+  "artAlt": "Der Waffenmeister hebt bei Sonnenuntergang ein Schwert"
+}

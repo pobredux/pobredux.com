@@ -1,0 +1,258 @@
+{
+  "title": "Geliştiriciler",
+  "description": "PoB Redux için bir eklenti yazın. Eklenti, Araçlar altına kendi metni, verileri, Rust komutları ve asistan araçlarıyla bir sekme ekler.",
+  "lede": "Eklenti, PoB Redux'a isteğe bağlı bir özellik katar. Uygulamayla birlikte gelir ve kullanıcı Ayarlar > Eklentiler'den açana kadar kapalı kalır. Her eklenti [pob-redux deposunda](repo) bir klasördür, bu yüzden pull request olarak gönderilir.",
+  "artAlt": "Cevherli Lejyoner, derisine gömülü parlayan taşlarla",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "Eklentiler nasıl çalışır",
+      "items": [
+        {
+          "term": "Eklenti nerede görünür",
+          "text": "Eklenti açıkken her görünümü Araçlar'ın bir alt sekmesidir ve aramada çıkar. Bir görünüm, build olmadan da açılabilir."
+        },
+        {
+          "term": "Uygulamayla neler gelir",
+          "text": "Eklentinin kodu kurulum programında gelir. Oyun verileri ve görseller gibi büyük dosyalar, kullanıcı eklentiyi açınca indirilir. Kapatınca silinirler, eklentinin kaydettikleri ise kalır."
+        },
+        {
+          "term": "İki oyun da",
+          "text": "Bir eklenti Path of Exile 1'i, 2'yi veya ikisini kapsayabilir. Görünümleri ve araçları yalnızca belirttiği oyunlarda çıkar."
+        },
+        {
+          "term": "Örnekler",
+          "text": "[Atlas planlayıcı](src:plugins/atlas), iki oyunda da atlas pasif ağacını planlar ve bu rehberdeki her şeyi kullanır. [Ganimet filtresi](src:plugins/loot-filter), NeverSink'in filtresi üzerine kurulu bir PoE 2 filtresini düzenler."
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "Eklentiye başlamak",
+      "items": [
+        {
+          "term": "Başlamadan önce",
+          "text": "Önce uygulamanın derleme ortamını kurun. [Katkı rehberi](src:CONTRIBUTING.md#build) Rust, Bun ve iki Path of Building kopyası gibi gerekenleri listeler. Uygulamanın açıldığını görmek için `bun run sync`, ardından `bun run tauri dev` çalıştırın."
+        },
+        {
+          "term": "Klasör oluşturun",
+          "text": "`plugins/` içinde bir klasör oluşturun. Bu rehber, açık build'in sınıfını ve seviyesini gösteren hello adlı bir eklenti yapar.",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "Bir kimlik seçin",
+          "text": "Klasör adı kimliktir. 2 ile 40 arasında küçük harf, rakam ve tire kullanın, harfle başlayın. Kimlik `page-` ile başlayamaz, `sidebar` veya `import` olamaz. Eklentinin metin anahtarları, olayları ve klasörleri de bu kimlikle başlar."
+        },
+        {
+          "term": "Eklentiyi tanımlayın",
+          "text": "`src/index.ts` tanımı dışa aktarır. `author` ve `games` zorunludur; Ayarlar > Eklentiler onları ad ve açıklamayla birlikte gösterir. `games`, `[\"poe1\"]`, `[\"poe2\"]` veya ikisidir.",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "Görünümler",
+          "text": "Her görünüme bir kimlik, bir etiket, asistan için İngilizce bir ad, bir simge ve bir bileşen gerekir. `minWidth` piksel olarak en dar genişliktir, varsayılanı 480'dir. `needsBuild: false` görünümün build olmadan açılmasını sağlar. `games` bir görünümü eklentinin bazı oyunlarıyla sınırlar."
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "Metin ve diller",
+      "items": [
+        {
+          "term": "Metinler",
+          "text": "İngilizce metni `messages/en.json` içine yazın. Her anahtar kimlikle başlar, tireler alt çizgi olur: hello için `hello_`, loot-filter için `loot_filter_`.",
+          "code": "messages"
+        },
+        {
+          "term": "Dosyaları kaydedin",
+          "text": "Eklentinin metinlerini `project.inlang/settings.json` içindeki `pathPattern` alanına ekleyin.",
+          "code": "register-the-files"
+        },
+        {
+          "term": "Diğer diller",
+          "text": "Her dil için `en.json` yanına `de.json` gibi bir dosya ekleyin. Bir dilde olmayan anahtar İngilizce metni gösterir, yani yarım çeviri bir şeyi bozmaz."
+        },
+        {
+          "term": "Metni kullanın",
+          "text": "Kodda `m.hello_view()` çağırın. Yer tutuculu metin bir nesne alır, örneğin `m.hello_build({ name, level, className })`. Etiket tablolarını `$derived` içinde kurun, asla modül düzeyinde kurmayın; yoksa ilk kuruldukları dilde kalırlar."
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "Görünüm",
+      "items": [
+        {
+          "term": "Bir Svelte bileşeni",
+          "text": "Görünüm, rune kullanan bir Svelte 5 bileşenidir. Bu örnek, PoB build'i her yeniden hesapladığında eklentinin Rust yarısından bir özet ister. `openBuild.rev` her yeniden hesaplamada değişir.",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "İçe aktarmalar",
+          "text": "Eklenti uygulamayı yalnızca `$lib/plugin-api` üzerinden içe aktarır. Ayrıca `svelte`, `svelte/*`, `@tauri-apps/plugin-dialog` ve kendi dosyalarını kullanabilir. Testler `node:test` ve `node:assert/strict` kullanabilir. `bun run check:plugins` bunların dışındakileri reddeder."
+        },
+        {
+          "term": "Stil",
+          "text": "Görünüm kullanıcının temasına uysun diye uygulamanın `--fg-1`, `--bg-2` ve `--line-1` gibi CSS değişkenlerini kullanın. Uygulama koyu ve tek renklidir, ince kenarlıklar kullanır. Renk her zaman can, mana veya nadirlik gibi bir anlam taşır."
+        },
+        {
+          "term": "Klavye kısayolları",
+          "text": "Özel düzenli bir sayfa birkaç görünümü aynı anda gösterebilir. Bir kısayolu işlemeden önce `moduleScope().owns()` denetleyin; böylece yalnızca son tıklanan görünüm yanıt verir. `isTextField(e.target)` kullanıcının yazı yazdığını söyler."
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "Eklenti API'si",
+      "lede": "Bir eklentinin uygulamadan kullanabileceği her şey `$lib/plugin-api` içinden gelir.",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` ve `blank` gerçek bir build'in açık olup olmadığını söyler, `name` adıdır, `rev` ise PoB onu her yeniden hesapladığında değişir."
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id`, `\"poe1\"` veya `\"poe2\"` olur."
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` Rust yarısında bir komut çalıştırır. `listen(event, handler)` onun yaydığı olayları alır. `file(path)` ve `json(path)` eklentinin indirilmiş dosyalarını okur."
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "Asistanı, metin giriş kutusunda hazır olarak açar. Gönderip göndermemeye kullanıcı karar verir."
+        },
+        {
+          "term": "m",
+          "text": "Eklentininkiler dâhil, uygulamadaki bütün metinler."
+        },
+        {
+          "term": "Bileşenler",
+          "text": "`Icon`, `Kbd` ve `MoreMenu`. `TreeCanvas`, WebGL ile kaydırma, yakınlaştırma, tıklama algılama ve ipucu kutusu olan bir pasif ağacı çizer; katmanları için `DrawList`, `LINE` ve `cssColor` vardır. Atlas planlayıcı bunu kullanır."
+        },
+        {
+          "term": "Yardımcılar",
+          "text": "`readClipboard`, `writeClipboard`, `openUrl`, `isTextField`, `modKey`, `keycaps`, `osKeys`, `moduleScope` ve `scrollHint`."
+        },
+        {
+          "term": "Kaynak kodu",
+          "text": "Tam liste [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts) içinde, türler [src/lib/view-registry.ts](src:src/lib/view-registry.ts) içindedir."
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "İndirilen veriler",
+      "lede": "Oyun verileri ve görseller gibi büyük dosyalar depoya ve kurulum programına girmez. Kullanıcı eklentiyi açınca uygulama onları indirir.",
+      "items": [
+        {
+          "term": "Dosyaları oluşturun",
+          "text": "`scripts/` içindeki bir betik her dosyayı SHA-256 özetiyle adlandırıp `target/plugin-data/<id>/store/` içine yazar ve `data.json` dosyasına ekler. Betiği depo klasöründen çalıştırın.",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "Betiğin çıktısı her dosyayı kendi oyununun altında, küçük harfli SHA-256 özeti ve bayt cinsinden boyutuyla listeler. Uzantı 1 ile 8 arasında küçük harf veya rakamdır.",
+          "code": "data-json"
+        },
+        {
+          "term": "Eklentiye verin",
+          "text": "`data.json` dosyasını `src/index.ts` içinde içe aktarın.",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "Dosyaları okuyun",
+          "text": "`file(path)` bir görsel veya istek için URL döndürür; açık oyunda böyle bir dosya yoksa null döner. `json(path)` dosyayı alır ve ayrıştırır.",
+          "code": "read-the-files"
+        },
+        {
+          "term": "Kullanıcının bilgisayarında",
+          "text": "Kullanıcı eklentiyi açınca uygulama açık oyunun dosyalarını indirir, her boyutu ve özeti denetler. Dosyalar hazır olana kadar görünüm ilerlemeyi ve yeniden deneme düğmesini gösterir."
+        },
+        {
+          "term": "Yükleme",
+          "text": "Dosyaları indirme sunucusuna bir proje sorumlusu yükler. Sizin erişiminiz gerekmez. Geliştirme derlemeleri `target/plugin-data` klasörünü doğrudan okur, yani yüklemeden önce deneyebilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Rust yarısı",
+      "lede": "Görünümün yapamadığı işler için `native/` ekleyin: açık build'i PoB üzerinden okumak, dosya kaydetmek veya asistana araç sunmak.",
+      "items": [
+        {
+          "term": "Crate",
+          "text": "Crate'e `pobredux-plugin-<id>` adını verin. `crates/pobredux-plugin-api` dışında uygulamadan hiçbir şeye bağlı değildir.",
+          "code": "the-crate"
+        },
+        {
+          "term": "Plugin trait'i",
+          "text": "`Plugin` uygulayan statik bir `PLUGIN` dışa aktarın. `command`, görünümden gelen `invoke` çağrısını yanıtlar. `command` ve `call_tool` arka planda bir iş parçacığında çalışır, bu yüzden bekletebilirler.",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "Komutlar",
+          "text": "Uygulama bir komutu yalnızca eklenti açıkken ve açık oyun eklentinin oyunlarından biriyken çalıştırır. Kullanıcının anlayacağı bir iletiyle `Err` döndürün."
+        },
+        {
+          "term": "Ana uygulama",
+          "text": "`engine(method, params)`, [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) içindeki `get_build` gibi bir yöntemi açık build üzerinde çalıştırır. `game()` açık oyundur. `download` bir dosyayı indirir, boyutu veya SHA-256 değeri yanlışsa reddeder. `write_atomic` dosyayı tek adımda yazar. `emit(event, payload)`, `listen` tarafından alınan bir olay gönderir."
+        },
+        {
+          "term": "Klasörler",
+          "text": "`dir(Dir::Data)`, kayıtlı planlar gibi saklanan işler için eklentinin kendi klasörüdür. `Dir::Config` ayarlar içindir. `Dir::Cache` yeniden indirilebilecek dosyalar içindir ve eklenti kapatılınca uygulama onu siler. `Dir::Documents` ve `Dir::Home` kullanıcının kendi klasörleridir."
+        },
+        {
+          "term": "Crate'i kaydedin",
+          "text": "`\"plugins/hello/native\"` yolunu `Cargo.toml` içindeki workspace üyelerine, `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` satırını `src-tauri/Cargo.toml` dosyasına ve eklentiyi `PLUGINS` listesine ekleyin.",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "Asistan ve MCP",
+      "items": [
+        {
+          "term": "Araçlar",
+          "text": "`tools` eklentinin araçlarını listeler, `call_tool` onları çalıştırır. Eklenti açıkken ve açık oyun onun oyunlarından biriyken uygulamanın MCP sunucusuna katılırlar. `assistant: true` ile uygulamadaki asistan da aracı kullanabilir."
+        },
+        {
+          "term": "Araç sonuçları",
+          "text": "Hatalı bağımsız değişkenlerde `ToolError::Invalid`, iş başarısız olduğunda `ToolError::Failed` döndürün. Çağrı başka pencerelerin gösterdiği bir şeyi değiştirdiyse `changed: true` ayarlayın ki yeniden okusunlar."
+        },
+        {
+          "term": "Rehber",
+          "text": "`guide`, asistanın uygulama rehberindeki eklenti bölümünü döndürür. Asistan açıklayabilsin diye düğmeleri ve ayarları kullanıcının gördüğü adlarla yazın."
+        },
+        {
+          "term": "Yönergeler ve konular",
+          "text": "`instructions`, MCP sunucusunun yönergelerine bir iki cümle ekler. `topics`, asistanın kitaplığına sayfa ekler; asistan bir soru gerektirdiğinde bunları okur."
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "Denetleme ve gönderme",
+      "items": [
+        {
+          "term": "Denetimleri çalıştırın",
+          "text": "`check:plugins` kimliği, içe aktarmaları, metin anahtarlarını, `data.json` dosyasını ve Rust bağlantısını denetler. `check` uygulamanın ve bütün eklentilerin türlerini denetler. Eklentinin Rust yarısı varsa Rust testlerini de çalıştırın.",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "Uygulamada deneyin",
+          "text": "`bun run tauri dev` çalıştırın, eklentiyi Ayarlar > Eklentiler'den açın, sonra Araçlar'a gidin. Geliştirme uygulaması yalnızca `src-tauri/` içindeki dosyalar değişince yeniden derlenir; Rust yarısını değiştirdikten sonra yeniden başlatın."
+        },
+        {
+          "term": "Pull request açın",
+          "text": "[Katkı rehberini](src:CONTRIBUTING.md#write-a-plugin) okuyun, sonra içinde tek bir eklenti olan bir pull request açın. Yapay zekâ araçları kullandıysanız aracın ve modelin adını yazın, her satırı okuyun ve denetimleri kendiniz çalıştırın. [Yapay zekâ aracı kuralları](src:CONTRIBUTING.md#ai-tools) her adımı açıklar."
+        },
+        {
+          "term": "Sorular",
+          "text": "[Discord](discord) üzerinden sorun veya GitHub'da bir [kayıt](issues) açın."
+        }
+      ]
+    }
+  ]
+}

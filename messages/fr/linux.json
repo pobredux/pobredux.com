@@ -1,0 +1,27 @@
+{
+  "title": "Path of Building sur Linux",
+  "description": "Utilisez Path of Building pour Path of Exile 1 et 2 sur Linux, sans Wine ni Proton. AppImage, .deb, .rpm et AUR, pour x86_64 et ARM64.",
+  "lede": "PoB Redux est une application Linux native. Elle utilise les calculs de Path of Building sans Wine, Lutris ni Proton.",
+  "artAlt": "L’Artiste martial en posture basse, entouré de lumière bleue",
+  "install": "Installer",
+  "sections": [
+    {
+      "id": "troubleshooting",
+      "title": "Dépannage",
+      "items": [
+        {
+          "term": "La fenêtre reste noire",
+          "text": "Lancez l’application avec `WEBKIT_DISABLE_DMABUF_RENDERER=1`, et vérifiez que `POB_REDUX_GPU` n’est pas défini. Si elle reste noire, donnez-nous votre distribution et votre carte graphique dans un [rapport de bug](issues)."
+        },
+        {
+          "term": "L’arbre est lent",
+          "text": "Essayez les options Graphismes dans les Paramètres. Si un changement laisse la fenêtre vide, l’application revient d’elle-même en arrière."
+        },
+        {
+          "term": "Mises à jour",
+          "text": "L’AppImage se met à jour seule. Le `.deb` et le `.rpm` renvoient vers le nouveau téléchargement, et le paquet AUR se met à jour avec votre assistant AUR."
+        }
+      ]
+    }
+  ]
+}

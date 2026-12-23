@@ -1,0 +1,28 @@
+{
+  "title": "Team",
+  "description": "Who makes PoB Redux. Judd leads the project with a small team, and contributors send changes on GitHub.",
+  "lede": "PoB Redux is open source. The code is on [GitHub](repo), and anyone can send a change.",
+  "artAlt": "The Tactician raising a pistol among red banners",
+  "lead": {
+    "role": "Project lead",
+    "about": "I lead PoB Redux. I also send fixes and game data to Path of Building Community. See my changes for [Path of Exile 1](prs1) and [Path of Exile 2](prs2). I wrote [ggpk-explorer](explorer), the open-source tool that exports the passive trees from the game files. I have been a software developer for about 20 years. More about me is at [juddscript.dev](judd)."
+  },
+  "member": { "role": "Team member", "about": "Makes [Scalpel](scalpel), a tool for editing your loot filter without leaving your map." },
+  "contributors": {
+    "title": "Contributors",
+    "body": "People outside the team who have sent changes. Each name links to their merged pull requests.",
+    "thanks": "Thanks to everyone who has sent a change. The full list is on [GitHub](contributors)."
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "Contributing",
+      "items": [
+        { "term": "Review", "text": "Nothing from a contributor goes in without Judd’s review. The [FAQ](/faq#faq-ai-use-disclosure) explains how AI tools are used." },
+        { "term": "Signed releases", "text": "Owners of the pobredux team approve each signed Windows release by hand. The [code signing policy](/code-signing) has the details." },
+        { "term": "Path of Building", "text": "PoB Redux runs Path of Building Community’s own calculation code and sends fixes back to it. The Path of Building team does not make or endorse PoB Redux." },
+        { "term": "Send a change", "text": "Read the [contributing guide](contributing), then open a pull request on [GitHub](repo). Corrections to a translation are welcome too." }
+      ]
+    }
+  ]
+}

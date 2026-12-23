@@ -1,0 +1,48 @@
+{
+  "title": "Einen Build importieren",
+  "description": "Öffnen Sie Builds für Path of Exile 1 und 2 von pobb.in, Maxroll, Mobalytics, poe.ninja, aus einem Freigabecode, von Ihrem Charakter oder aus dem Planer im Spiel.",
+  "lede": "Fügen Sie einen Link oder Freigabecode in das Feld auf der Seite „Builds“ ein. PoB Redux erkennt das Format automatisch.",
+  "artAlt": "Die Pfadfinderin spannt in grünem Licht ihren Bogen",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Unterstützte Quellen",
+      "items": [
+        {
+          "term": "Links",
+          "text": "pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin und Rentry."
+        },
+        {
+          "term": "Freigabecodes und Dateien",
+          "text": "Jeder Code, den Path of Building exportiert, und jede seiner XML-Dateien."
+        },
+        {
+          "term": "Ihre Charaktere",
+          "text": "Melden Sie sich auf der Seite „Builds“ mit Path of Exile an und wählen Sie einen Charakter. PoB Redux lädt seinen Baum, seine Gemmen und seine Ausrüstung."
+        },
+        {
+          "term": "Der Planer im Spiel",
+          "text": "Path of Exile 2 speichert Build-Pläne als `.build`-Dateien. PoB Redux öffnet sie und kann einen Build auch so speichern."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Nach dem Import",
+      "items": [
+        {
+          "term": "Dem Levelpfad folgen",
+          "text": "Links aus dem Maxroll-Planer bringen ihre Schritte beim Leveln mit. Mit dem Regler unter dem Baum sehen Sie ihn auf jeder Stufe."
+        },
+        {
+          "term": "Mit dem eigenen vergleichen",
+          "text": "Öffnen Sie „Vergleichen“ und fügen Sie einen zweiten Build hinzu. Beide durchlaufen dieselben Berechnungen."
+        },
+        {
+          "term": "Verbesserungen finden",
+          "text": "„Nutzen“ bewertet jeden Knoten für den Build, und „Optimieren“ sucht nach besserer Ausrüstung."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "コード署名ポリシー",
+  "description": "PoB Redux の Windows 版の署名方法。SignPath.io による無料のコード署名、証明書は SignPath Foundation。",
+  "lede": "無料のコード署名は [SignPath.io](signpath)、証明書は [SignPath Foundation](signpathorg) が提供しています。",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "ポリシー",
+      "items": [
+        {
+          "term": "署名するもの",
+          "text": "Windows のインストーラーと、それが入れる PoB Redux 本体です。このプロジェクトのソースコードからビルドしたファイルだけに署名します。署名を始める前のリリースには署名がありません。"
+        },
+        {
+          "term": "署名付きリリースができるまで",
+          "text": "公開されている [GitHub リポジトリ](repo)のリリース用ワークフローが、GitHub のランナーですべての署名対象ファイルをビルドします。SignPath は、各ファイルがそのワークフローから来たことを確かめます。署名の依頼は毎回、承認者が手作業で確認して承認し、その後で SignPath が署名します。"
+        },
+        {
+          "term": "チームの役割",
+          "text": "コミッターとレビュアー：[pobredux チームのメンバー](members)。承認者：[pobredux チームのオーナー](owners)。この役割の全員が、GitHub と SignPath に二要素認証でサインインします。"
+        },
+        {
+          "term": "プライバシー",
+          "text": "PoB Redux は、利用状況の分析、テレメトリ、クラッシュレポートを送りません。アプリの接続先とその場面は[プライバシーポリシー](/privacy)にすべて載せています。"
+        }
+      ]
+    }
+  ],
+  "artAlt": "夕日の中で剣を掲げる武具マスター"
+}

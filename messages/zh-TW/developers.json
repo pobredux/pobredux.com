@@ -1,0 +1,258 @@
+{
+  "title": "開發者",
+  "description": "為 PoB Redux 撰寫外掛程式。外掛程式會在「工具」下增加一個分頁，擁有自己的文字、資料、Rust 命令和助手工具。",
+  "lede": "外掛程式為 PoB Redux 增加選用功能。它隨應用程式一起發布，在使用者於「設定 > 外掛程式」中開啟之前保持關閉。每個外掛程式都是 [pob-redux 儲存庫](repo)中的一個資料夾，所以透過拉取請求提交。",
+  "artAlt": "皮膚中嵌著發光寶石的古靈軍團",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "外掛程式如何運作",
+      "items": [
+        {
+          "term": "外掛程式顯示在哪裡",
+          "text": "外掛程式開啟時，它的每個檢視都是「工具」的子分頁，也能在搜尋中找到。檢視可以在沒有構築時開啟。"
+        },
+        {
+          "term": "隨應用程式發布的內容",
+          "text": "外掛程式的程式碼包含在安裝程式中。遊戲資料和圖片等大型檔案在使用者開啟外掛程式時下載。關閉時會刪除這些檔案，但保留外掛程式儲存的內容。"
+        },
+        {
+          "term": "兩款遊戲都支援",
+          "text": "一個外掛程式可以支援 Path of Exile 1、2 或兩者。它的檢視和工具只在它列出的遊戲中出現。"
+        },
+        {
+          "term": "範例",
+          "text": "[輿圖規劃器](src:plugins/atlas)規劃兩款遊戲的輿圖天賦樹，用到了本指南的所有內容。[掉落過濾器](src:plugins/loot-filter)編輯以 NeverSink 過濾器為基礎的 PoE 2 過濾器。"
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "開始撰寫外掛程式",
+      "items": [
+        {
+          "term": "開始之前",
+          "text": "先準備好應用程式的建置環境。[貢獻指南](src:CONTRIBUTING.md#build)列出了所需內容，例如 Rust、Bun 和兩份 Path of Building 程式碼。依序執行 `bun run sync` 和 `bun run tauri dev`，確認應用程式能啟動。"
+        },
+        {
+          "term": "新增資料夾",
+          "text": "在 `plugins/` 中新增一個資料夾。本指南會製作一個名為 hello 的外掛程式，顯示目前構築的職業和等級。",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "選擇 id",
+          "text": "資料夾名稱就是 id。使用 2 到 40 個小寫字母、數字和連字號，並以字母開頭。id 不能以 `page-` 開頭，也不能是 `sidebar` 或 `import`。外掛程式的文字鍵、事件和資料夾同樣以 id 開頭。"
+        },
+        {
+          "term": "定義外掛程式",
+          "text": "`src/index.ts` 匯出外掛程式的定義。`author` 和 `games` 為必填，「設定 > 外掛程式」會把它們與名稱和說明一起顯示。`games` 可以是 `[\"poe1\"]`、`[\"poe2\"]` 或兩者。",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "檢視",
+          "text": "每個檢視都需要 id、標籤、供助手使用的英文名稱、圖示和元件。`minWidth` 是最小寬度，單位為像素，預設 480。`needsBuild: false` 讓檢視在沒有構築時也能開啟。`games` 把檢視限制在外掛程式支援的部分遊戲中。"
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "文字和語言",
+      "items": [
+        {
+          "term": "文字",
+          "text": "把英文文字放進 `messages/en.json`。每個鍵都以 id 開頭，連字號換成底線：hello 用 `hello_`，loot-filter 用 `loot_filter_`。",
+          "code": "messages"
+        },
+        {
+          "term": "登記檔案",
+          "text": "把外掛程式的文字加入 `project.inlang/settings.json` 的 `pathPattern`。",
+          "code": "register-the-files"
+        },
+        {
+          "term": "其他語言",
+          "text": "在 `en.json` 旁邊為每種語言新增一個檔案，例如 `de.json`。某種語言缺少的鍵會顯示英文，所以只翻譯一部分也沒問題。"
+        },
+        {
+          "term": "使用文字",
+          "text": "在程式碼中呼叫 `m.hello_view()`。帶有預留位置的文字接收一個物件，例如 `m.hello_build({ name, level, className })`。標籤表要在 `$derived` 中建立，不要放在模組範圍，否則會一直保持最初的語言。"
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "檢視",
+      "items": [
+        {
+          "term": "Svelte 元件",
+          "text": "檢視是使用符文的 Svelte 5 元件。這個例子在 PoB 每次重新計算構築時，向外掛程式的 Rust 部分要求摘要。`openBuild.rev` 在每次重新計算後都會變化。",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "匯入",
+          "text": "外掛程式只能透過 `$lib/plugin-api` 匯入應用程式的內容，還可以匯入 `svelte`、`svelte/*`、`@tauri-apps/plugin-dialog` 和自己的檔案。測試可以匯入 `node:test` 和 `node:assert/strict`。`bun run check:plugins` 會拒絕其他任何匯入。"
+        },
+        {
+          "term": "樣式",
+          "text": "使用應用程式的 CSS 變數，例如 `--fg-1`、`--bg-2` 和 `--line-1`，讓檢視跟隨使用者的佈景主題。應用程式採用深色單色風格和細邊框。顏色只用來表達意義，例如生命、魔力和稀有度。"
+        },
+        {
+          "term": "鍵盤快速鍵",
+          "text": "自訂版面頁面可以同時顯示多個檢視。處理快速鍵之前先檢查 `moduleScope().owns()`，這樣只有使用者最後點選的檢視會回應。`isTextField(e.target)` 可以判斷使用者是否正在輸入。"
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "外掛程式 API",
+      "lede": "外掛程式能從應用程式中使用的一切都來自 `$lib/plugin-api`。",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` 和 `blank` 表示是否開啟了真正的構築，`name` 是它的名稱，`rev` 在 PoB 每次重新計算時變化。"
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` 是 `\"poe1\"` 或 `\"poe2\"`。"
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` 執行 Rust 部分的命令。`listen(event, handler)` 接收它發出的事件。`file(path)` 和 `json(path)` 讀取外掛程式已下載的檔案。"
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "開啟助手，並把提示填入輸入框。是否送出由使用者決定。"
+        },
+        {
+          "term": "m",
+          "text": "應用程式中的所有文字，也包括外掛程式自己的。"
+        },
+        {
+          "term": "元件",
+          "text": "`Icon`、`Kbd` 和 `MoreMenu`。`TreeCanvas` 用 WebGL 繪製天賦樹，支援平移、縮放、命中偵測和提示，並提供 `DrawList`、`LINE` 和 `cssColor` 用於圖層。輿圖規劃器就使用它。"
+        },
+        {
+          "term": "輔助函式",
+          "text": "`readClipboard`、`writeClipboard`、`openUrl`、`isTextField`、`modKey`、`keycaps`、`osKeys`、`moduleScope` 和 `scrollHint`。"
+        },
+        {
+          "term": "原始碼",
+          "text": "完整清單見 [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts)，型別見 [src/lib/view-registry.ts](src:src/lib/view-registry.ts)。"
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "下載資料",
+      "lede": "遊戲資料和圖片等大型檔案不放進儲存庫和安裝程式。使用者開啟外掛程式時，應用程式才會下載它們。",
+      "items": [
+        {
+          "term": "產生檔案",
+          "text": "`scripts/` 中的指令碼把每個檔案以其 SHA-256 雜湊命名，寫入 `target/plugin-data/<id>/store/`，並登記到 `data.json`。請在儲存庫資料夾中執行。",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "指令碼的輸出把每個檔案列在所屬遊戲下，附上小寫的 SHA-256 雜湊和以位元組為單位的大小。副檔名為 1 到 8 個小寫字母或數字。",
+          "code": "data-json"
+        },
+        {
+          "term": "傳給外掛程式",
+          "text": "在 `src/index.ts` 中匯入 `data.json`。",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "讀取檔案",
+          "text": "`file(path)` 傳回可用於圖片或 fetch 的 URL；如果目前的遊戲沒有該檔案，則傳回 null。`json(path)` 取得檔案並剖析。",
+          "code": "read-the-files"
+        },
+        {
+          "term": "在使用者的電腦上",
+          "text": "使用者開啟外掛程式時，應用程式會下載目前遊戲的檔案，並核對每個檔案的大小和雜湊。檔案就緒之前，檢視會顯示進度和重試按鈕。"
+        },
+        {
+          "term": "上傳",
+          "text": "由維護者把檔案上傳到下載伺服器，你不需要存取權限。開發版直接讀取 `target/plugin-data`，所以上傳之前就能測試。"
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Rust 部分",
+      "lede": "檢視做不到的工作放在 `native/` 中：透過 PoB 讀取目前的構築、儲存檔案，或為助手提供工具。",
+      "items": [
+        {
+          "term": "crate",
+          "text": "把 crate 命名為 `pobredux-plugin-<id>`。它相依於 `crates/pobredux-plugin-api`，不相依於應用程式的其他部分。",
+          "code": "the-crate"
+        },
+        {
+          "term": "Plugin trait",
+          "text": "匯出一個實作了 `Plugin` 的靜態 `PLUGIN`。`command` 回應檢視發來的 `invoke`。`command` 和 `call_tool` 在背景執行緒中執行，可以阻塞。",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "命令",
+          "text": "只有在外掛程式已開啟、且目前的遊戲是它支援的遊戲時，應用程式才會執行命令。出錯時傳回 `Err`，並附上使用者能看懂的訊息。"
+        },
+        {
+          "term": "宿主",
+          "text": "`engine(method, params)` 對目前的構築執行 [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) 中的方法，例如 `get_build`。`game()` 是目前的遊戲。`download` 下載檔案，大小或 SHA-256 不符時會拒絕。`write_atomic` 一步寫完檔案。`emit(event, payload)` 傳送由 `listen` 接收的事件。"
+        },
+        {
+          "term": "資料夾",
+          "text": "`dir(Dir::Data)` 是外掛程式自己的資料夾，存放需要保留的內容，例如已儲存的計畫。`Dir::Config` 用於設定。`Dir::Cache` 用於可以重新下載的檔案，關閉外掛程式時應用程式會刪除它。`Dir::Documents` 和 `Dir::Home` 是使用者自己的資料夾。"
+        },
+        {
+          "term": "登記 crate",
+          "text": "把 `\"plugins/hello/native\"` 加入 `Cargo.toml` 的工作區成員，把 `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` 加入 `src-tauri/Cargo.toml`，再把外掛程式加入 `PLUGINS`。",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "助手和 MCP",
+      "items": [
+        {
+          "term": "工具",
+          "text": "`tools` 列出外掛程式的工具，`call_tool` 執行它們。外掛程式開啟且目前的遊戲受支援時，這些工具會加入應用程式的 MCP 伺服器。設定 `assistant: true` 後，應用程式內的助手也能使用該工具。"
+        },
+        {
+          "term": "工具結果",
+          "text": "參數錯誤時傳回 `ToolError::Invalid`，執行失敗時傳回 `ToolError::Failed`。如果呼叫改變了其他視窗顯示的內容，請設定 `changed: true`，讓它們重新讀取。"
+        },
+        {
+          "term": "助手指南",
+          "text": "`guide` 傳回助手所用應用程式指南中關於本外掛程式的部分。按鈕和設定請使用使用者看到的名稱，這樣助手才能解釋它們。"
+        },
+        {
+          "term": "指示和主題",
+          "text": "`instructions` 為 MCP 伺服器的指示增加一兩句話。`topics` 為助手的資料庫增加頁面，問題需要時助手會去閱讀。"
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "檢查並提交",
+      "items": [
+        {
+          "term": "執行檢查",
+          "text": "`check:plugins` 檢查 id、匯入、文字鍵、`data.json` 和 Rust 接線。`check` 對應用程式和所有外掛程式做型別檢查。外掛程式有 Rust 部分時，也要執行 Rust 測試。",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "在應用程式中試用",
+          "text": "執行 `bun run tauri dev`，在「設定 > 外掛程式」中開啟外掛程式，然後開啟「工具」。開發版只在 `src-tauri/` 中的檔案變更時重新建置，所以修改 Rust 部分後請重新啟動應用程式。"
+        },
+        {
+          "term": "發起拉取請求",
+          "text": "閱讀[貢獻指南](src:CONTRIBUTING.md#write-a-plugin)，然後發起一個只包含一個外掛程式的拉取請求。如果用了 AI 工具，請寫明工具和模型，讀過每一行，並親自執行檢查。[AI 工具規則](src:CONTRIBUTING.md#ai-tools)解釋了每個步驟。"
+        },
+        {
+          "term": "問題",
+          "text": "到 [Discord](discord) 發問，或在 GitHub 上新增 [issue](issues)。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "skip": "Перейти к содержанию",
+  "nav": {
+    "label": "Сайт",
+    "install": "Установка",
+    "import": "Импорт",
+    "faq": "FAQ",
+    "developers": "Разработка",
+    "team": "Команда",
+    "privacy": "Конфиденциальность",
+    "signing": "Подпись кода",
+    "language": "Язык"
+  },
+  "download": {
+    "windows": "Скачать для Windows",
+    "mac": "Скачать для macOS",
+    "linux": "Скачать для Linux",
+    "alsoWindows": "Есть и для [macOS](dmg), и для [Linux](appimage). Бесплатно.",
+    "alsoMac": "Есть и для [Windows](exe), и для [Linux](appimage). Бесплатно.",
+    "alsoLinux": "Есть и для [Windows](exe), и для [macOS](dmg). Бесплатно.",
+    "phone": "PoB Redux работает на компьютере. Отправьте эту страницу себе и скачайте программу там.",
+    "share": "Поделиться ссылкой или скопировать её",
+    "copied": "Ссылка скопирована"
+  },
+  "table": {
+    "windows": "Подписанный установщик",
+    "mac": "macOS 11 или новее, Apple Silicon",
+    "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) или [AUR](aur), для x86_64 и ARM64",
+    "version": "Версия {version}, {date}"
+  },
+  "footer": {
+    "label": "Нижняя часть страницы",
+    "bug": "Сообщить об ошибке",
+    "support": "Поддержать на Ko-fi",
+    "independent": "PoB Redux — независимый проект. Команда [Path of Building](pob) его не разрабатывает и не поддерживает. Проект не связан с Grinding Gear Games."
+  },
+  "copy": "Копировать",
+  "copyDone": "Скопировано"
+}

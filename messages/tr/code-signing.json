@@ -1,0 +1,30 @@
+{
+  "title": "Kod imzalama politikası",
+  "description": "PoB Redux Windows sürümlerini nasıl imzalıyor: SignPath.io'dan ücretsiz kod imzalama, SignPath Foundation'dan sertifika.",
+  "lede": "Ücretsiz kod imzalamayı [SignPath.io](signpath), sertifikayı [SignPath Foundation](signpathorg) sağlar.",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Politika",
+      "items": [
+        {
+          "term": "Neler imzalanıyor",
+          "text": "Windows kurulum programı ve kurduğu PoB Redux programı. Yalnızca bu projenin kaynak kodundan derlenen dosyaları imzalarız. İmzalama başlamadan önce çıkan sürümler imzalı değildir."
+        },
+        {
+          "term": "İmzalı bir sürüm nasıl hazırlanıyor",
+          "text": "Herkese açık [GitHub deposundaki](repo) sürüm iş akışı, imzalanacak her dosyayı GitHub'ın makinelerinde derler. SignPath her dosyanın bu iş akışından geldiğini denetler. SignPath imzalamadan önce bir onaylayıcı her isteği elle inceler ve onaylar."
+        },
+        {
+          "term": "Ekip rolleri",
+          "text": "Kod gönderenler ve inceleyenler: [pobredux ekibinin üyeleri](members). Onaylayanlar: [pobredux ekibinin sahipleri](owners). Bu rollerdeki herkes GitHub ve SignPath'te iki aşamalı doğrulamayla oturum açar."
+        },
+        {
+          "term": "Gizlilik",
+          "text": "PoB Redux analiz verisi, telemetri veya çökme raporu göndermez. [Gizlilik politikası](/privacy), uygulamanın bağlandığı her hizmeti ve zamanını listeler."
+        }
+      ]
+    }
+  ],
+  "artAlt": "Silah Ustası gün batımında kılıcını kaldırıyor"
+}

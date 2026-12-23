@@ -1,0 +1,54 @@
+{
+  "title": "PoB Redux installieren",
+  "description": "PoB Redux unter Windows, macOS oder Linux installieren. Die App verwendet Ihre vorhandenen Ordner von Path of Building.",
+  "lede": "Für Windows, macOS und Linux. PoB Redux verwendet Ihre vorhandenen Ordner von Path of Building.",
+  "artAlt": "Der Schmied von Kitava schlägt an der glühenden Esse auf ein Schwert ein",
+  "windows": {
+    "steps": [
+      "Starten Sie das Installationsprogramm. Es ist mit einem Zertifikat der SignPath Foundation [signiert](/code-signing).",
+      "Öffnen Sie PoB Redux. Die Seite „Builds“ zeigt, was Sie in Path of Building gespeichert haben.",
+      "Wenn eine neue Version erscheint, bietet die App an, sie zu installieren."
+    ]
+  },
+  "mac": {
+    "steps": [
+      "Ziehen Sie die App aus der `.dmg` in den Ordner „Programme“.",
+      "Öffnen Sie sie. macOS blockiert den ersten Start, weil Apple die App noch nicht notarisiert hat.",
+      "Öffnen Sie die Systemeinstellungen, dann „Datenschutz & Sicherheit“, und klicken Sie auf „Dennoch öffnen“. Unter macOS 14 oder älter klicken Sie mit der rechten Maustaste auf die App und wählen „Öffnen“."
+    ],
+    "note": "Sie brauchen macOS 11 oder neuer und Apple Silicon. Die App aktualisiert sich selbst.",
+    "guide": "Anleitung für den Mac"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "[`pob-redux-bin`](aur) aus dem AUR"
+      },
+      {
+        "name": "Debian, Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora, openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "Alles andere",
+        "how": "[AppImage](appimage). Führen Sie zuerst `chmod +x` darauf aus. Dieses Paket aktualisiert sich selbst."
+      },
+      {
+        "name": "Chromebook",
+        "how": "Schalten Sie Linux in den Einstellungen ein und öffnen Sie dann die [`.deb`](deb)."
+      }
+    ],
+    "note": "Jedes Paket gibt es für x86_64 und ARM64. Wenn der Baum träge wirkt, probieren Sie die Optionen unter „Grafik“ in den Einstellungen.",
+    "guide": "Anleitung für Linux"
+  },
+  "builds": {
+    "title": "Build-Ordner",
+    "body": "Beide Apps öffnen dieselben Dateien. Sie können also jederzeit hin und her wechseln.",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

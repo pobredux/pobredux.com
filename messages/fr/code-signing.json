@@ -1,0 +1,30 @@
+{
+  "title": "Politique de signature du code",
+  "description": "Comment PoB Redux signe ses versions Windows : signature gratuite par SignPath.io, certificat de la SignPath Foundation.",
+  "lede": "Signature de code gratuite fournie par [SignPath.io](signpath), certificat de la [SignPath Foundation](signpathorg).",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Politique",
+      "items": [
+        {
+          "term": "Ce qui est signé",
+          "text": "Le programme d’installation Windows et le programme PoB Redux qu’il installe. Nous signons uniquement des fichiers compilés à partir du code source de ce projet. Les versions antérieures au début de la signature ne sont pas signées."
+        },
+        {
+          "term": "Comment une version signée est faite",
+          "text": "Le workflow de publication du [dépôt GitHub](repo) public compile chaque fichier signé sur des machines hébergées par GitHub. SignPath vérifie que chaque fichier vient de ce workflow. Un approbateur vérifie et approuve à la main chaque demande avant que SignPath signe."
+        },
+        {
+          "term": "Rôles dans l’équipe",
+          "text": "Auteurs et relecteurs : [membres de l’équipe pobredux](members). Approbateurs : [propriétaires de l’équipe pobredux](owners). Toutes les personnes ayant ces rôles se connectent à GitHub et à SignPath avec une authentification à deux facteurs."
+        },
+        {
+          "term": "Confidentialité",
+          "text": "PoB Redux n’envoie ni statistiques, ni télémétrie, ni rapports de plantage. La [politique de confidentialité](/privacy) liste chaque service que l’application contacte, et quand."
+        }
+      ]
+    }
+  ],
+  "artAlt": "Le Maître d’armes lève une épée au coucher du soleil"
+}

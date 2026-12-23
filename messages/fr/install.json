@@ -1,0 +1,54 @@
+{
+  "title": "Installer PoB Redux",
+  "description": "Installez PoB Redux sur Windows, macOS ou Linux. Il utilise vos dossiers Path of Building existants.",
+  "lede": "Pour Windows, macOS et Linux. PoB Redux utilise vos dossiers Path of Building existants.",
+  "artAlt": "Le Forgeron de Kitava martèle une épée devant une forge ardente",
+  "windows": {
+    "steps": [
+      "Lancez le programme d’installation. Il est [signé](/code-signing) avec un certificat de la SignPath Foundation.",
+      "Ouvrez PoB Redux. La page Builds liste ce que vous avez enregistré dans Path of Building.",
+      "Quand une nouvelle version sort, l’application propose de l’installer."
+    ]
+  },
+  "mac": {
+    "steps": [
+      "Faites glisser l’application du `.dmg` vers Applications.",
+      "Ouvrez-la. macOS bloque le premier lancement, car Apple n’a pas encore notarisé l’application.",
+      "Ouvrez Réglages Système, puis Confidentialité et sécurité, et cliquez sur Ouvrir quand même. Sur macOS 14 ou plus ancien, faites un clic droit sur l’application et choisissez Ouvrir."
+    ],
+    "note": "Il vous faut macOS 11 ou plus récent et Apple Silicon. L’application se met à jour seule.",
+    "guide": "Guide pour Mac"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "[`pob-redux-bin`](aur) depuis l’AUR"
+      },
+      {
+        "name": "Debian, Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora, openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "Toute autre distribution",
+        "how": "[AppImage](appimage). Lancez d’abord `chmod +x` dessus. Ce paquet se met à jour seul."
+      },
+      {
+        "name": "Chromebook",
+        "how": "Activez Linux dans les Paramètres, puis ouvrez le [`.deb`](deb)."
+      }
+    ],
+    "note": "Chaque paquet existe en x86_64 et ARM64. Si l’arbre est lent, essayez les options Graphismes dans les Paramètres.",
+    "guide": "Guide pour Linux"
+  },
+  "builds": {
+    "title": "Dossiers des builds",
+    "body": "Les deux applications ouvrent les mêmes fichiers, vous pouvez donc passer de l’une à l’autre.",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

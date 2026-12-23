@@ -1,0 +1,31 @@
+{
+  "title": "Path of Building บน Mac",
+  "description": "ใช้ Path of Building สำหรับ Path of Exile 1 และ 2 บน Mac ที่เป็น Apple Silicon โดยไม่ต้องมี Wine, CrossOver หรือเครื่องเสมือน Windows",
+  "lede": "PoB Redux ใช้การคำนวณของ Path of Building ในแอป Mac แบบเนทีฟ ไม่ต้องใช้ Wine, CrossOver หรือเครื่องเสมือน",
+  "artAlt": "Invoker ยืนทรงตัวขาเดียวหน้าน้ำตก",
+  "install": "ติดตั้ง",
+  "sections": [
+    {
+      "id": "good-to-know",
+      "title": "เรื่องที่ควรรู้",
+      "items": [
+        {
+          "term": "ใช้กับ Mac รุ่นไหนได้",
+          "text": "Mac ทุกรุ่นที่เป็น Apple Silicon และใช้ macOS 11 ขึ้นไป ไม่มีเวอร์ชันสำหรับ Intel"
+        },
+        {
+          "term": "ทำไม macOS ถึงบล็อก",
+          "text": "Apple ยังไม่ได้รับรองแอปนี้ คุณจึงต้องอนุญาตหนึ่งครั้ง หลังจากนั้นจะเปิดได้เหมือนแอปอื่น"
+        },
+        {
+          "term": "ทั้งสองเกม",
+          "text": "Path of Exile 1 และ 2 อยู่ในแอปเดียวกัน สลับเกมได้ที่หน้าบิลด์"
+        },
+        {
+          "term": "บิลด์จากเครื่อง Windows",
+          "text": "คัดลอกไฟล์ XML ไปไว้ในโฟลเดอร์ด้านบน หรือวางรหัสแชร์"
+        }
+      ]
+    }
+  ]
+}

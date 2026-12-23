@@ -1,0 +1,39 @@
+{
+  "skip": "Zum Inhalt springen",
+  "nav": {
+    "label": "Website",
+    "install": "Installieren",
+    "import": "Importieren",
+    "faq": "FAQ",
+    "developers": "Entwickler",
+    "team": "Team",
+    "privacy": "Datenschutz",
+    "signing": "Codesignierung",
+    "language": "Sprache"
+  },
+  "download": {
+    "windows": "Für Windows herunterladen",
+    "mac": "Für macOS herunterladen",
+    "linux": "Für Linux herunterladen",
+    "alsoWindows": "Auch für [macOS](dmg) und [Linux](appimage). Kostenlos.",
+    "alsoMac": "Auch für [Windows](exe) und [Linux](appimage). Kostenlos.",
+    "alsoLinux": "Auch für [Windows](exe) und [macOS](dmg). Kostenlos.",
+    "phone": "PoB Redux läuft auf dem Computer. Schicken Sie sich diese Seite und laden Sie es dort herunter.",
+    "share": "Link teilen oder kopieren",
+    "copied": "Link kopiert"
+  },
+  "table": {
+    "windows": "Signiertes Installationsprogramm",
+    "mac": "macOS 11 oder neuer, Apple Silicon",
+    "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) oder das [AUR](aur), für x86_64 und ARM64",
+    "version": "Version {version}, {date}"
+  },
+  "footer": {
+    "label": "Fußzeile",
+    "bug": "Fehler melden",
+    "support": "Auf Ko-fi unterstützen",
+    "independent": "PoB Redux ist ein unabhängiges Projekt. Das Team von [Path of Building](pob) entwickelt oder unterstützt es nicht. Es besteht keine Verbindung zu Grinding Gear Games."
+  },
+  "copy": "Kopieren",
+  "copyDone": "Kopiert"
+}

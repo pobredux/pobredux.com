@@ -1,0 +1,258 @@
+{
+  "title": "Desenvolvedores",
+  "description": "Escreva um plugin para o PoB Redux. Ele acrescenta uma aba em Ferramentas, com texto, dados, comandos em Rust e ferramentas para o assistente.",
+  "lede": "Um plugin acrescenta um recurso opcional ao PoB Redux. Ele vem com o aplicativo e fica desligado até o usuário ligá-lo em Configurações > Plugins. Cada plugin é uma pasta do [repositório pob-redux](repo), então você o envia como pull request.",
+  "artAlt": "O Legionário Gemante com gemas brilhantes cravadas na pele",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "Como os plugins funcionam",
+      "items": [
+        {
+          "term": "Onde um plugin aparece",
+          "text": "Enquanto o plugin está ligado, cada uma das suas telas é uma subaba de Ferramentas e aparece na busca. Uma tela pode abrir sem uma build."
+        },
+        {
+          "term": "O que vem com o aplicativo",
+          "text": "O código do plugin vem no instalador. Arquivos grandes, como dados do jogo e artes, são baixados quando o usuário liga o plugin. Desligar apaga esses arquivos e mantém o que o plugin salvou."
+        },
+        {
+          "term": "Os dois jogos",
+          "text": "Um plugin pode atender Path of Exile 1, 2 ou os dois. Suas telas e ferramentas só aparecem nos jogos que ele informa."
+        },
+        {
+          "term": "Exemplos",
+          "text": "O [planejador do Atlas](src:plugins/atlas) planeja a árvore de passivas do Atlas nos dois jogos e usa tudo o que está neste guia. O [filtro de itens](src:plugins/loot-filter) edita um filtro para PoE 2 baseado no de NeverSink."
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "Começar um plugin",
+      "items": [
+        {
+          "term": "Antes de começar",
+          "text": "Prepare primeiro a compilação do aplicativo. O [guia de contribuição](src:CONTRIBUTING.md#build) lista o que você precisa, como Rust, Bun e as duas cópias do Path of Building. Execute `bun run sync` e depois `bun run tauri dev` para conferir se o aplicativo abre."
+        },
+        {
+          "term": "Crie uma pasta",
+          "text": "Crie uma pasta em `plugins/`. Este guia monta um plugin chamado hello, que mostra a classe e o nível da build aberta.",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "Escolha um id",
+          "text": "O nome da pasta é o id. Use de 2 a 40 letras minúsculas, dígitos e hifens, começando por uma letra. O id não pode começar com `page-` nem ser `sidebar` ou `import`. As chaves de texto, os eventos e as pastas do plugin também começam com ele."
+        },
+        {
+          "term": "Defina o plugin",
+          "text": "`src/index.ts` exporta a definição. `author` e `games` são obrigatórios, e Configurações > Plugins os mostra com o nome e a descrição. `games` é `[\"poe1\"]`, `[\"poe2\"]` ou os dois.",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "Telas",
+          "text": "Cada tela precisa de um id, um rótulo, um nome em inglês para o assistente, um ícone e um componente. `minWidth` é a menor largura em pixels, 480 por padrão. `needsBuild: false` permite abrir a tela sem uma build. `games` limita uma tela a alguns dos jogos do plugin."
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "Texto e idiomas",
+      "items": [
+        {
+          "term": "Mensagens",
+          "text": "Coloque o texto em inglês em `messages/en.json`. Toda chave começa com o id, com sublinhados no lugar dos hifens: `hello_` para hello e `loot_filter_` para loot-filter.",
+          "code": "messages"
+        },
+        {
+          "term": "Registre os arquivos",
+          "text": "Adicione as mensagens do plugin a `pathPattern` em `project.inlang/settings.json`.",
+          "code": "register-the-files"
+        },
+        {
+          "term": "Outros idiomas",
+          "text": "Adicione um arquivo por idioma ao lado de `en.json`, como `de.json`. Uma chave que falta em um idioma mostra o texto em inglês, então uma tradução parcial não quebra nada."
+        },
+        {
+          "term": "Use o texto",
+          "text": "Chame `m.hello_view()` no código. Uma mensagem com variáveis recebe um objeto, como `m.hello_build({ name, level, className })`. Monte tabelas de rótulos dentro de `$derived`, nunca no escopo do módulo, ou elas ficam com o idioma em que foram criadas."
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "A tela",
+      "items": [
+        {
+          "term": "Um componente Svelte",
+          "text": "Uma tela é um componente Svelte 5 que usa runes. Este pede um resumo à metade em Rust toda vez que o PoB recalcula a build. `openBuild.rev` muda a cada recálculo.",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "Importações",
+          "text": "Um plugin importa o aplicativo apenas por `$lib/plugin-api`. Também pode importar `svelte`, `svelte/*`, `@tauri-apps/plugin-dialog` e os próprios arquivos. Os testes podem importar `node:test` e `node:assert/strict`. `bun run check:plugins` rejeita qualquer outra importação."
+        },
+        {
+          "term": "Estilo",
+          "text": "Use as variáveis CSS do aplicativo, como `--fg-1`, `--bg-2` e `--line-1`, para que a tela siga o tema do usuário. O aplicativo é escuro, monocromático e usa bordas finas. Cor sempre tem significado, como vida, mana ou raridade."
+        },
+        {
+          "term": "Atalhos de teclado",
+          "text": "Uma página de layout personalizado pode mostrar várias telas ao mesmo tempo. Confira `moduleScope().owns()` antes de tratar um atalho, para que só a última tela clicada responda. `isTextField(e.target)` diz se o usuário está digitando."
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "API de plugins",
+      "lede": "Tudo o que um plugin pode usar do aplicativo vem de `$lib/plugin-api`.",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` e `blank` dizem se há uma build de verdade aberta, `name` é o nome dela e `rev` muda sempre que o PoB a recalcula."
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` é `\"poe1\"` ou `\"poe2\"`."
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` executa um comando na metade em Rust. `listen(event, handler)` recebe os eventos que ela emite. `file(path)` e `json(path)` leem os arquivos baixados do plugin."
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "Abre o assistente com o texto no campo de entrada. O usuário decide se envia."
+        },
+        {
+          "term": "m",
+          "text": "Todas as mensagens do aplicativo, inclusive as do plugin."
+        },
+        {
+          "term": "Componentes",
+          "text": "`Icon`, `Kbd` e `MoreMenu`. `TreeCanvas` desenha uma árvore de passivas em WebGL com arraste, zoom, detecção de clique e descrição, com `DrawList`, `LINE` e `cssColor` para as camadas. O planejador do Atlas usa isso."
+        },
+        {
+          "term": "Utilitários",
+          "text": "`readClipboard`, `writeClipboard`, `openUrl`, `isTextField`, `modKey`, `keycaps`, `osKeys`, `moduleScope` e `scrollHint`."
+        },
+        {
+          "term": "Código-fonte",
+          "text": "A lista completa está em [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts), e os tipos em [src/lib/view-registry.ts](src:src/lib/view-registry.ts)."
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "Dados para baixar",
+      "lede": "Arquivos grandes, como dados do jogo e artes, ficam fora do repositório e do instalador. O aplicativo os baixa quando o usuário liga o plugin.",
+      "items": [
+        {
+          "term": "Gere os arquivos",
+          "text": "Um script em `scripts/` grava cada arquivo em `target/plugin-data/<id>/store/`, com o hash SHA-256 como nome, e o registra em `data.json`. Execute-o na pasta do repositório.",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "A saída do script lista cada arquivo no seu jogo, com o hash SHA-256 em minúsculas e o tamanho em bytes. A extensão tem de 1 a 8 letras minúsculas ou dígitos.",
+          "code": "data-json"
+        },
+        {
+          "term": "Passe ao plugin",
+          "text": "Importe `data.json` em `src/index.ts`.",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "Leia os arquivos",
+          "text": "`file(path)` devolve uma URL para uma imagem ou requisição, ou null quando o jogo aberto não tem esse arquivo. `json(path)` busca o arquivo e o interpreta.",
+          "code": "read-the-files"
+        },
+        {
+          "term": "No computador do usuário",
+          "text": "Quando o usuário liga o plugin, o aplicativo baixa os arquivos do jogo aberto e confere cada tamanho e hash. A tela mostra o progresso e um botão para tentar de novo até os arquivos ficarem prontos."
+        },
+        {
+          "term": "Envio",
+          "text": "Um mantenedor envia os arquivos ao servidor de downloads. Você não precisa de acesso a ele. As versões de desenvolvimento leem `target/plugin-data` direto, então dá para testar antes do envio."
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "A metade em Rust",
+      "lede": "Adicione `native/` para o que a tela não consegue fazer: ler a build aberta pelo PoB, salvar arquivos ou oferecer ferramentas ao assistente.",
+      "items": [
+        {
+          "term": "O crate",
+          "text": "Chame o crate de `pobredux-plugin-<id>`. Ele depende de `crates/pobredux-plugin-api` e de mais nada do aplicativo.",
+          "code": "the-crate"
+        },
+        {
+          "term": "O trait Plugin",
+          "text": "Exporte um `PLUGIN` estático que implemente `Plugin`. `command` responde ao `invoke` da tela. `command` e `call_tool` rodam em uma thread em segundo plano, então podem bloquear.",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "Comandos",
+          "text": "O aplicativo só executa um comando enquanto o plugin está ligado e o jogo aberto é um dos dele. Devolva `Err` com uma mensagem que o usuário entenda."
+        },
+        {
+          "term": "O host",
+          "text": "`engine(method, params)` executa um método de [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) na build aberta, como `get_build`. `game()` é o jogo aberto. `download` baixa um arquivo e o recusa se o tamanho ou o SHA-256 estiver errado. `write_atomic` grava um arquivo em um só passo. `emit(event, payload)` envia um evento que `listen` recebe."
+        },
+        {
+          "term": "Pastas",
+          "text": "`dir(Dir::Data)` é a pasta do plugin para o que ele guarda, como planos salvos. `Dir::Config` é para configurações. `Dir::Cache` é para arquivos que ele pode baixar de novo, e o aplicativo a apaga quando o plugin é desligado. `Dir::Documents` e `Dir::Home` são as pastas do usuário."
+        },
+        {
+          "term": "Registre o crate",
+          "text": "Adicione `\"plugins/hello/native\"` aos membros do workspace em `Cargo.toml`, adicione `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` a `src-tauri/Cargo.toml` e adicione o plugin a `PLUGINS`.",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "Assistente e MCP",
+      "items": [
+        {
+          "term": "Ferramentas",
+          "text": "`tools` lista as ferramentas do plugin e `call_tool` as executa. Elas entram no servidor MCP do aplicativo enquanto o plugin está ligado e o jogo aberto é um dos dele. Com `assistant: true`, o assistente do aplicativo também pode usar a ferramenta."
+        },
+        {
+          "term": "Resultados",
+          "text": "Devolva `ToolError::Invalid` para argumentos errados e `ToolError::Failed` quando o trabalho falhar. Use `changed: true` quando a chamada mudar algo que outras janelas mostram, para que elas leiam de novo."
+        },
+        {
+          "term": "Guia",
+          "text": "`guide` devolve a seção do plugin no guia do aplicativo usado pelo assistente. Chame os botões e ajustes pelo nome que o usuário vê, para que o assistente consiga explicá-los."
+        },
+        {
+          "term": "Instruções e tópicos",
+          "text": "`instructions` acrescenta uma ou duas frases às instruções do servidor MCP. `topics` acrescenta páginas à biblioteca do assistente, que as lê quando uma pergunta precisa delas."
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "Verificar e enviar",
+      "items": [
+        {
+          "term": "Execute as verificações",
+          "text": "`check:plugins` verifica o id, as importações, as chaves de texto, `data.json` e a ligação com Rust. `check` verifica os tipos do aplicativo e de todos os plugins. Rode os testes de Rust se o plugin tiver essa metade.",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "Experimente no aplicativo",
+          "text": "Execute `bun run tauri dev`, ligue o plugin em Configurações > Plugins e abra Ferramentas. O aplicativo de desenvolvimento só recompila quando mudam arquivos em `src-tauri/`, então reinicie-o depois de mexer na metade em Rust."
+        },
+        {
+          "term": "Abra um pull request",
+          "text": "Leia o [guia de contribuição](src:CONTRIBUTING.md#write-a-plugin) e abra um pull request com um só plugin. Se usou ferramentas de IA, diga qual ferramenta e qual modelo, leia cada linha e rode as verificações você mesmo. As [regras sobre ferramentas de IA](src:CONTRIBUTING.md#ai-tools) explicam cada passo."
+        },
+        {
+          "term": "Dúvidas",
+          "text": "Pergunte no [Discord](discord) ou abra uma [issue](issues) no GitHub."
+        }
+      ]
+    }
+  ]
+}

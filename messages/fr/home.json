@@ -1,0 +1,90 @@
+{
+  "title": "PoB Redux : préparer ses builds pour Path of Exile 1 et 2",
+  "description": "Une application de bureau gratuite pour Path of Exile 1 et 2, qui utilise les calculs de Path of Building. Pour Windows, macOS et Linux.",
+  "h1": "Préparez vos builds pour Path of Exile 1 et 2",
+  "lede": "PoB Redux est une application de bureau qui utilise les calculs de Path of Building. Vos builds existants apparaissent automatiquement.",
+  "castAlt": "Douze personnages de Path of Exile 2 côte à côte, du Forgeron de Kitava devant sa forge rouge à l’Acolyte de Chayula dans une lumière violette",
+  "overviewAlt": "La page Aperçu d’un Forgeron de Kitava de niveau 97 : DPS, PV effectifs, équipement, compétences et défenses",
+  "tree": {
+    "title": "L’arbre des passifs",
+    "body": "Survolez un passif pour voir son effet sur vos statistiques avant de dépenser le point. Chaque ascendance utilise son illustration complète du jeu.",
+    "alt": "L’arbre des passifs autour de l’ascendance Marcheuse spirituelle, avec le chemin choisi en doré"
+  },
+  "power": {
+    "title": "Trouver les meilleurs passifs",
+    "body": "Activez Puissance et chaque passif reçoit une note pour votre build. Le rouge ajoute des dégâts. Le bleu ajoute de la défense.",
+    "alt": "L’arbre avec Puissance activé. Les halos rouges marquent les passifs qui ajoutent des dégâts, les bleus ceux qui ajoutent de la défense"
+  },
+  "items": {
+    "title": "Ce que chaque objet apporte",
+    "body": "L’infobulle liste ce que vous perdez sans l’objet. Retirez celui-ci et les PV effectifs baissent de 21 %.",
+    "more": "Collez de l’équipement copié dans le jeu, fabriquez le vôtre avec les vrais modificateurs, ou cherchez mieux sur le site d’échange.",
+    "alt": "L’infobulle d’un casque rare, avec ses modificateurs et les statistiques perdues quand on le retire"
+  },
+  "calcs": {
+    "title": "D’où vient chaque chiffre",
+    "body": "Calculs a les mêmes sections que Path of Building. Cliquez sur un chiffre pour voir chaque modificateur qui le compose, et l’objet, la gemme ou le passif dont il vient.",
+    "alt": "La page Calculs d’un build Vague orageuse, avec les dégâts détaillés par type"
+  },
+  "optimize": {
+    "title": "Optimiser votre équipement",
+    "body": "Choisissez les emplacements, et Optimiser y crée des objets rares à partir des modificateurs du jeu. Pour cette Marcheuse spirituelle, il a trouvé 40 469 DPS de plus en quelques secondes, et porté au passage les résistances au feu et au froid à leur maximum.",
+    "more": "Ce résultat suppose des valeurs parfaites. Prenez-le comme un objectif de fabrication ou d’achat.",
+    "alt": "Un résultat d’Optimiser pour une Marcheuse spirituelle : le DPS passe de 57 111 à 97 580"
+  },
+  "games": {
+    "title": "Path of Exile 1 et 2",
+    "body": "Chaque jeu utilise sa propre version de Path of Building. Changez de jeu sur la page Builds.",
+    "poe1": "Gladiateur, Path of Exile 1",
+    "poe2": "Marcheuse spirituelle, Path of Exile 2",
+    "poe1Alt": "Un Gladiateur de niveau 100 dans Path of Exile 1",
+    "poe2Alt": "Une Marcheuse spirituelle de niveau 95 dans Path of Exile 2"
+  },
+  "bring": {
+    "title": "Importer un build",
+    "items": [
+      {
+        "term": "Vos builds existants",
+        "text": "PoB Redux lit les dossiers de Path of Building. Vos builds sont dans la liste dès la première ouverture."
+      },
+      {
+        "term": "Liens et codes de partage",
+        "text": "Collez un code de partage, ou un lien de Maxroll, Mobalytics, poe.ninja, pobb.in et [d’autres sites](/import)."
+      },
+      {
+        "term": "Votre personnage",
+        "text": "Connectez-vous avec Path of Exile et choisissez-en un."
+      },
+      {
+        "term": "Le planificateur du jeu",
+        "text": "Ouvrez et enregistrez ses fichiers `.build`."
+      }
+    ]
+  },
+  "also": {
+    "title": "Autres fonctionnalités",
+    "items": [
+      {
+        "term": "Parcours de progression",
+        "text": "Suivez l’arbre d’un build niveau par niveau. Les liens du planificateur Maxroll contiennent le parcours de progression."
+      },
+      {
+        "term": "Boss",
+        "text": "Testez vos dégâts contre un boss précis de Path of Exile 2."
+      },
+      {
+        "term": "Planificateur d’Atlas et éditeur de filtres de butin",
+        "text": "Ce sont deux extensions. Activez-les dans les Paramètres, ou [écrivez la vôtre](/developers)."
+      },
+      {
+        "term": "Assistant",
+        "text": "Facultatif. Il fonctionne avec votre propre abonnement Claude ou ChatGPT, ou avec un modèle local."
+      }
+    ]
+  },
+  "cast2Alt": "Douze autres personnages, de l’Infernaliste à l’Oracle",
+  "get": {
+    "title": "Télécharger",
+    "body": "Gratuit et open source. Ni compte, ni télémétrie."
+  }
+}

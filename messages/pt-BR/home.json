@@ -1,0 +1,90 @@
+{
+  "title": "PoB Redux: monte builds para Path of Exile 1 e 2",
+  "description": "Um aplicativo de desktop gratuito para Path of Exile 1 e 2 que usa os cálculos do Path of Building. Para Windows, macOS e Linux.",
+  "h1": "Monte builds para Path of Exile 1 e 2",
+  "lede": "O PoB Redux é um aplicativo de desktop que usa os cálculos do Path of Building. Suas builds atuais aparecem automaticamente.",
+  "castAlt": "Doze personagens de Path of Exile 2 lado a lado, do Ferreiro de Kitava em sua forja vermelha ao Acólito de Chayula sob luz violeta",
+  "overviewAlt": "A página Visão geral de um Ferreiro de Kitava de nível 97: DPS, vida efetiva, equipamentos, habilidades e defesas",
+  "tree": {
+    "title": "A árvore de passivas",
+    "body": "Passe o mouse sobre uma passiva para ver como ela muda seus atributos antes de gastar o ponto. Cada ascendência usa a ilustração completa do jogo.",
+    "alt": "A árvore de passivas em volta da ascendência Andarilha Espiritual, com o caminho escolhido em dourado"
+  },
+  "power": {
+    "title": "Encontre as melhores passivas",
+    "body": "Ligue Poder e cada passiva recebe uma nota para a sua build. Vermelho soma dano. Azul soma defesa.",
+    "alt": "A árvore com Poder ligado. Os halos vermelhos marcam passivas que somam dano e os azuis, defesa"
+  },
+  "items": {
+    "title": "O que cada item acrescenta",
+    "body": "A descrição mostra o que você perde sem o item. Tire este elmo e a vida efetiva cai 21%.",
+    "more": "Cole equipamentos direto do jogo, crie os seus com os modificadores reais ou procure algo melhor na troca.",
+    "alt": "A descrição de um elmo raro, com os modificadores e os atributos perdidos ao removê-lo"
+  },
+  "calcs": {
+    "title": "De onde vem cada número",
+    "body": "Cálculos tem as mesmas seções do Path of Building. Clique em um número e veja cada modificador por trás dele, e o item, a gema ou a passiva de onde veio.",
+    "alt": "A página Cálculos de uma build de Onda Tempestuosa, com o dano separado por tipo"
+  },
+  "optimize": {
+    "title": "Otimize seu equipamento",
+    "body": "Escolha os espaços e Otimizar monta itens raros para eles com os modificadores do jogo. Para esta Andarilha Espiritual, encontrou 40.469 de DPS a mais em alguns segundos e ainda levou as resistências a fogo e frio ao máximo.",
+    "more": "Esse resultado supõe valores perfeitos. Use como meta na hora de criar ou comprar.",
+    "alt": "Um resultado de Otimizar para uma Andarilha Espiritual: o DPS vai de 57.111 para 97.580"
+  },
+  "games": {
+    "title": "Path of Exile 1 e 2",
+    "body": "Cada jogo usa sua própria versão do Path of Building. Troque de jogo na página Builds.",
+    "poe1": "Gladiador, Path of Exile 1",
+    "poe2": "Andarilha Espiritual, Path of Exile 2",
+    "poe1Alt": "Um Gladiador de nível 100 em Path of Exile 1",
+    "poe2Alt": "Uma Andarilha Espiritual de nível 95 em Path of Exile 2"
+  },
+  "bring": {
+    "title": "Importar uma build",
+    "items": [
+      {
+        "term": "Suas builds atuais",
+        "text": "O PoB Redux lê as pastas do Path of Building. Suas builds já aparecem na lista na primeira vez que você abre."
+      },
+      {
+        "term": "Links e códigos de compartilhamento",
+        "text": "Cole um código de compartilhamento ou um link do Maxroll, Mobalytics, poe.ninja, pobb.in e [outros sites](/import)."
+      },
+      {
+        "term": "Seu personagem",
+        "text": "Entre com Path of Exile e escolha um."
+      },
+      {
+        "term": "O planejador do jogo",
+        "text": "Abra e salve os arquivos `.build` dele."
+      }
+    ]
+  },
+  "also": {
+    "title": "Mais recursos",
+    "items": [
+      {
+        "term": "Caminhos de evolução",
+        "text": "Percorra a árvore de uma build nível a nível. Os links do planejador do Maxroll incluem o caminho de evolução."
+      },
+      {
+        "term": "Chefes",
+        "text": "Teste seu dano contra um chefe específico em Path of Exile 2."
+      },
+      {
+        "term": "Planejador do Atlas e editor de filtro de itens",
+        "text": "Os dois são plugins. Ligue nas Configurações ou [escreva o seu](/developers)."
+      },
+      {
+        "term": "Assistente",
+        "text": "Opcional. Funciona com o seu próprio plano do Claude ou do ChatGPT, ou com um modelo local."
+      }
+    ]
+  },
+  "cast2Alt": "Mais doze personagens, da Infernalista ao Oráculo",
+  "get": {
+    "title": "Baixar",
+    "body": "Grátis e de código aberto. Sem conta e sem telemetria."
+  }
+}

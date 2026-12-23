@@ -1,0 +1,27 @@
+{
+  "title": "Linux'ta Path of Building",
+  "description": "Path of Exile 1 ve 2 için Path of Building'i Linux'ta Wine veya Proton olmadan çalıştırın. AppImage, .deb, .rpm ve AUR, x86_64 ve ARM64 için.",
+  "lede": "PoB Redux yerel bir Linux uygulamasıdır. Path of Building'in hesaplarını Wine, Lutris veya Proton olmadan çalıştırır.",
+  "artAlt": "Dövüş Ustası alçak bir duruşta, mavi ışığa sarılı",
+  "install": "Kurulum",
+  "sections": [
+    {
+      "id": "troubleshooting",
+      "title": "Sorun giderme",
+      "items": [
+        {
+          "term": "Pencere siyah kalıyor",
+          "text": "Uygulamayı `WEBKIT_DISABLE_DMABUF_RENDERER=1` ile başlatın ve `POB_REDUX_GPU` değişkeninin ayarlı olmadığından emin olun. Hâlâ siyahsa dağıtımınızı ve ekran kartınızı bir [hata bildirimiyle](issues) bize yazın."
+        },
+        {
+          "term": "Ağaç yavaş",
+          "text": "Ayarlar'daki Grafik seçeneklerini deneyin. Bir değişiklik pencereyi boş bırakırsa uygulama kendiliğinden geri döner."
+        },
+        {
+          "term": "Güncellemeler",
+          "text": "AppImage kendini günceller. `.deb` ve `.rpm` yeni indirmeye bağlantı verir, AUR paketi ise AUR yardımcınızla güncellenir."
+        }
+      ]
+    }
+  ]
+}

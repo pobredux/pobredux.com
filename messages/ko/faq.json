@@ -1,0 +1,128 @@
+{
+  "title": "질문",
+  "seoTitle": "자주 묻는 질문",
+  "description": "PoB Redux가 무엇인지, Path of Building에 무엇을 더하는지, AI 도구를 어떻게 쓰는지 짧게 답합니다.",
+  "lede": "프로젝트 리더 [Judd](/team)가 쓴 답변입니다. 찾는 질문이 없으면 [Discord](discord)에서 물어보세요.",
+  "artAlt": "떠 있는 붉은 수정 아래에서 지팡이를 든 오라클",
+  "sections": [
+    {
+      "id": "before-you-install",
+      "title": "설치하기 전에",
+      "items": [
+        {
+          "term": "무료인가요?",
+          "text": "네. MIT 라이선스 오픈 소스이고 계정도 필요 없습니다. 어시스턴트는 선택 기능이며, 이미 쓰고 있는 AI 요금제나 로컬 모델로 실행됩니다."
+        },
+        {
+          "term": "수치가 Path of Building과 같은가요?",
+          "text": "같은 계산 코드를 실행합니다. 차이가 나는 곳은 Path of Building이 아직 내놓지 않은 수정이나 빠진 계산을 PoB Redux가 넣은 부분입니다. [변경 목록](patches)은 GitHub에 있고, 모두 실제 빌드 {builds}개로 시험합니다."
+        },
+        {
+          "term": "Windows 설치 프로그램은 서명되어 있나요?",
+          "text": "네. 모든 릴리스는 GitHub에서 공개적으로 빌드하고 SignPath Foundation 인증서로 서명합니다. 누가 승인하는지는 [코드 서명 정책](/code-signing)에 있습니다."
+        },
+        {
+          "term": "내 데이터를 어딘가로 보내나요?",
+          "text": "사용 분석, 원격 측정, 충돌 보고서를 보내지 않습니다. 캐릭터를 가져오거나 거래를 검색할 때는 pathofexile.com에 연결합니다. 연결하는 서비스와 시점은 [개인정보 처리방침](/privacy)에 모두 적혀 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "install-and-updates",
+      "title": "설치와 업데이트",
+      "items": [
+        {
+          "term": "Mac에서 되나요?",
+          "text": "네, macOS 11 이상의 Apple Silicon에서 됩니다. 처음 실행할 때 한 단계가 더 필요하며 [Mac 안내](/mac)에 나와 있습니다."
+        },
+        {
+          "term": "Linux에서 되나요?",
+          "text": "네, x86_64와 ARM64에서 됩니다. AppImage, `.deb`, `.rpm`, AUR 패키지가 있습니다. [Linux 안내](/linux)를 보세요."
+        },
+        {
+          "term": "스스로 업데이트하나요?",
+          "text": "Windows용, macOS용, AppImage는 그렇습니다. `.deb`와 `.rpm`은 새 다운로드 링크를 보여 주고, AUR 패키지는 AUR 도우미로 업데이트합니다."
+        }
+      ]
+    },
+    {
+      "id": "using-pob-redux",
+      "title": "사용하기",
+      "items": [
+        {
+          "term": "Path of Exile 1인가요, 2인가요?",
+          "text": "둘 다입니다. 빌드 페이지에서 게임을 전환하세요. Path of Exile 1 어시스턴트는 베타입니다."
+        },
+        {
+          "term": "내 빌드는 어디에 있나요?",
+          "text": "Path of Building의 폴더에 있습니다. 두 앱이 같은 파일을 엽니다. 경로는 [설치 페이지](/install#builds)에 있습니다."
+        },
+        {
+          "term": "어떤 빌드를 가져올 수 있나요?",
+          "text": "공유 코드, Path of Building XML, 그리고 pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin, Rentry 링크입니다. 로그인해서 [내 캐릭터를 가져올](/import) 수도 있습니다."
+        },
+        {
+          "term": "어떤 언어를 지원하나요?",
+          "text": "이 사이트와 같은 열두 언어입니다. 아이템, 젬, 특성 이름은 게임의 공식 번역을 씁니다. 중국어 간체와 튀르키예어 Path of Exile 1에서는 이름이 영어로 나옵니다."
+        },
+        {
+          "term": "어시스턴트는 어떤 사이트를 읽을 수 있나요?",
+          "text": "poe2db, poedb, Path of Exile 위키 두 곳, pathofexile.com뿐입니다. 읽기 전에 먼저 묻습니다."
+        }
+      ]
+    },
+    {
+      "id": "what-pob-redux-adds",
+      "title": "더해진 기능",
+      "items": [
+        {
+          "term": "최적화",
+          "text": "빌드의 문제를 나열하고 하나하나 해결책을 제안합니다. 게임의 실제 속성 목록으로 희귀 아이템을 설계할 수도 있습니다."
+        },
+        {
+          "term": "어시스턴트와 MCP 서버",
+          "text": "어시스턴트는 빌드에 관한 질문에 답하고 빌드를 바꿀 수 있습니다. MCP 서버를 쓰면 MCP를 지원하는 다른 AI 앱이 열려 있는 빌드를 읽고 편집할 수 있습니다."
+        },
+        {
+          "term": "플러그인",
+          "text": "선택 기능이며 설정에서 켜기 전까지는 꺼져 있습니다. 만드는 방법은 [개발자 안내](/developers)에 있습니다."
+        },
+        {
+          "term": "더 빠른 채점",
+          "text": "'노드 가치' 같은 계산은 CPU의 모든 코어를 씁니다. 코어 하나로 계산한 결과와 같은지 테스트로 확인합니다."
+        },
+        {
+          "term": "게임 파일에서 온 데이터",
+          "text": "특성 트리와 그림은 게임에서 바로 가져옵니다. 제가 만든 오픈 소스 도구 [ggpk-explorer](explorer)로 내보냅니다."
+        },
+        {
+          "term": "Path of Building에 보낸 작업",
+          "text": "Path of Building Community에도 수정 사항과 게임 데이터를 보냅니다. [Path of Exile 1](prs1)과 [Path of Exile 2](prs2)에 보낸 변경 사항을 볼 수 있습니다."
+        }
+      ]
+    },
+    {
+      "id": "ai-use-disclosure",
+      "title": "AI를 쓰는 방식",
+      "lede": "코드는 손으로도 쓰고 AI 도구로도 씁니다. 제가 검토하기 전에는 어떤 코드도 앱에 들어가지 않으며, 모든 줄은 제가 책임집니다.",
+      "items": [
+        {
+          "term": "AI가 하는 일",
+          "text": "제가 세운 계획에 따라 코드와 테스트를 씁니다. Path of Building 코드 같은 큰 프로젝트를 뒤질 때도 도움을 받습니다. 이 사이트와 앱의 번역도 AI로 시작하고, 플레이어들이 고칩니다."
+        },
+        {
+          "term": "제가 하는 일",
+          "text": "기능을 하나하나 설계하고 어떻게 동작할지 정합니다. 직접 코드를 쓰고, 기준에 못 미치는 AI 코드는 다시 씁니다. 모든 변경은 앱에서 실제 빌드로 시험합니다."
+        },
+        {
+          "term": "변경할 때마다 하는 확인",
+          "text": "변경할 때마다 자동 검사와 테스트가 돕니다. 제가 만든 도구로 두 게임의 실제 플레이어 빌드를 불러와 변경 전후의 수치도 비교합니다. 움직인 수치는 모두 제가 확인합니다."
+        },
+        {
+          "term": "기여",
+          "text": "기여자도 AI 도구를 쓸 수 있습니다. 어떤 도구인지 밝히고, 모든 줄을 읽고, 검사를 직접 돌려야 합니다. 전체 규칙은 [기여 안내](aitools)에 있습니다."
+        }
+      ]
+    }
+  ]
+}

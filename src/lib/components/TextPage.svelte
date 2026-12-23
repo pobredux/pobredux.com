@@ -1,166 +1,44 @@
 <script lang="ts">
-  import CodeBlock from "./CodeBlock.svelte";
-  import Footer from "./Footer.svelte";
-  import Header from "./Header.svelte";
-  import Icon from "./Icon.svelte";
-  import RichText from "./RichText.svelte";
-  import Seo from "./Seo.svelte";
   import type { Snippet } from "svelte";
-  import type { TextPage } from "#lib/content.js";
+  import { page } from "$app/state";
+  import Footer from "./Footer.svelte";
+  import PageTop from "./PageTop.svelte";
+  import Sections from "./Sections.svelte";
+  import Seo from "./Seo.svelte";
+  import { localePath, SITE } from "#lib/locales.js";
+  import type { Doc } from "#lib/messages.js";
+  import type { CodeBlock } from "#lib/plugin-code.js";
 
-  let { page, children, cta = false }: { page: TextPage; children?: Snippet; cta?: boolean } = $props();
+  let { doc, art, children, code, graph = [] }: { doc: Doc; art: string; children?: Snippet; code?: Record<string, CodeBlock>; graph?: object[] } = $props();
 
-  const slug = (title: string) =>
-    `${page.path}-${title
-      .toLowerCase()
-      .replace(/\W+/g, "-")
-      .replace(/^-|-$/g, "")}`;
-  const wide = $derived(page.sections.some((s) => s.items.some((i) => i.code)));
-  const BREADCRUMB = $derived(
-    `<script type="application/ld+json">${JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "PoB Redux", item: "https://pobredux.com/" },
-        { "@type": "ListItem", position: 2, name: page.title, item: `https://pobredux.com/${page.path}` },
-      ],
-    }).replace(/</g, "\\u003c")}<` + `/script>`,
-  );
+  const crumbs = $derived({
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "PoB Redux", item: SITE + localePath(page.data.locale, "/") },
+      { "@type": "ListItem", position: 2, name: doc.title, item: SITE + page.url.pathname },
+    ],
+  });
 </script>
 
-<Seo
-  title="{page.title} · PoB Redux"
-  description={page.description}
-  path={page.path}
-  image="assets/og-{page.path}.png"
-  imageAlt="PoB Redux {page.title.toLowerCase()}"
-/>
+<Seo title="{doc.seoTitle ?? doc.title} · PoB Redux" description={doc.description} image="og-{art}" graph={[crumbs, ...graph]} />
 
-<svelte:head>
-  {@html BREADCRUMB}
-</svelte:head>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<Header download />
-
-<main id="main" class="text wrap" class:wide>
-  <h1>{page.title}</h1>
-  {#if page.lede}
-    <p class="lede"><RichText parts={page.lede} /></p>
+<PageTop {art} alt={doc.artAlt} title={doc.title} lede={doc.lede} />
+<main id="main" class="wrap">
+  {#if doc.updated}
+    <p class="updated">{doc.updated}</p>
   {/if}
-  {#if page.updated}
-    <p class="updated">{page.updated}</p>
-  {/if}
-  {#if page.sections.length >= 3}
-    <nav class="toc" aria-label="On this page">
-      {#each page.sections as s (s.title)}
-        <a class="link" href="#{slug(s.title)}">{s.title}</a>
-      {/each}
-    </nav>
-  {/if}
-
   {@render children?.()}
-
-  {#each page.sections as s (s.title)}
-    <section class="doc-section" aria-labelledby={slug(s.title)}>
-      <h2 id={slug(s.title)}>{s.title}</h2>
-      <div>
-        {#if s.lede}
-          <p class="intro"><RichText parts={s.lede} /></p>
-        {/if}
-        <dl>
-          {#each s.items as item (item.term)}
-            <dt id={slug(item.term)}>{item.term}</dt>
-            <dd>
-              <span class="t"><RichText parts={item.text} /></span>
-              {#if item.code}
-                <CodeBlock block={item.code} />
-              {/if}
-            </dd>
-          {/each}
-        </dl>
-      </div>
-    </section>
-  {/each}
-
-  {#if cta}
-    <p class="next">
-      <a class="btn primary lg" href="/#download"><Icon name="download" />Download PoB Redux</a>
-    </p>
-  {/if}
+  <Sections sections={doc.sections} {code} />
 </main>
-
 <Footer />
 
 <style>
-  .text {
-    width: 100%;
-    max-width: calc(var(--rail) + var(--rail-gap) + var(--measure) + 2 * var(--gutter));
-    padding-top: 96px;
-    padding-bottom: 120px;
-  }
-  .wide {
-    --measure: 46em;
-  }
-  .wide .t {
-    display: block;
-    max-width: 36em;
-  }
-  h1 {
-    font-size: clamp(32px, 4.4vw, 48px);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-  }
-  .lede {
-    max-width: 36em;
-    margin-top: 16px;
-    color: var(--fg-1);
-    font-size: var(--fs-lead);
+  main {
+    padding-top: 24px;
   }
   .updated {
-    margin-top: 12px;
+    padding-bottom: 24px;
     color: var(--fg-2);
-    font-size: var(--fs-md);
-  }
-  .toc {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    margin-top: 28px;
-    font-size: var(--fs-md);
-  }
-  .intro {
-    max-width: 36em;
-    margin-bottom: 24px;
-    color: var(--fg-1);
-    font-size: var(--fs-lead);
-    line-height: 1.5;
-  }
-  dl {
-    margin: 0;
-    border-top: 1px solid var(--line-0);
-  }
-  dt {
-    padding-top: 16px;
-    color: var(--fg-0);
-    font-weight: 500;
-  }
-  dd {
-    margin: 4px 0 0;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--line-0);
-    color: var(--fg-1);
-    text-wrap: pretty;
-  }
-  .next {
-    margin-top: 72px;
-  }
-
-  @media (max-width: 860px) {
-    .text {
-      padding-top: 64px;
-    }
+    font-size: 16px;
   }
 </style>

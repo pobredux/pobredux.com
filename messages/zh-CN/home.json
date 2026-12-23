@@ -1,0 +1,90 @@
+{
+  "title": "PoB Redux：Path of Exile 1 和 2 的构筑规划工具",
+  "description": "适用于 Path of Exile 1 和 2 的免费桌面应用，直接运行 Path of Building 自己的计算。支持 Windows、macOS 和 Linux。",
+  "h1": "规划 Path of Exile 1 和 2 的构筑",
+  "lede": "PoB Redux 是一款使用 Path of Building 计算的桌面应用。你现有的构筑会自动显示在列表中。",
+  "castAlt": "十二名 Path of Exile 2 角色并排而立，从红色熔炉旁的 Smith of Kitava 到紫光中的 Acolyte of Chayula",
+  "overviewAlt": "97 级 Smith of Kitava 的概览页面：DPS、有效生命池、装备、技能和防御",
+  "tree": {
+    "title": "天赋树",
+    "body": "把光标移到天赋上，加点之前就能看到属性会怎么变。每个升华都使用游戏中的完整插画。",
+    "alt": "Spirit Walker 升华周围的天赋树，已选路径为金色"
+  },
+  "power": {
+    "title": "找到最好的天赋",
+    "body": "打开“收益”，每个天赋都会按你的构筑打分。红色增加伤害，蓝色增加防御。",
+    "alt": "打开“收益”后的天赋树。红色光圈表示增加伤害的天赋，蓝色光圈表示增加防御的天赋"
+  },
+  "items": {
+    "title": "查看每件物品的作用",
+    "body": "物品提示会列出没有它时你失去的东西。脱下这顶头盔，有效生命池会下降 21%。",
+    "more": "可以直接粘贴从游戏里复制的装备，用真实的词缀池自己制作，或到交易里找更好的。",
+    "alt": "一顶稀有头盔的物品提示，列出词缀和脱下后失去的属性"
+  },
+  "calcs": {
+    "title": "查看每个数字的来源",
+    "body": "“计算”的分区与 Path of Building 相同。点一下数字，就能看到背后的每条词缀，以及它来自哪件物品、哪颗宝石或哪个天赋。",
+    "alt": "Storm Wave 构筑的计算页面，技能伤害按类型拆分"
+  },
+  "optimize": {
+    "title": "优化你的装备",
+    "body": "选好槽位，“优化”就会用游戏的词缀池为它们设计稀有装备。它在几秒内为这个 Spirit Walker 找到了 40,469 点额外 DPS，还顺带把火焰和冰霜抗性提到了上限。",
+    "more": "这个结果假设所有词缀都是最高数值。把它当作制作或购买的目标就好。",
+    "alt": "Spirit Walker 的优化结果：DPS 从 57,111 提高到 97,580"
+  },
+  "games": {
+    "title": "Path of Exile 1 和 2",
+    "body": "每款游戏使用各自版本的 Path of Building。在构筑页面切换游戏。",
+    "poe1": "Gladiator，Path of Exile 1",
+    "poe2": "Spirit Walker，Path of Exile 2",
+    "poe1Alt": "Path of Exile 1 中的 100 级 Gladiator",
+    "poe2Alt": "Path of Exile 2 中的 95 级 Spirit Walker"
+  },
+  "bring": {
+    "title": "导入构筑",
+    "items": [
+      {
+        "term": "你现有的构筑",
+        "text": "PoB Redux 会读取 Path of Building 的文件夹。第一次打开时，你的构筑就在列表里。"
+      },
+      {
+        "term": "链接和分享码",
+        "text": "粘贴分享码，或来自 Maxroll、Mobalytics、poe.ninja、pobb.in [等网站](/import)的链接。"
+      },
+      {
+        "term": "你的角色",
+        "text": "使用 Path of Exile 登录，然后选一个角色。"
+      },
+      {
+        "term": "游戏内规划器",
+        "text": "可以打开和保存它的 `.build` 文件。"
+      }
+    ]
+  },
+  "also": {
+    "title": "更多功能",
+    "items": [
+      {
+        "term": "升级路线",
+        "text": "逐级查看构筑的天赋树。Maxroll 规划器的链接包含升级路线。"
+      },
+      {
+        "term": "首领",
+        "text": "在 Path of Exile 2 中针对指定首领测试伤害。"
+      },
+      {
+        "term": "异界天赋规划器和掉落过滤器编辑器",
+        "text": "两者都是插件。在设置中打开，或者[自己写一个](/developers)。"
+      },
+      {
+        "term": "助手",
+        "text": "可选功能。使用你自己的 Claude 或 ChatGPT 套餐，或者本地模型。"
+      }
+    ]
+  },
+  "cast2Alt": "另外十二名角色，从 Infernalist 到 Oracle",
+  "get": {
+    "title": "下载",
+    "body": "免费开源。不需要账号，没有遥测。"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "PoB Redux をインストール",
+  "description": "Windows、macOS、Linux に PoB Redux をインストールする方法。既存の Path of Building のフォルダーをそのまま使います。",
+  "lede": "Windows、macOS、Linux に対応しています。既存の Path of Building のフォルダーをそのまま使います。",
+  "artAlt": "赤く燃える炉で剣を打つキタヴァの鍛冶屋",
+  "windows": {
+    "steps": [
+      "インストーラーを実行します。SignPath Foundation の証明書で[署名](/code-signing)されています。",
+      "PoB Redux を開きます。ビルドページに、Path of Building で保存したものが並びます。",
+      "新しいバージョンが出ると、アプリがインストールを案内します。"
+    ]
+  },
+  "mac": {
+    "steps": [
+      "`.dmg` からアプリを「アプリケーション」にドラッグします。",
+      "アプリを開きます。まだ Apple の公証を受けていないため、最初の起動は macOS に止められます。",
+      "「システム設定」の「プライバシーとセキュリティ」で「このまま開く」をクリックします。macOS 14 以前では、アプリを右クリックして「開く」を選びます。"
+    ],
+    "note": "macOS 11 以降と Apple Silicon が必要です。アプリは自動で更新されます。",
+    "guide": "Mac 向けガイド"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "AUR の [`pob-redux-bin`](aur)"
+      },
+      {
+        "name": "Debian、Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora、openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "そのほか",
+        "how": "[AppImage](appimage)。先に `chmod +x` を実行してください。この形式は自動で更新されます。"
+      },
+      {
+        "name": "Chromebook",
+        "how": "設定で Linux をオンにしてから、[`.deb`](deb) を開きます。"
+      }
+    ],
+    "note": "どのパッケージにも x86_64 版と ARM64 版があります。ツリーの動きが重いときは、設定の「グラフィック」を試してください。",
+    "guide": "Linux 向けガイド"
+  },
+  "builds": {
+    "title": "ビルドの保存場所",
+    "body": "どちらのアプリも同じファイルを開くので、いつでも行き来できます。",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

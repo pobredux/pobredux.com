@@ -1,0 +1,258 @@
+{
+  "title": "Developers",
+  "description": "Write a plugin for PoB Redux. A plugin adds a tab under Tools, with its own text, data, Rust commands and assistant tools.",
+  "lede": "A plugin adds an optional feature to PoB Redux. It ships with the app and stays off until the user switches it on in Settings > Plugins. Each plugin is a folder in the [pob-redux repository](repo), so you send one as a pull request.",
+  "artAlt": "The Gemling Legionnaire with glowing gems set into his skin",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "How plugins work",
+      "items": [
+        {
+          "term": "Where a plugin shows",
+          "text": "While a plugin is on, each of its views is a sub-tab of Tools, and Search lists it. A view can open without a build."
+        },
+        {
+          "term": "What ships with the app",
+          "text": "The plugin’s code ships in the installer. Large files, such as game data and art, download when the user switches the plugin on. Switching it off deletes them and keeps the work the plugin saved."
+        },
+        {
+          "term": "Both games",
+          "text": "One plugin can cover Path of Exile 1, 2 or both. Its views and tools appear only in the games it lists."
+        },
+        {
+          "term": "Examples",
+          "text": "The [Atlas planner](src:plugins/atlas) plans the atlas passive tree in both games and uses every part of this guide. The [loot filter](src:plugins/loot-filter) edits a PoE 2 loot filter built on NeverSink’s filter."
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "Start a plugin",
+      "items": [
+        {
+          "term": "Before you start",
+          "text": "Set up the app’s build first. The [contributing guide](src:CONTRIBUTING.md#build) lists what you need, such as Rust, Bun and the two Path of Building checkouts. Run `bun run sync`, then `bun run tauri dev`, to check that the app starts."
+        },
+        {
+          "term": "Make a folder",
+          "text": "Make a folder in `plugins/`. This guide builds a plugin called hello that shows the open build’s class and level.",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "Pick an id",
+          "text": "The folder name is the id. Use 2 to 40 lowercase letters, digits and dashes, and start with a letter. The id cannot start with `page-`, and it cannot be `sidebar` or `import`. The id also starts the plugin’s message keys, events and folders."
+        },
+        {
+          "term": "Define the plugin",
+          "text": "`src/index.ts` exports the definition. `author` and `games` are required, and Settings > Plugins shows them with the name and the description. `games` is `[\"poe1\"]`, `[\"poe2\"]` or both.",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "Views",
+          "text": "Each view needs an id, a label, an English name for the assistant, an icon and a component. `minWidth` is the narrowest width in pixels, 480 by default. `needsBuild: false` lets the view open without a build. `games` limits a view to some of the plugin’s games."
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "Text and languages",
+      "items": [
+        {
+          "term": "Messages",
+          "text": "Put the English text in `messages/en.json`. Every key starts with the id, with dashes as underscores: `hello_` for hello and `loot_filter_` for loot-filter.",
+          "code": "messages"
+        },
+        {
+          "term": "Register the files",
+          "text": "Add the plugin’s messages to `pathPattern` in `project.inlang/settings.json`.",
+          "code": "register-the-files"
+        },
+        {
+          "term": "Other languages",
+          "text": "Add a file for each language beside `en.json`, such as `de.json`. A key that a language does not have shows the English text, so a partial translation is safe."
+        },
+        {
+          "term": "Use the text",
+          "text": "Call `m.hello_view()` in code. A message with placeholders takes an object, such as `m.hello_build({ name, level, className })`. Build a table of labels inside `$derived`, never at module scope, or it keeps the language it was first built with."
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "The view",
+      "items": [
+        {
+          "term": "A Svelte component",
+          "text": "A view is a Svelte 5 component that uses runes. This one asks the plugin’s Rust half for a summary each time PoB recalculates the build. `openBuild.rev` changes on every recalculation.",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "Imports",
+          "text": "A plugin imports the app only through `$lib/plugin-api`. It can also import `svelte`, `svelte/*`, `@tauri-apps/plugin-dialog` and its own files. Tests can import `node:test` and `node:assert/strict`. `bun run check:plugins` rejects any other import."
+        },
+        {
+          "term": "Style",
+          "text": "Use the app’s CSS variables, such as `--fg-1`, `--bg-2` and `--line-1`, so the view follows the user’s theme. The app is dark, monochrome and uses hairline borders. Colour carries meaning only, such as life, mana and rarity."
+        },
+        {
+          "term": "Keyboard shortcuts",
+          "text": "A custom layout page can show several views at once. Check `moduleScope().owns()` before you handle a shortcut, so only the view the user last clicked answers it. `isTextField(e.target)` tells you when the user is typing."
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "Plugin API",
+      "lede": "Everything a plugin can use from the app comes from `$lib/plugin-api`.",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` and `blank` tell you whether a real build is open, `name` is its name, and `rev` changes whenever PoB recalculates it."
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` is `\"poe1\"` or `\"poe2\"`."
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` runs a command in the Rust half. `listen(event, handler)` receives the events it emits. `file(path)` and `json(path)` read the plugin’s downloaded files."
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "Opens the assistant with the prompt in its input. The user decides whether to send it."
+        },
+        {
+          "term": "m",
+          "text": "Every message in the app, the plugin’s own included."
+        },
+        {
+          "term": "Components",
+          "text": "`Icon`, `Kbd` and `MoreMenu`. `TreeCanvas` draws a passive tree in WebGL with pan, zoom, hit testing and a tooltip, with `DrawList`, `LINE` and `cssColor` for its layers. The Atlas planner uses it."
+        },
+        {
+          "term": "Helpers",
+          "text": "`readClipboard`, `writeClipboard`, `openUrl`, `isTextField`, `modKey`, `keycaps`, `osKeys`, `moduleScope` and `scrollHint`."
+        },
+        {
+          "term": "Source",
+          "text": "The full list is in [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts), and the types are in [src/lib/view-registry.ts](src:src/lib/view-registry.ts)."
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "Download data",
+      "lede": "Large files, such as game data and art, stay out of the repository and the installer. The app downloads them when the user switches the plugin on.",
+      "items": [
+        {
+          "term": "Make the files",
+          "text": "A script in `scripts/` writes each file to `target/plugin-data/<id>/store/`, named by its SHA-256 hash, and lists it in `data.json`. Run it from the repository folder.",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "The script’s output lists each file under its game, with its lowercase SHA-256 hash and its size in bytes. The extension is 1 to 8 lowercase letters or digits.",
+          "code": "data-json"
+        },
+        {
+          "term": "Pass it to the plugin",
+          "text": "Import `data.json` in `src/index.ts`.",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "Read the files",
+          "text": "`file(path)` returns a URL for an image or a fetch, or null when the open game has no such file. `json(path)` fetches the file and parses it.",
+          "code": "read-the-files"
+        },
+        {
+          "term": "On the user’s computer",
+          "text": "When the user switches the plugin on, the app downloads the open game’s files and checks each size and hash. The view shows progress and a retry button until the files are ready."
+        },
+        {
+          "term": "Upload",
+          "text": "A maintainer uploads the files to the download server. You do not need access to it. Dev builds read `target/plugin-data` directly, so you can test before the upload."
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Rust half",
+      "lede": "Add `native/` for work the view cannot do: reading the open build through PoB, saving files, or offering tools to the assistant.",
+      "items": [
+        {
+          "term": "The crate",
+          "text": "Name the crate `pobredux-plugin-<id>`. It depends on `crates/pobredux-plugin-api` and on nothing else from the app.",
+          "code": "the-crate"
+        },
+        {
+          "term": "The Plugin trait",
+          "text": "Export a static `PLUGIN` that implements `Plugin`. `command` answers `invoke` from the view. `command` and `call_tool` run on a background thread, so they can block.",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "Commands",
+          "text": "The app runs a command only while the plugin is on and the open game is one of its games. Return `Err` with a message the user can read."
+        },
+        {
+          "term": "The host",
+          "text": "`engine(method, params)` runs one method from [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) on the open build, such as `get_build`. `game()` is the open game. `download` fetches a file and refuses it when its size or SHA-256 is wrong. `write_atomic` writes a file in one step. `emit(event, payload)` sends an event that `listen` receives."
+        },
+        {
+          "term": "Folders",
+          "text": "`dir(Dir::Data)` is the plugin’s own folder for work it keeps, such as saved plans. `Dir::Config` is for settings. `Dir::Cache` is for files it can download again, and the app deletes it when the plugin is switched off. `Dir::Documents` and `Dir::Home` are the user’s own folders."
+        },
+        {
+          "term": "Register the crate",
+          "text": "Add `\"plugins/hello/native\"` to the workspace members in `Cargo.toml`, add `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` to `src-tauri/Cargo.toml`, and add the plugin to `PLUGINS`.",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "Assistant and MCP",
+      "items": [
+        {
+          "term": "Tools",
+          "text": "`tools` lists the plugin’s tools and `call_tool` runs them. They join the app’s MCP server while the plugin is on and the open game is one of its games. With `assistant: true`, the in-app assistant can use the tool too."
+        },
+        {
+          "term": "Tool results",
+          "text": "Return `ToolError::Invalid` for bad arguments and `ToolError::Failed` when the work fails. Set `changed: true` when the call changed something other windows show, so they read it again."
+        },
+        {
+          "term": "Guide",
+          "text": "`guide` returns the plugin’s section of the assistant’s guide to the app. Name the view’s buttons and settings as the user sees them, so the assistant can explain them."
+        },
+        {
+          "term": "Instructions and topics",
+          "text": "`instructions` adds one or two sentences to the MCP server’s instructions. `topics` adds pages to the assistant’s library, which it reads when a question needs them."
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "Check and send",
+      "items": [
+        {
+          "term": "Run the checks",
+          "text": "`check:plugins` checks the id, the imports, the message keys, `data.json` and the Rust wiring. `check` type-checks the app and every plugin. Run the Rust tests when the plugin has a Rust half.",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "Try it in the app",
+          "text": "Run `bun run tauri dev`, switch the plugin on in Settings > Plugins, then open Tools. The dev app rebuilds only when files in `src-tauri/` change, so restart it after you change the Rust half."
+        },
+        {
+          "term": "Open a pull request",
+          "text": "Read the [contributing guide](src:CONTRIBUTING.md#write-a-plugin), then open a pull request with one plugin in it. If you used AI tools, name the tool and the model, read every line, and run the checks yourself. The [AI tools rules](src:CONTRIBUTING.md#ai-tools) explain each step."
+        },
+        {
+          "term": "Questions",
+          "text": "Ask on [Discord](discord) or open an [issue](issues) on GitHub."
+        }
+      ]
+    }
+  ]
+}

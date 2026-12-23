@@ -1,0 +1,128 @@
+{
+  "title": "Sorular",
+  "seoTitle": "Sık sorulan sorular",
+  "description": "PoB Redux hakkında kısa yanıtlar: Path of Building'e ne ekliyor ve yapılırken yapay zekâ araçları nasıl kullanılıyor.",
+  "lede": "Bu yanıtları proje lideri [Judd](/team) yazdı. Sorunuz burada yoksa [Discord](discord) üzerinden sorun.",
+  "artAlt": "Kâhin, havada duran kırmızı bir kristalin altında asasını tutuyor",
+  "sections": [
+    {
+      "id": "before-you-install",
+      "title": "Kurmadan önce",
+      "items": [
+        {
+          "term": "Ücretsiz mi?",
+          "text": "Evet. MIT lisansıyla açık kaynaktır ve hesap istemez. Asistan isteğe bağlıdır; elinizdeki bir yapay zekâ aboneliğiyle veya yerel bir modelle çalışır."
+        },
+        {
+          "term": "Sayılar Path of Building ile aynı mı?",
+          "text": "Aynı hesaplama kodunu çalıştırır. Farklı oldukları yerlerde PoB Redux, Path of Building'in henüz yayımlamadığı bir düzeltmeyi veya eksik bir hesabı içerir. [Bu değişikliklerin listesi](patches) GitHub'da ve her biri {builds} gerçek build üzerinde test edilir."
+        },
+        {
+          "term": "Windows kurulum programı imzalı mı?",
+          "text": "Evet. Her sürüm GitHub'da herkese açık biçimde derlenir ve SignPath Foundation sertifikasıyla imzalanır. Kimin onayladığını [kod imzalama politikası](/code-signing) açıklar."
+        },
+        {
+          "term": "Verilerimi bir yere gönderiyor mu?",
+          "text": "Analiz verisi, telemetri veya çökme raporu göndermez. Karakterlerinizi içe aktardığınızda veya ticarette arama yaptığınızda pathofexile.com'a bağlanır. [Gizlilik politikası](/privacy) her hizmeti ve ne zaman kullanıldığını listeler."
+        }
+      ]
+    },
+    {
+      "id": "install-and-updates",
+      "title": "Kurulum ve güncellemeler",
+      "items": [
+        {
+          "term": "Mac'te çalışır mı?",
+          "text": "Evet, macOS 11 veya üstünde, Apple Silicon ile. İlk açılışta fazladan bir adım gerekir; [Mac rehberi](/mac) gösteriyor."
+        },
+        {
+          "term": "Linux'ta çalışır mı?",
+          "text": "Evet, x86_64 ve ARM64 üzerinde. AppImage, `.deb`, `.rpm` ve AUR paketi var. [Linux rehberine](/linux) bakın."
+        },
+        {
+          "term": "Kendini günceller mi?",
+          "text": "Windows sürümü, macOS uygulaması ve AppImage günceller. `.deb` ve `.rpm` yeni indirmeye bağlantı verir, AUR paketi ise AUR yardımcınızla güncellenir."
+        }
+      ]
+    },
+    {
+      "id": "using-pob-redux",
+      "title": "Kullanım",
+      "items": [
+        {
+          "term": "Path of Exile 1 mi, 2 mi?",
+          "text": "İkisi de. Oyunu Build'ler sayfasından değiştirin. Path of Exile 1 için asistan beta aşamasında."
+        },
+        {
+          "term": "Build'lerim nerede?",
+          "text": "Path of Building'in kendi klasörlerinde. İki uygulama da aynı dosyaları açar. Yollar [kurulum sayfasında](/install#builds)."
+        },
+        {
+          "term": "Hangi build'leri içe aktarabilirim?",
+          "text": "Paylaşım kodlarını, Path of Building XML dosyalarını ve pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin ve Rentry bağlantılarını. Oturum açıp [karakterlerinizi de içe aktarabilirsiniz](/import)."
+        },
+        {
+          "term": "Hangi dilleri destekliyor?",
+          "text": "Bu sitedeki on iki dili. Eşya, taş ve pasif adları oyunun kendi çevirilerinden gelir. Basitleştirilmiş Çincede ve Türkçe Path of Exile 1'de bu adlar İngilizce kalır."
+        },
+        {
+          "term": "Asistan hangi siteleri okuyabilir?",
+          "text": "Yalnızca poe2db, poedb, iki Path of Exile wiki'si ve pathofexile.com. Önce sorar."
+        }
+      ]
+    },
+    {
+      "id": "what-pob-redux-adds",
+      "title": "Neler ekliyor",
+      "items": [
+        {
+          "term": "İyileştir",
+          "text": "Bir build'deki sorunları listeler ve her biri için bir çözüm önerir. Oyunun gerçek mod havuzundan nadir eşyalar da tasarlayabilir."
+        },
+        {
+          "term": "Asistan ve MCP sunucusu",
+          "text": "Asistan build'inizle ilgili soruları yanıtlar ve build'i değiştirebilir. MCP sunucusu, MCP destekleyen diğer yapay zekâ uygulamalarının açık build'i okuyup düzenlemesini sağlar."
+        },
+        {
+          "term": "Eklentiler",
+          "text": "İsteğe bağlı özellikler; Ayarlar'dan açana kadar kapalıdırlar. Nasıl yazılacağını [geliştirici rehberi](/developers) gösterir."
+        },
+        {
+          "term": "Daha hızlı puanlama",
+          "text": "Etki ve diğer taramalar işlemcinizin bütün çekirdeklerini kullanır. Bir test, sonuçların tek çekirdekle aynı olduğunu denetler."
+        },
+        {
+          "term": "Oyun dosyalarından gelen veri",
+          "text": "Pasif ağaçları ve resimleri doğrudan oyundan gelir. Onları kendi yazdığım açık kaynaklı araç [ggpk-explorer](explorer) ile dışa aktarıyorum."
+        },
+        {
+          "term": "Path of Building'e gönderilen işler",
+          "text": "Path of Building Community'ye de düzeltmeler ve oyun verisi gönderiyorum. [Path of Exile 1](prs1) ve [Path of Exile 2](prs2) için değişikliklerime bakabilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "ai-use-disclosure",
+      "title": "Yapay zekâ nasıl kullanılıyor",
+      "lede": "Kodu hem elle hem de yapay zekâ araçlarıyla yazıyorum. Ben incelemeden hiçbir kod uygulamaya girmez ve her satırdan ben sorumluyum.",
+      "items": [
+        {
+          "term": "Yapay zekâ ne yapıyor",
+          "text": "Benim hazırladığım plana göre kod ve test yazıyor. Path of Building'in kodu gibi büyük projelerde arama yapmama da yardım ediyor. Bu sitenin ve uygulamanın çevirileri de yapay zekâyla başlıyor, oyuncular düzeltiyor."
+        },
+        {
+          "term": "Ben ne yapıyorum",
+          "text": "Her özelliği tasarlıyor ve nasıl çalışacağına karar veriyorum. Elle kod yazıyor, ölçütlerimi karşılamayan yapay zekâ kodunu yeniden yazıyorum. Her değişikliği uygulamada gerçek build'lerle deniyorum."
+        },
+        {
+          "term": "Her değişiklikteki denetimler",
+          "text": "Her değişiklikte otomatik denetimler ve testler çalışır. Kendi araçlarım da iki oyundan gerçek oyuncu build'lerini yükleyip önceki ve sonraki sayıları karşılaştırır. Değişen her sayıyı inceliyorum."
+        },
+        {
+          "term": "Katkılar",
+          "text": "Katkıcılar da yapay zekâ araçları kullanabilir. Aracın adını belirtmeli, her satırı okumalı ve denetimleri kendileri çalıştırmalıdırlar. Bütün kurallar [katkı rehberinde](aitools)."
+        }
+      ]
+    }
+  ]
+}

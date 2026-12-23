@@ -1,0 +1,48 @@
+{
+  "title": "Importar una build",
+  "description": "Abre builds de Path of Exile 1 y 2 desde pobb.in, Maxroll, Mobalytics, poe.ninja, un código para compartir, tu propio personaje o el planificador del juego.",
+  "lede": "Pega un enlace o un código para compartir en el cuadro de la página Builds. PoB Redux detecta el formato.",
+  "artAlt": "La Rastreadora tensa un arco bajo una luz verde",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Fuentes compatibles",
+      "items": [
+        {
+          "term": "Enlaces",
+          "text": "pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin y Rentry."
+        },
+        {
+          "term": "Códigos y archivos",
+          "text": "Cualquier código que exporte Path of Building y cualquiera de sus archivos XML."
+        },
+        {
+          "term": "Tus personajes",
+          "text": "Inicia sesión con Path of Exile en la página Builds y elige un personaje. PoB Redux carga su árbol, sus gemas y su equipo."
+        },
+        {
+          "term": "El planificador del juego",
+          "text": "Path of Exile 2 guarda sus planes como archivos `.build`. PoB Redux los abre y también puede guardar una build así."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Después de importar",
+      "items": [
+        {
+          "term": "Sigue la ruta de subida de nivel",
+          "text": "Los enlaces del planificador de Maxroll traen sus pasos. Mueve el control de debajo del árbol para verlo en cualquier nivel."
+        },
+        {
+          "term": "Compárala con la tuya",
+          "text": "Abre la pestaña Comparar y añade una segunda build. Las dos pasan por los mismos cálculos."
+        },
+        {
+          "term": "Busca mejoras",
+          "text": "Poder puntúa cada pasiva para la build, y Optimizar busca mejor equipo."
+        }
+      ]
+    }
+  ]
+}

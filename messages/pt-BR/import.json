@@ -1,0 +1,48 @@
+{
+  "title": "Importar uma build",
+  "description": "Abra builds de Path of Exile 1 e 2 a partir de pobb.in, Maxroll, Mobalytics, poe.ninja, um código de compartilhamento, seu personagem ou o planejador do jogo.",
+  "lede": "Cole um link ou código de compartilhamento na caixa da página Builds. O PoB Redux detecta o formato.",
+  "artAlt": "A Desbravadora puxa um arco sob luz verde",
+  "sections": [
+    {
+      "id": "sources",
+      "title": "Fontes compatíveis",
+      "items": [
+        {
+          "term": "Links",
+          "text": "pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin e Rentry."
+        },
+        {
+          "term": "Códigos e arquivos",
+          "text": "Qualquer código que o Path of Building exporta e qualquer um dos seus arquivos XML."
+        },
+        {
+          "term": "Seus personagens",
+          "text": "Entre com Path of Exile na página Builds e escolha um personagem. O PoB Redux carrega a árvore, as gemas e os equipamentos."
+        },
+        {
+          "term": "O planejador do jogo",
+          "text": "Path of Exile 2 salva seus planos em arquivos `.build`. O PoB Redux abre esses arquivos e também salva uma build nesse formato."
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "title": "Depois de importar",
+      "items": [
+        {
+          "term": "Siga o caminho de evolução",
+          "text": "Os links do planejador do Maxroll trazem as etapas. Arraste o controle embaixo da árvore para vê-la em qualquer nível."
+        },
+        {
+          "term": "Compare com a sua",
+          "text": "Abra a aba Comparar e adicione uma segunda build. As duas passam pelos mesmos cálculos."
+        },
+        {
+          "term": "Procure melhorias",
+          "text": "Poder dá uma nota a cada passiva para a build, e Otimizar procura equipamentos melhores."
+        }
+      ]
+    }
+  ]
+}

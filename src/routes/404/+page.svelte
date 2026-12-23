@@ -1,51 +1,61 @@
 <script lang="ts">
-  import Header from "#lib/components/Header.svelte";
+  import { ASSET_V } from "#lib/asset-version.js";
+  import Brand from "#lib/components/Brand.svelte";
+  import { localePath } from "#lib/locales.js";
+
+  let { data } = $props();
+
+  // csr is off here, so the head script sets the page language and this sheet shows the matching text.
+  const sheet = $derived(`<style>${data.texts.map((t) => `html[lang="${t.locale}"] .t-${t.locale}`).join(",")}{display:block}</` + `style>`);
 </script>
 
 <svelte:head>
-  <title>Page not found · PoB Redux</title>
+  <title>404 · PoB Redux</title>
   <meta name="robots" content="noindex" />
+  {@html sheet}
 </svelte:head>
 
-<Header links={false} />
-
-<main class="lost">
-  <p class="code mono">404</p>
-  <h1>This page does not exist.</h1>
-  <p class="lede">The link may be old or mistyped. Everything about PoB Redux is on the home page.</p>
-  <div class="row">
-    <a class="btn primary lg" href="/">Go to the home page</a>
-    <a class="btn lg" href="/#download">Download</a>
-  </div>
+<div class="bar"><Brand href="/" /></div>
+<main>
+  <img src="/assets/art/lost.webp?v={ASSET_V}" alt="" width="1500" height="860" />
+  {#each data.texts as t (t.locale)}
+    <div class="text t-{t.locale}" lang={t.locale}>
+      <h1>{t.title}</h1>
+      <p>{t.body}</p>
+      <p><a href={localePath(t.locale, "/")}>{t.home}</a></p>
+    </div>
+  {/each}
 </main>
 
 <style>
-  .lost {
-    max-width: var(--text-w);
-    margin: 0 auto;
-    padding: 120px var(--gutter) 160px;
+  .bar {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
+    padding: 20px max(var(--gutter), calc(50% - 576px));
   }
-  .code {
-    color: var(--fg-2);
-    font-size: var(--fs-md);
+  main {
+    position: relative;
+    min-height: 860px;
+    padding: 500px var(--gutter) 80px;
+    text-align: center;
   }
-  h1 {
-    margin-top: 12px;
-    font-size: clamp(32px, 4.4vw, 48px);
-    font-weight: 500;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+  img {
+    position: absolute;
+    left: 50%;
+    top: 40px;
+    width: min(900px, 100%);
+    height: 516px;
+    object-fit: cover;
+    transform: translateX(-50%);
+    filter: brightness(1.9);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent 96%);
   }
-  .lede {
-    max-width: 480px;
-    margin-top: 16px;
-    color: var(--fg-1);
-    font-size: var(--fs-lead);
+  .text {
+    position: relative;
+    display: none;
   }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 32px;
+  p {
+    margin-top: 18px;
   }
 </style>

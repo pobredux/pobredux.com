@@ -1,0 +1,93 @@
+{
+  "title": "Política de privacidade",
+  "description": "O que o PoB Redux envia pela rede, para quem e quando. Ele não envia dados de uso, telemetria nem relatórios de falha.",
+  "updated": "Atualizada em 23 de dezembro de 2026",
+  "lede": "O PoB Redux roda no seu computador. Ele não tem conta própria e não envia dados de uso, telemetria nem relatórios de falha. Suas builds ficam no seu computador até você compartilhar uma.",
+  "sections": [
+    {
+      "id": "on-its-own",
+      "title": "Por conta própria",
+      "items": [
+        {
+          "term": "Busca por atualizações",
+          "text": "Alguns segundos depois de iniciar, o aplicativo pergunta a pobredux.com e ao GitHub se existe uma versão mais nova."
+        },
+        {
+          "term": "Arquivos do jogo",
+          "text": "Quando você abre uma árvore de passivas ou um recurso cujos arquivos não vêm no instalador, o aplicativo os baixa de art.pobredux.com."
+        },
+        {
+          "term": "O que essas requisições mostram",
+          "text": "Como qualquer download, elas mostram ao servidor o seu endereço IP e a versão do aplicativo. pobredux.com e art.pobredux.com passam pela Cloudflare, e o GitHub hospeda as versões. Ambos guardam registros comuns de acesso conforme suas próprias políticas de privacidade."
+        }
+      ]
+    },
+    {
+      "id": "when-you-ask",
+      "title": "Quando você pede",
+      "items": [
+        {
+          "term": "Abrir o link de uma build",
+          "text": "O aplicativo baixa a build do site do link, como pobb.in, Maxroll ou poe.ninja."
+        },
+        {
+          "term": "Compartilhar uma build",
+          "text": "O aplicativo envia o código da build ao site que você escolher."
+        },
+        {
+          "term": "Entrar com Path of Exile",
+          "text": "O aplicativo conversa com pathofexile.com para listar e importar seus personagens e para fazer buscas de troca. O cofre de credenciais do seu sistema guarda o token de acesso, e o aplicativo o envia apenas para pathofexile.com."
+        },
+        {
+          "term": "O assistente",
+          "text": "O assistente executa o aplicativo de IA que você escolher, como Claude Code, Codex, GitHub Copilot ou Ollama. Suas mensagens e a build aberta vão para o provedor desse aplicativo, na sua própria conta e conforme a política de privacidade dele. O Ollama roda no seu computador. Até a versão 0.7.5, o aplicativo baixa um conector do Google na primeira vez que você escolhe o Antigravity. Versões posteriores usam a Antigravity CLI do Google, que você mesmo instala. O assistente pergunta antes de ler um site."
+        },
+        {
+          "term": "Suas próprias chaves de API",
+          "text": "Se você adicionar uma chave de API de um provedor de modelos experimental, como TypeSafe, Cloudflare ou OpenRouter, os dados da build sobre os quais você pergunta vão para esse provedor."
+        },
+        {
+          "term": "Entrada de voz",
+          "text": "Na primeira vez que você usa, o aplicativo baixa um modelo de fala do Hugging Face. Ele transforma fala em texto no seu computador."
+        },
+        {
+          "term": "O servidor MCP",
+          "text": "Fica desligado até você ligar em Configurações. Depois disso, atende apenas ao seu computador e exige um token."
+        }
+      ]
+    },
+    {
+      "id": "this-website",
+      "title": "Este site",
+      "items": [
+        {
+          "term": "Estatísticas de visita",
+          "text": "A página inicial usa o Umami, uma ferramenta de análise no nosso próprio servidor. Ele conta visitas e mostra o navegador, o país e o site de onde o visitante veio. Em cerca de 15% das visitas, também grava a rolagem e os cliques na página inicial, com tudo o que é digitado oculto."
+        },
+        {
+          "term": "O que o seu navegador guarda",
+          "text": "O idioma que você escolhe e, por dez minutos, a versão mais recente. Não usamos cookies."
+        },
+        {
+          "term": "Informações da versão",
+          "text": "Seu navegador pergunta ao GitHub qual é a versão mais recente, para que os botões de download apontem para o arquivo certo. O GitHub vê o seu endereço IP nesse momento."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Dúvidas",
+      "items": [
+        {
+          "term": "Mudanças nesta política",
+          "text": "Atualizamos esta página antes que o aplicativo comece a enviar algo novo."
+        },
+        {
+          "term": "Contato",
+          "text": "Pergunte no [GitHub](issues) ou no [Discord](discord)."
+        }
+      ]
+    }
+  ],
+  "artAlt": "O Assassino salta diante de uma janela com grades"
+}

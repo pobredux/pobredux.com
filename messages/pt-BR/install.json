@@ -1,0 +1,54 @@
+{
+  "title": "Instalar o PoB Redux",
+  "description": "Instale o PoB Redux no Windows, macOS ou Linux. Ele usa suas pastas atuais do Path of Building.",
+  "lede": "Para Windows, macOS e Linux. O PoB Redux usa suas pastas atuais do Path of Building.",
+  "artAlt": "O Ferreiro de Kitava martela uma espada em uma forja em brasa",
+  "windows": {
+    "steps": [
+      "Execute o instalador. Ele é [assinado](/code-signing) com um certificado da SignPath Foundation.",
+      "Abra o PoB Redux. A página Builds lista o que você salvou no Path of Building.",
+      "Quando sai uma versão nova, o aplicativo oferece a instalação."
+    ]
+  },
+  "mac": {
+    "steps": [
+      "Arraste o aplicativo do `.dmg` para Aplicativos.",
+      "Abra. O macOS bloqueia a primeira vez, porque a Apple ainda não autenticou o aplicativo.",
+      "Abra Ajustes do Sistema, depois Privacidade e Segurança, e clique em Abrir Mesmo Assim. No macOS 14 ou anterior, clique com o botão direito no aplicativo e escolha Abrir."
+    ],
+    "note": "Você precisa do macOS 11 ou mais recente e de Apple Silicon. O aplicativo se atualiza sozinho.",
+    "guide": "Guia para Mac"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "[`pob-redux-bin`](aur) no AUR"
+      },
+      {
+        "name": "Debian, Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora, openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "Qualquer outra",
+        "how": "[AppImage](appimage). Execute `chmod +x` nele primeiro. Este pacote se atualiza sozinho."
+      },
+      {
+        "name": "Chromebook",
+        "how": "Ligue o Linux nas Configurações e abra o [`.deb`](deb)."
+      }
+    ],
+    "note": "Todos os pacotes existem em x86_64 e ARM64. Se a árvore estiver lenta, experimente as opções de Gráficos nas Configurações.",
+    "guide": "Guia para Linux"
+  },
+  "builds": {
+    "title": "Pastas de builds",
+    "body": "Os dois aplicativos abrem os mesmos arquivos, então você pode ir e voltar.",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

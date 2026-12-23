@@ -1,0 +1,30 @@
+{
+  "title": "Code signing policy",
+  "description": "How PoB Redux signs its Windows releases: free code signing by SignPath.io, certificate by SignPath Foundation.",
+  "lede": "Free code signing provided by [SignPath.io](signpath), certificate by [SignPath Foundation](signpathorg).",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Policy",
+      "items": [
+        {
+          "term": "What is signed",
+          "text": "The Windows installer and the PoB Redux program it installs. We sign only files built from this project’s own source code. Releases made before signing began are not signed."
+        },
+        {
+          "term": "How a signed release is made",
+          "text": "The release workflow in the public [GitHub repository](repo) builds every signed file on GitHub-hosted runners. SignPath checks that each file came from that workflow. An approver checks and approves each signing request by hand before SignPath signs it."
+        },
+        {
+          "term": "Team roles",
+          "text": "Committers and reviewers: [members of the pobredux team](members). Approvers: [owners of the pobredux team](owners). Everyone in these roles signs in to GitHub and SignPath with two-factor authentication."
+        },
+        {
+          "term": "Privacy",
+          "text": "PoB Redux sends no analytics, telemetry or crash reports. The [privacy policy](/privacy) lists every service the app contacts and when."
+        }
+      ]
+    }
+  ],
+  "artAlt": "The Master at Arms raising a sword at sunset"
+}

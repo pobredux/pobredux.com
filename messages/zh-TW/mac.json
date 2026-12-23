@@ -1,0 +1,31 @@
+{
+  "title": "在 Mac 上使用 Path of Building",
+  "description": "在 Apple Silicon Mac 上使用 Path of Exile 1 和 2 的 Path of Building，不需要 Wine、CrossOver 或 Windows 虛擬機器。",
+  "lede": "PoB Redux 在原生 Mac 應用程式中執行 Path of Building 的計算。不需要 Wine、CrossOver 或虛擬機器。",
+  "artAlt": "祈靈者在瀑布前單腳站立",
+  "install": "安裝",
+  "sections": [
+    {
+      "id": "good-to-know",
+      "title": "需要知道的事",
+      "items": [
+        {
+          "term": "支援哪些 Mac",
+          "text": "任何執行 macOS 11 或更新版本的 Apple Silicon Mac。沒有 Intel 版本。"
+        },
+        {
+          "term": "macOS 為什麼會阻擋",
+          "text": "Apple 尚未公證應用程式，所以需要你手動允許一次。之後它就和其他應用程式一樣開啟。"
+        },
+        {
+          "term": "兩款遊戲都支援",
+          "text": "Path of Exile 1 和 2 在同一個應用程式裡。在構築頁面切換遊戲。"
+        },
+        {
+          "term": "來自 Windows 電腦的構築",
+          "text": "把 XML 檔案複製到上面的資料夾，或貼上分享碼。"
+        }
+      ]
+    }
+  ]
+}

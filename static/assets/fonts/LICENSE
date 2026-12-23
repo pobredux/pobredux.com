@@ -1,4 +1,12 @@
-Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font) Geist-Italic[wght].ttf: Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
+Fontin SmallCaps (fontin-smallcaps.woff2): Copyright (c) Jos Buivenga, 2004. All rights reserved.
+Made by exljbris Font Foundry, https://www.exljbris.com, and used under its free font licence.
+
+The other fonts, including the head-*.woff2 files in src/lib/fonts:
+
+Figtree: Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
+Alegreya SC: Copyright 2011 The Alegreya Project Authors (https://github.com/huertatipografica/Alegreya)
+Noto Serif JP, KR, SC and TC: (c) 2017-2024 Adobe (http://www.adobe.com/)
+Noto Serif Thai: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

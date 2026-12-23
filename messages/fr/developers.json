@@ -1,0 +1,258 @@
+{
+  "title": "Développeurs",
+  "description": "Écrivez une extension pour PoB Redux. Elle ajoute un onglet sous Outils, avec son texte, ses données, ses commandes Rust et ses outils pour l’assistant.",
+  "lede": "Une extension ajoute une fonction facultative à PoB Redux. Elle est livrée avec l’application et reste désactivée jusqu’à ce que l’utilisateur l’active dans Paramètres > Extensions. Chaque extension est un dossier du [dépôt pob-redux](repo), et s’envoie donc par pull request.",
+  "artAlt": "Le Légionnaire Serti, des gemmes lumineuses incrustées dans la peau",
+  "sections": [
+    {
+      "id": "how-plugins-work",
+      "title": "Comment fonctionnent les extensions",
+      "items": [
+        {
+          "term": "Où elle apparaît",
+          "text": "Tant qu’une extension est active, chacune de ses vues est un sous-onglet d’Outils et figure dans la recherche. Une vue peut s’ouvrir sans build."
+        },
+        {
+          "term": "Ce qui est livré avec l’application",
+          "text": "Le code de l’extension est dans le programme d’installation. Les gros fichiers, comme les données du jeu et les images, se téléchargent quand l’utilisateur l’active. La désactiver les supprime et garde ce que l’extension a enregistré."
+        },
+        {
+          "term": "Les deux jeux",
+          "text": "Une extension peut couvrir Path of Exile 1, 2 ou les deux. Ses vues et ses outils n’apparaissent que dans les jeux qu’elle indique."
+        },
+        {
+          "term": "Exemples",
+          "text": "Le [planificateur d’Atlas](src:plugins/atlas) prépare l’arbre des passifs de l’Atlas dans les deux jeux et utilise tout ce que décrit ce guide. Le [filtre de butin](src:plugins/loot-filter) modifie un filtre pour PoE 2 basé sur celui de NeverSink."
+        }
+      ]
+    },
+    {
+      "id": "start-a-plugin",
+      "title": "Commencer une extension",
+      "items": [
+        {
+          "term": "Avant de commencer",
+          "text": "Préparez d’abord la compilation de l’application. Le [guide de contribution](src:CONTRIBUTING.md#build) liste ce qu’il vous faut, comme Rust, Bun et les deux copies de Path of Building. Lancez `bun run sync`, puis `bun run tauri dev`, pour vérifier que l’application démarre."
+        },
+        {
+          "term": "Créer un dossier",
+          "text": "Créez un dossier dans `plugins/`. Ce guide construit une extension nommée hello, qui affiche la classe et le niveau du build ouvert.",
+          "code": "make-a-folder"
+        },
+        {
+          "term": "Choisir un identifiant",
+          "text": "Le nom du dossier est l’identifiant. Utilisez 2 à 40 lettres minuscules, chiffres et tirets, en commençant par une lettre. Il ne peut pas commencer par `page-`, ni être `sidebar` ou `import`. Les clés de texte, les événements et les dossiers de l’extension commencent aussi par lui."
+        },
+        {
+          "term": "Définir l’extension",
+          "text": "`src/index.ts` exporte la définition. `author` et `games` sont obligatoires, et Paramètres > Extensions les affiche avec le nom et la description. `games` vaut `[\"poe1\"]`, `[\"poe2\"]` ou les deux.",
+          "code": "define-the-plugin"
+        },
+        {
+          "term": "Vues",
+          "text": "Chaque vue a besoin d’un identifiant, d’un libellé, d’un nom anglais pour l’assistant, d’une icône et d’un composant. `minWidth` est la largeur minimale en pixels, 480 par défaut. `needsBuild: false` permet d’ouvrir la vue sans build. `games` limite une vue à certains jeux de l’extension."
+        }
+      ]
+    },
+    {
+      "id": "text-and-languages",
+      "title": "Texte et langues",
+      "items": [
+        {
+          "term": "Messages",
+          "text": "Placez le texte anglais dans `messages/en.json`. Chaque clé commence par l’identifiant, avec des tirets bas à la place des tirets : `hello_` pour hello et `loot_filter_` pour loot-filter.",
+          "code": "messages"
+        },
+        {
+          "term": "Déclarer les fichiers",
+          "text": "Ajoutez les messages de l’extension à `pathPattern` dans `project.inlang/settings.json`.",
+          "code": "register-the-files"
+        },
+        {
+          "term": "Autres langues",
+          "text": "Ajoutez un fichier par langue à côté de `en.json`, comme `de.json`. Une clé absente dans une langue affiche le texte anglais, donc une traduction partielle ne casse rien."
+        },
+        {
+          "term": "Utiliser le texte",
+          "text": "Appelez `m.hello_view()` dans le code. Un message à paramètres prend un objet, comme `m.hello_build({ name, level, className })`. Construisez les tables de libellés dans `$derived`, jamais au niveau du module, sinon elles gardent la langue de leur première création."
+        }
+      ]
+    },
+    {
+      "id": "the-view",
+      "title": "La vue",
+      "items": [
+        {
+          "term": "Un composant Svelte",
+          "text": "Une vue est un composant Svelte 5 qui utilise les runes. Celui-ci demande un résumé à la partie Rust chaque fois que PoB recalcule le build. `openBuild.rev` change à chaque recalcul.",
+          "code": "a-svelte-component"
+        },
+        {
+          "term": "Imports",
+          "text": "Une extension n’importe l’application que par `$lib/plugin-api`. Elle peut aussi importer `svelte`, `svelte/*`, `@tauri-apps/plugin-dialog` et ses propres fichiers. Les tests peuvent importer `node:test` et `node:assert/strict`. `bun run check:plugins` refuse tout autre import."
+        },
+        {
+          "term": "Style",
+          "text": "Utilisez les variables CSS de l’application, comme `--fg-1`, `--bg-2` et `--line-1`, pour que la vue suive le thème de l’utilisateur. L’application est sombre, monochrome, avec des bordures très fines. Une couleur a toujours un sens, comme la vie, le mana ou la rareté."
+        },
+        {
+          "term": "Raccourcis clavier",
+          "text": "Une page personnalisée peut montrer plusieurs vues à la fois. Vérifiez `moduleScope().owns()` avant de traiter un raccourci, pour que seule la dernière vue cliquée réponde. `isTextField(e.target)` indique si l’utilisateur est en train de taper."
+        }
+      ]
+    },
+    {
+      "id": "plugin-api",
+      "title": "API des extensions",
+      "lede": "Tout ce qu’une extension peut utiliser de l’application vient de `$lib/plugin-api`.",
+      "items": [
+        {
+          "term": "openBuild",
+          "text": "`loaded` et `blank` indiquent si un vrai build est ouvert, `name` est son nom, et `rev` change chaque fois que PoB le recalcule."
+        },
+        {
+          "term": "currentGame",
+          "text": "`currentGame.id` vaut `\"poe1\"` ou `\"poe2\"`."
+        },
+        {
+          "term": "pluginHost(id)",
+          "text": "`invoke(command, args)` lance une commande de la partie Rust. `listen(event, handler)` reçoit les événements qu’elle émet. `file(path)` et `json(path)` lisent les fichiers téléchargés de l’extension."
+        },
+        {
+          "term": "assistant.start(prompt)",
+          "text": "Ouvre l’assistant avec le texte dans son champ de saisie. L’utilisateur décide de l’envoyer ou non."
+        },
+        {
+          "term": "m",
+          "text": "Tous les messages de l’application, ceux de l’extension compris."
+        },
+        {
+          "term": "Composants",
+          "text": "`Icon`, `Kbd` et `MoreMenu`. `TreeCanvas` dessine un arbre des passifs en WebGL avec déplacement, zoom, détection du pointeur et infobulle, et `DrawList`, `LINE` et `cssColor` pour ses couches. Le planificateur d’Atlas l’utilise."
+        },
+        {
+          "term": "Fonctions utiles",
+          "text": "`readClipboard`, `writeClipboard`, `openUrl`, `isTextField`, `modKey`, `keycaps`, `osKeys`, `moduleScope` et `scrollHint`."
+        },
+        {
+          "term": "Code source",
+          "text": "La liste complète est dans [src/lib/plugin-api.ts](src:src/lib/plugin-api.ts), et les types dans [src/lib/view-registry.ts](src:src/lib/view-registry.ts)."
+        }
+      ]
+    },
+    {
+      "id": "download-data",
+      "title": "Données à télécharger",
+      "lede": "Les gros fichiers, comme les données du jeu et les images, restent hors du dépôt et du programme d’installation. L’application les télécharge quand l’utilisateur active l’extension.",
+      "items": [
+        {
+          "term": "Créer les fichiers",
+          "text": "Un script dans `scripts/` écrit chaque fichier dans `target/plugin-data/<id>/store/`, nommé par son empreinte SHA-256, et l’inscrit dans `data.json`. Lancez-le depuis le dossier du dépôt.",
+          "code": "make-the-files"
+        },
+        {
+          "term": "data.json",
+          "text": "La sortie du script range chaque fichier sous son jeu, avec son empreinte SHA-256 en minuscules et sa taille en octets. L’extension du fichier compte 1 à 8 lettres minuscules ou chiffres.",
+          "code": "data-json"
+        },
+        {
+          "term": "Le transmettre à l’extension",
+          "text": "Importez `data.json` dans `src/index.ts`.",
+          "code": "pass-it-to-the-plugin"
+        },
+        {
+          "term": "Lire les fichiers",
+          "text": "`file(path)` renvoie une URL pour une image ou une requête, ou null si le jeu ouvert n’a pas ce fichier. `json(path)` récupère le fichier et l’analyse.",
+          "code": "read-the-files"
+        },
+        {
+          "term": "Sur l’ordinateur de l’utilisateur",
+          "text": "Quand l’utilisateur active l’extension, l’application télécharge les fichiers du jeu ouvert et vérifie chaque taille et chaque empreinte. La vue montre la progression et un bouton pour réessayer jusqu’à ce que tout soit prêt."
+        },
+        {
+          "term": "Envoi",
+          "text": "Un mainteneur envoie les fichiers sur le serveur de téléchargement. Vous n’avez pas besoin d’y accéder. Les versions de développement lisent `target/plugin-data` directement, vous pouvez donc tester avant l’envoi."
+        }
+      ]
+    },
+    {
+      "id": "rust-half",
+      "title": "Partie Rust",
+      "lede": "Ajoutez `native/` pour ce que la vue ne peut pas faire : lire le build ouvert avec PoB, enregistrer des fichiers ou offrir des outils à l’assistant.",
+      "items": [
+        {
+          "term": "Le crate",
+          "text": "Nommez le crate `pobredux-plugin-<id>`. Il dépend de `crates/pobredux-plugin-api` et de rien d’autre dans l’application.",
+          "code": "the-crate"
+        },
+        {
+          "term": "Le trait Plugin",
+          "text": "Exportez un `PLUGIN` statique qui implémente `Plugin`. `command` répond à `invoke` depuis la vue. `command` et `call_tool` tournent dans un fil en arrière-plan, ils peuvent donc bloquer.",
+          "code": "the-plugin-trait"
+        },
+        {
+          "term": "Commandes",
+          "text": "L’application ne lance une commande que si l’extension est active et si le jeu ouvert est l’un des siens. Renvoyez `Err` avec un message que l’utilisateur peut comprendre."
+        },
+        {
+          "term": "L’hôte",
+          "text": "`engine(method, params)` lance une méthode de [lua/bridge.lua](src:crates/pob-engine/lua/bridge.lua) sur le build ouvert, comme `get_build`. `game()` est le jeu ouvert. `download` récupère un fichier et le refuse si sa taille ou son SHA-256 est faux. `write_atomic` écrit un fichier en une étape. `emit(event, payload)` envoie un événement que `listen` reçoit."
+        },
+        {
+          "term": "Dossiers",
+          "text": "`dir(Dir::Data)` est le dossier de l’extension pour ce qu’elle conserve, comme des plans enregistrés. `Dir::Config` sert aux réglages. `Dir::Cache` sert aux fichiers qu’elle peut retélécharger, et l’application le supprime quand l’extension est désactivée. `Dir::Documents` et `Dir::Home` sont les dossiers de l’utilisateur."
+        },
+        {
+          "term": "Déclarer le crate",
+          "text": "Ajoutez `\"plugins/hello/native\"` aux membres du workspace dans `Cargo.toml`, ajoutez `pobredux-plugin-hello = { path = \"../plugins/hello/native\" }` à `src-tauri/Cargo.toml`, et ajoutez l’extension à `PLUGINS`.",
+          "code": "register-the-crate"
+        }
+      ]
+    },
+    {
+      "id": "assistant-and-mcp",
+      "title": "Assistant et MCP",
+      "items": [
+        {
+          "term": "Outils",
+          "text": "`tools` liste les outils de l’extension et `call_tool` les lance. Ils rejoignent le serveur MCP de l’application tant que l’extension est active et que le jeu ouvert est l’un des siens. Avec `assistant: true`, l’assistant de l’application peut aussi utiliser l’outil."
+        },
+        {
+          "term": "Résultats",
+          "text": "Renvoyez `ToolError::Invalid` pour de mauvais arguments et `ToolError::Failed` quand le travail échoue. Mettez `changed: true` quand l’appel a modifié quelque chose que d’autres fenêtres affichent, pour qu’elles le relisent."
+        },
+        {
+          "term": "Guide",
+          "text": "`guide` renvoie la section de l’extension dans le guide de l’application destiné à l’assistant. Nommez les boutons et les réglages comme l’utilisateur les voit, pour que l’assistant puisse les expliquer."
+        },
+        {
+          "term": "Instructions et sujets",
+          "text": "`instructions` ajoute une ou deux phrases aux instructions du serveur MCP. `topics` ajoute des pages à la bibliothèque de l’assistant, qui les lit quand une question le demande."
+        }
+      ]
+    },
+    {
+      "id": "check-and-send",
+      "title": "Vérifier et envoyer",
+      "items": [
+        {
+          "term": "Lancer les vérifications",
+          "text": "`check:plugins` vérifie l’identifiant, les imports, les clés de texte, `data.json` et le raccordement Rust. `check` vérifie les types de l’application et de chaque extension. Lancez les tests Rust si l’extension a une partie Rust.",
+          "code": "run-the-checks"
+        },
+        {
+          "term": "L’essayer dans l’application",
+          "text": "Lancez `bun run tauri dev`, activez l’extension dans Paramètres > Extensions, puis ouvrez Outils. L’application de développement ne se recompile que si des fichiers de `src-tauri/` changent, donc redémarrez-la après avoir modifié la partie Rust."
+        },
+        {
+          "term": "Ouvrir une pull request",
+          "text": "Lisez le [guide de contribution](src:CONTRIBUTING.md#write-a-plugin), puis ouvrez une pull request avec une seule extension. Si vous avez utilisé des outils d’IA, nommez l’outil et le modèle, lisez chaque ligne et lancez vous-même les vérifications. Les [règles sur les outils d’IA](src:CONTRIBUTING.md#ai-tools) expliquent chaque étape."
+        },
+        {
+          "term": "Questions",
+          "text": "Posez vos questions sur [Discord](discord) ou ouvrez une [issue](issues) sur GitHub."
+        }
+      ]
+    }
+  ]
+}

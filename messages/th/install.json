@@ -1,0 +1,54 @@
+{
+  "title": "ติดตั้ง PoB Redux",
+  "description": "วิธีติดตั้ง PoB Redux บน Windows, macOS หรือ Linux แอปใช้โฟลเดอร์ Path of Building เดิมของคุณ",
+  "lede": "สำหรับ Windows, macOS และ Linux โดย PoB Redux ใช้โฟลเดอร์ Path of Building เดิมของคุณ",
+  "artAlt": "Smith of Kitava ตีดาบอยู่หน้าเตาหลอมที่ร้อนแดง",
+  "windows": {
+    "steps": [
+      "เปิดตัวติดตั้ง ซึ่ง[เซ็น](/code-signing)ด้วยใบรับรองของ SignPath Foundation",
+      "เปิด PoB Redux หน้าบิลด์จะแสดงบิลด์ที่คุณบันทึกไว้ใน Path of Building",
+      "เมื่อมีเวอร์ชันใหม่ แอปจะเสนอให้ติดตั้ง"
+    ]
+  },
+  "mac": {
+    "steps": [
+      "ลากแอปจากไฟล์ `.dmg` ไปที่โฟลเดอร์แอปพลิเคชัน",
+      "เปิดแอป macOS จะบล็อกการเปิดครั้งแรก เพราะ Apple ยังไม่ได้รับรองแอปนี้",
+      "เปิดการตั้งค่าระบบ ไปที่ความเป็นส่วนตัวและความปลอดภัย แล้วคลิก \"เปิดต่อไป\" ถ้าใช้ macOS 14 หรือเก่ากว่า ให้คลิกขวาที่แอปแล้วเลือก \"เปิด\""
+    ],
+    "note": "ต้องใช้ macOS 11 ขึ้นไปและ Apple Silicon แอปอัปเดตตัวเองได้",
+    "guide": "คู่มือสำหรับ Mac"
+  },
+  "linux": {
+    "packages": [
+      {
+        "name": "Arch",
+        "how": "[`pob-redux-bin`](aur) จาก AUR"
+      },
+      {
+        "name": "Debian, Ubuntu",
+        "how": "[`.deb`](deb)"
+      },
+      {
+        "name": "Fedora, openSUSE",
+        "how": "[`.rpm`](rpm)"
+      },
+      {
+        "name": "อื่น ๆ",
+        "how": "[AppImage](appimage) ให้รัน `chmod +x` กับไฟล์ก่อน แพ็กเกจนี้อัปเดตตัวเองได้"
+      },
+      {
+        "name": "Chromebook",
+        "how": "เปิดใช้ Linux ในการตั้งค่า แล้วเปิดไฟล์ [`.deb`](deb)"
+      }
+    ],
+    "note": "ทุกแพ็กเกจมีทั้ง x86_64 และ ARM64 ถ้าผังช้า ให้ลองปรับตัวเลือกกราฟิกในการตั้งค่า",
+    "guide": "คู่มือสำหรับ Linux"
+  },
+  "builds": {
+    "title": "โฟลเดอร์บิลด์",
+    "body": "ทั้งสองแอปเปิดไฟล์ชุดเดียวกัน คุณจึงสลับไปมาได้ตลอด",
+    "poe2": "Path of Exile 2",
+    "poe1": "Path of Exile 1"
+  }
+}

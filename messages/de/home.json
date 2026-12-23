@@ -1,0 +1,90 @@
+{
+  "title": "PoB Redux: Builds planen für Path of Exile 1 und 2",
+  "description": "Eine kostenlose Desktop-App für Path of Exile 1 und 2, die mit den Berechnungen von Path of Building arbeitet. Für Windows, macOS und Linux.",
+  "h1": "Builds planen für Path of Exile 1 und 2",
+  "lede": "PoB Redux ist eine Desktop-App, die die Berechnungen von Path of Building verwendet. Ihre vorhandenen Builds erscheinen automatisch.",
+  "castAlt": "Zwölf Charaktere aus Path of Exile 2 nebeneinander, vom Schmied von Kitava an seiner roten Esse bis zum Akolythen von Chayula in violettem Licht",
+  "overviewAlt": "Die Übersicht eines Schmieds von Kitava auf Stufe 97: DPS, effektive HP, Ausrüstung, Fertigkeiten und Verteidigung",
+  "tree": {
+    "title": "Der Passivbaum",
+    "body": "Zeigen Sie auf einen Knoten und sehen Sie, wie er Ihre Werte ändert, bevor Sie den Punkt ausgeben. Jede Aufstiegsklasse wird mit dem vollständigen Bild aus dem Spiel angezeigt.",
+    "alt": "Der Passivbaum rund um die Aufstiegsklasse Geistläuferin, der gewählte Pfad in Gold"
+  },
+  "power": {
+    "title": "Die besten Knoten finden",
+    "body": "Schalten Sie „Nutzen“ ein, und jeder Knoten wird für Ihren Build bewertet. Rot bringt Schaden, Blau bringt Verteidigung.",
+    "alt": "Der Baum mit eingeschaltetem „Nutzen“. Rote Kreise markieren Knoten für Schaden, blaue Kreise Knoten für Verteidigung"
+  },
+  "items": {
+    "title": "Was jeder Gegenstand bringt",
+    "body": "Der Tooltip zeigt, was Sie ohne den Gegenstand verlieren. Ohne diesen Helm sinken die effektiven HP um 21 %.",
+    "more": "Fügen Sie Ausrüstung direkt aus dem Spiel ein, bauen Sie eigene aus dem echten Modifikator-Pool, oder suchen Sie im Handel nach etwas Besserem.",
+    "alt": "Der Tooltip eines seltenen Helms mit seinen Modifikatoren und den Werten, die ohne ihn verloren gehen"
+  },
+  "calcs": {
+    "title": "Woher jede Zahl kommt",
+    "body": "„Berechnung“ hat dieselben Abschnitte wie Path of Building. Ein Klick auf eine Zahl zeigt jeden Modifikator dahinter und den Gegenstand, die Gemme oder den Knoten, von dem er stammt.",
+    "alt": "Die Seite „Berechnung“ für einen Build mit Sturmwelle, der Schaden nach Schadensart aufgeschlüsselt"
+  },
+  "optimize": {
+    "title": "Ausrüstung optimieren",
+    "body": "Wählen Sie die Plätze, und „Optimieren“ stellt dafür seltene Gegenstände aus dem Modifikator-Pool des Spiels zusammen. Für diese Geistläuferin fand es in wenigen Sekunden 40.469 DPS mehr und brachte nebenbei Feuer- und Kältewiderstand ans Maximum.",
+    "more": "Dieser Lauf rechnet mit perfekten Werten. Nehmen Sie ihn als Ziel beim Herstellen oder Einkaufen.",
+    "alt": "Ein Ergebnis von „Optimieren“ für eine Geistläuferin: Die DPS steigen von 57.111 auf 97.580"
+  },
+  "games": {
+    "title": "Path of Exile 1 und 2",
+    "body": "Jedes Spiel verwendet seine eigene Version von Path of Building. Auf der Seite „Builds“ wechseln Sie das Spiel.",
+    "poe1": "Gladiator, Path of Exile 1",
+    "poe2": "Geistläuferin, Path of Exile 2",
+    "poe1Alt": "Ein Gladiator auf Stufe 100 in Path of Exile 1",
+    "poe2Alt": "Eine Geistläuferin auf Stufe 95 in Path of Exile 2"
+  },
+  "bring": {
+    "title": "Einen Build importieren",
+    "items": [
+      {
+        "term": "Ihre vorhandenen Builds",
+        "text": "PoB Redux liest die Ordner von Path of Building. Ihre Builds stehen schon beim ersten Start in der Liste."
+      },
+      {
+        "term": "Links und Freigabecodes",
+        "text": "Fügen Sie einen Freigabecode ein oder einen Link von Maxroll, Mobalytics, poe.ninja, pobb.in und [weiteren Seiten](/import)."
+      },
+      {
+        "term": "Ihren Charakter",
+        "text": "Melden Sie sich mit Path of Exile an und wählen Sie einen aus."
+      },
+      {
+        "term": "Aus dem Planer im Spiel",
+        "text": "Öffnen und speichern Sie seine `.build`-Dateien."
+      }
+    ]
+  },
+  "also": {
+    "title": "Weitere Funktionen",
+    "items": [
+      {
+        "term": "Levelpfade",
+        "text": "Gehen Sie den Baum eines Builds Stufe für Stufe durch. Links aus dem Maxroll-Planer enthalten den Pfad zum Leveln."
+      },
+      {
+        "term": "Bosse",
+        "text": "Testen Sie Ihren Schaden gegen einen bestimmten Boss in Path of Exile 2."
+      },
+      {
+        "term": "Atlas-Planer und Editor für Beutefilter",
+        "text": "Beides sind Plugins. Schalten Sie sie in den Einstellungen ein, oder [schreiben Sie ein eigenes](/developers)."
+      },
+      {
+        "term": "Assistent",
+        "text": "Optional. Er läuft über Ihr eigenes Abo bei Claude oder ChatGPT oder über ein lokales Modell."
+      }
+    ]
+  },
+  "cast2Alt": "Zwölf weitere Charaktere, von der Infernalistin bis zum Orakel",
+  "get": {
+    "title": "Herunterladen",
+    "body": "Kostenlos und Open Source. Kein Konto, keine Telemetrie."
+  }
+}

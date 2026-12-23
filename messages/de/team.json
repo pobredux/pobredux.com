@@ -1,0 +1,42 @@
+{
+  "title": "Team",
+  "description": "Wer PoB Redux macht. Judd leitet das Projekt mit einem kleinen Team, und Mitwirkende schicken Änderungen über GitHub.",
+  "lede": "PoB Redux ist Open Source. Der Code liegt auf [GitHub](repo), und jeder kann eine Änderung einreichen.",
+  "artAlt": "Der Taktiker hebt zwischen roten Bannern eine Pistole",
+  "lead": {
+    "role": "Projektleitung",
+    "about": "Ich leite PoB Redux. Außerdem schicke ich Korrekturen und Spieldaten an Path of Building Community. Hier sind meine Änderungen für [Path of Exile 1](prs1) und [Path of Exile 2](prs2). Von mir stammt auch [ggpk-explorer](explorer), das Open-Source-Werkzeug, das die Passivbäume aus den Spieldateien exportiert. Ich entwickle seit rund 20 Jahren Software. Mehr über mich steht auf [juddscript.dev](judd)."
+  },
+  "member": {
+    "role": "Teammitglied", "about": "Entwickelt [Scalpel](scalpel), ein Tool, mit dem Sie Ihren Beutefilter bearbeiten, ohne die Karte zu verlassen."
+  },
+  "contributors": {
+    "title": "Mitwirkende",
+    "body": "Menschen außerhalb des Teams, die Änderungen geschickt haben. Jeder Name führt zu den übernommenen Pull Requests.",
+    "thanks": "Danke an alle, die eine Änderung geschickt haben. Die vollständige Liste steht auf [GitHub](contributors)."
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "Mitwirken",
+      "items": [
+        {
+          "term": "Prüfung",
+          "text": "Kein Beitrag kommt ohne Judds Prüfung hinein. Die [FAQ](/faq#faq-ai-use-disclosure) erklären, wie KI-Werkzeuge eingesetzt werden."
+        },
+        {
+          "term": "Signierte Versionen",
+          "text": "Eigentümer des Teams pobredux geben jede signierte Windows-Version von Hand frei. Einzelheiten stehen in der [Richtlinie zur Codesignierung](/code-signing)."
+        },
+        {
+          "term": "Path of Building",
+          "text": "PoB Redux nutzt den Berechnungscode von Path of Building Community und schickt Korrekturen dorthin zurück. Das Team von Path of Building entwickelt oder unterstützt PoB Redux nicht."
+        },
+        {
+          "term": "Eine Änderung einreichen",
+          "text": "Lesen Sie den [Leitfaden für Beiträge](contributing) und öffnen Sie dann einen Pull Request auf [GitHub](repo). Auch Korrekturen an Übersetzungen sind willkommen."
+        }
+      ]
+    }
+  ]
+}

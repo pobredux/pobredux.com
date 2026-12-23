@@ -1,0 +1,128 @@
+{
+  "title": "Fragen",
+  "seoTitle": "Häufig gestellte Fragen",
+  "description": "Kurze Antworten zu PoB Redux, was es Path of Building hinzufügt und wie KI-Werkzeuge bei der Entwicklung helfen.",
+  "lede": "[Judd](/team), der Projektleiter, hat diese Antworten geschrieben. Fehlt Ihre Frage, stellen Sie sie auf [Discord](discord).",
+  "artAlt": "Das Orakel hält einen Stab unter einem schwebenden roten Kristall",
+  "sections": [
+    {
+      "id": "before-you-install",
+      "title": "Vor der Installation",
+      "items": [
+        {
+          "term": "Ist es kostenlos?",
+          "text": "Ja. Es ist Open Source unter der MIT-Lizenz und braucht kein Konto. Der Assistent ist optional und läuft über ein KI-Abo, das Sie schon haben, oder über ein lokales Modell."
+        },
+        {
+          "term": "Sind die Zahlen dieselben wie in Path of Building?",
+          "text": "Es läuft derselbe Berechnungscode. Wo sich Zahlen unterscheiden, enthält PoB Redux eine Korrektur oder eine fehlende Berechnung, die Path of Building noch nicht veröffentlicht hat. Die [Liste dieser Änderungen](patches) steht auf GitHub, und jede wird an {builds} echten Builds getestet."
+        },
+        {
+          "term": "Ist das Windows-Installationsprogramm signiert?",
+          "text": "Ja. Jede Version wird öffentlich auf GitHub gebaut und mit einem Zertifikat der SignPath Foundation signiert. Wer sie freigibt, steht in der [Richtlinie zur Codesignierung](/code-signing)."
+        },
+        {
+          "term": "Sendet es meine Daten irgendwohin?",
+          "text": "Keine Analysedaten, keine Telemetrie, keine Absturzberichte. Es kontaktiert pathofexile.com, wenn Sie Ihre Charaktere importieren oder im Handel suchen. Die [Datenschutzerklärung](/privacy) nennt jeden Dienst und wann er genutzt wird."
+        }
+      ]
+    },
+    {
+      "id": "install-and-updates",
+      "title": "Installation und Aktualisierungen",
+      "items": [
+        {
+          "term": "Läuft es auf einem Mac?",
+          "text": "Ja, unter macOS 11 oder neuer mit Apple Silicon. Beim ersten Start ist ein zusätzlicher Schritt nötig, den die [Mac-Anleitung](/mac) zeigt."
+        },
+        {
+          "term": "Läuft es unter Linux?",
+          "text": "Ja, auf x86_64 und ARM64. Es gibt ein AppImage, eine `.deb`, eine `.rpm` und ein AUR-Paket. Siehe die [Linux-Anleitung](/linux)."
+        },
+        {
+          "term": "Aktualisiert es sich selbst?",
+          "text": "Die Windows-Installation, die macOS-App und das AppImage ja. `.deb` und `.rpm` verlinken auf den neuen Download, und das AUR-Paket aktualisiert sich über Ihren AUR-Helfer."
+        }
+      ]
+    },
+    {
+      "id": "using-pob-redux",
+      "title": "Benutzung",
+      "items": [
+        {
+          "term": "Path of Exile 1 oder 2?",
+          "text": "Beide. Auf der Seite „Builds“ wechseln Sie das Spiel. Der Assistent für Path of Exile 1 ist in der Beta."
+        },
+        {
+          "term": "Wo sind meine Builds?",
+          "text": "In den Ordnern von Path of Building. Beide Apps öffnen dieselben Dateien. Die Pfade stehen auf der [Installationsseite](/install#builds)."
+        },
+        {
+          "term": "Welche Builds kann ich importieren?",
+          "text": "Freigabecodes, XML aus Path of Building und Links von pobb.in, pob.codes, Maxroll, Mobalytics, poe.ninja, poe2db, poedb, Pastebin und Rentry. Sie können sich auch anmelden und [Ihre Charaktere importieren](/import)."
+        },
+        {
+          "term": "Welche Sprachen gibt es?",
+          "text": "Dieselben zwölf wie auf dieser Website. Namen von Gegenständen, Gemmen und Passiven stammen aus den Übersetzungen des Spiels. In vereinfachtem Chinesisch bleiben diese Namen englisch, ebenso bei Path of Exile 1 auf Türkisch."
+        },
+        {
+          "term": "Welche Websites kann der Assistent lesen?",
+          "text": "Nur poe2db, poedb, die beiden Wikis zu Path of Exile und pathofexile.com. Er fragt vorher."
+        }
+      ]
+    },
+    {
+      "id": "what-pob-redux-adds",
+      "title": "Was es hinzufügt",
+      "items": [
+        {
+          "term": "Optimieren",
+          "text": "Es listet auf, was an einem Build nicht stimmt, und schlägt für jedes Problem eine Lösung vor. Es kann auch seltene Gegenstände aus dem echten Modifikator-Pool des Spiels entwerfen."
+        },
+        {
+          "term": "Assistent und MCP-Server",
+          "text": "Der Assistent beantwortet Fragen zu Ihrem Build und kann ihn ändern. Über den MCP-Server können andere KI-Apps mit MCP-Unterstützung den offenen Build lesen und bearbeiten."
+        },
+        {
+          "term": "Plugins",
+          "text": "Optionale Funktionen, die aus sind, bis Sie sie in den Einstellungen einschalten. Die [Anleitung für Entwickler](/developers) zeigt, wie man eines schreibt."
+        },
+        {
+          "term": "Schnellere Bewertung",
+          "text": "„Nutzen“ und andere Durchläufe verwenden alle Kerne Ihrer CPU. Ein Test prüft, dass die Ergebnisse mit einem Durchlauf auf einem Kern übereinstimmen."
+        },
+        {
+          "term": "Daten aus den Spieldateien",
+          "text": "Die Passivbäume und ihre Bilder kommen direkt aus dem Spiel. Ich exportiere sie mit [ggpk-explorer](explorer), einem Open-Source-Werkzeug von mir."
+        },
+        {
+          "term": "Beiträge zu Path of Building",
+          "text": "Ich schicke Korrekturen und Spieldaten auch an Path of Building Community. Hier sind meine Änderungen für [Path of Exile 1](prs1) und [Path of Exile 2](prs2)."
+        }
+      ]
+    },
+    {
+      "id": "ai-use-disclosure",
+      "title": "Wie KI eingesetzt wird",
+      "lede": "Ich schreibe Code von Hand und mit KI-Werkzeugen. Kein Code kommt in die App, bevor ich ihn geprüft habe, und ich bin für jede Zeile verantwortlich.",
+      "items": [
+        {
+          "term": "Was die KI macht",
+          "text": "Sie schreibt Code und Tests nach einem Plan, den ich mache. Sie hilft mir auch beim Durchsuchen großer Projekte, etwa des Codes von Path of Building. Die Übersetzungen dieser Website und der App entstehen ebenfalls zuerst mit KI, und Spieler korrigieren sie."
+        },
+        {
+          "term": "Was ich mache",
+          "text": "Ich entwerfe jede Funktion und entscheide, wie sie arbeitet. Ich schreibe Code von Hand und schreibe KI-Code um, der meinen Ansprüchen nicht genügt. Jede Änderung teste ich in der App an echten Builds."
+        },
+        {
+          "term": "Prüfungen bei jeder Änderung",
+          "text": "Bei jeder Änderung laufen automatische Prüfungen und Tests. Meine eigenen Werkzeuge laden außerdem echte Builds von Spielern aus beiden Spielen und vergleichen ihre Zahlen vorher und nachher. Ich sehe mir jede Zahl an, die sich bewegt."
+        },
+        {
+          "term": "Beiträge",
+          "text": "Auch Mitwirkende dürfen KI-Werkzeuge nutzen. Sie müssen das Werkzeug nennen, jede Zeile lesen und die Prüfungen selbst ausführen. Alle Regeln stehen im [Leitfaden für Beiträge](aitools)."
+        }
+      ]
+    }
+  ]
+}

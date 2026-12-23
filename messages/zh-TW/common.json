@@ -1,0 +1,39 @@
+{
+  "skip": "跳到內容",
+  "nav": {
+    "label": "網站",
+    "install": "安裝",
+    "import": "匯入",
+    "faq": "常見問題",
+    "developers": "開發者",
+    "team": "團隊",
+    "privacy": "隱私權",
+    "signing": "程式碼簽署",
+    "language": "語言"
+  },
+  "download": {
+    "windows": "下載 Windows 版",
+    "mac": "下載 macOS 版",
+    "linux": "下載 Linux 版",
+    "alsoWindows": "另有 [macOS](dmg) 版和 [Linux](appimage) 版。免費。",
+    "alsoMac": "另有 [Windows](exe) 版和 [Linux](appimage) 版。免費。",
+    "alsoLinux": "另有 [Windows](exe) 版和 [macOS](dmg) 版。免費。",
+    "phone": "PoB Redux 在電腦上執行。把這個頁面傳給自己，再到電腦上下載。",
+    "share": "分享或複製連結",
+    "copied": "已複製連結"
+  },
+  "table": {
+    "windows": "已簽署的安裝程式",
+    "mac": "macOS 11 或更新版本，Apple Silicon",
+    "linux": "[AppImage](appimage)、[.deb](deb)、[.rpm](rpm) 或 [AUR](aur)，支援 x86_64 和 ARM64",
+    "version": "版本 {version}，{date}"
+  },
+  "footer": {
+    "label": "頁尾",
+    "bug": "回報問題",
+    "support": "在 Ko-fi 上支持我們",
+    "independent": "PoB Redux 是獨立專案，並非由 [Path of Building](pob) 團隊開發或認可，也與 Grinding Gear Games 沒有關聯。"
+  },
+  "copy": "複製",
+  "copyDone": "已複製"
+}

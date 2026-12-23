@@ -1,0 +1,42 @@
+{
+  "title": "Ekip",
+  "description": "PoB Redux'u kimler yapıyor. Projeyi küçük bir ekiple Judd yürütüyor, katkıcılar da GitHub üzerinden değişiklik gönderiyor.",
+  "lede": "PoB Redux açık kaynaktır. Kod [GitHub](repo) üzerinde ve herkes değişiklik gönderebilir.",
+  "artAlt": "Stratejist kırmızı sancakların arasında tabancasını kaldırıyor",
+  "lead": {
+    "role": "Proje lideri",
+    "about": "PoB Redux'u ben yürütüyorum. Path of Building Community'ye de düzeltmeler ve oyun verisi gönderiyorum. [Path of Exile 1](prs1) ve [Path of Exile 2](prs2) için değişikliklerime bakabilirsiniz. Pasif ağaçlarını oyun dosyalarından dışa aktaran açık kaynaklı araç [ggpk-explorer](explorer)'ı da ben yazdım. Yaklaşık 20 yıldır yazılım geliştiriyorum. Hakkımda daha fazlası [juddscript.dev](judd) adresinde."
+  },
+  "member": {
+    "role": "Ekip üyesi", "about": "Haritadan çıkmadan ganimet filtrenizi düzenlemenizi sağlayan [Scalpel](scalpel) aracını geliştiriyor."
+  },
+  "contributors": {
+    "title": "Katkıcılar",
+    "body": "Ekip dışından değişiklik gönderenler. Her ad, birleştirilen pull request'lerine gider.",
+    "thanks": "Değişiklik gönderen herkese teşekkürler. Tam liste [GitHub](contributors) üzerinde."
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "Katkıda bulunma",
+      "items": [
+        {
+          "term": "İnceleme",
+          "text": "Bir katkıcıdan gelen hiçbir şey Judd incelemeden girmez. Yapay zekâ araçlarının nasıl kullanıldığını [SSS](/faq#faq-ai-use-disclosure) açıklıyor."
+        },
+        {
+          "term": "İmzalı sürümler",
+          "text": "İmzalı her Windows sürümünü pobredux ekibinin sahipleri elle onaylar. Ayrıntılar [kod imzalama politikasında](/code-signing)."
+        },
+        {
+          "term": "Path of Building",
+          "text": "PoB Redux, Path of Building Community'nin hesaplama kodunu çalıştırır ve ona düzeltmeler gönderir. Path of Building ekibi PoB Redux'u geliştirmez ve desteklemez."
+        },
+        {
+          "term": "Değişiklik gönderin",
+          "text": "[Katkı rehberini](contributing) okuyun, sonra [GitHub](repo) üzerinde bir pull request açın. Çeviri düzeltmelerine de açığız."
+        }
+      ]
+    }
+  ]
+}

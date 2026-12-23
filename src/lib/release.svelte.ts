@@ -1,4 +1,4 @@
-import { REPO_URL } from "./content.js";
+import { REPO_URL } from "./links.js";
 
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_URL = `${RELEASES_URL}/latest`;
@@ -22,27 +22,20 @@ interface Release {
 
 type Arch = "x64" | "arm64";
 
-export type Kind = "exe" | "dmg" | "appimage" | "deb" | "rpm" | "appimage-other" | "deb-other" | "rpm-other";
+export type Kind = "exe" | "dmg" | "appimage" | "deb" | "rpm";
 
-interface Pattern {
-  re: RegExp;
-  label: string;
-}
-
-const LINUX: Record<Arch, Record<"appimage" | "deb" | "rpm", Pattern>> = {
+const LINUX: Record<Arch, Record<"appimage" | "deb" | "rpm", RegExp>> = {
   x64: {
-    appimage: { re: /_amd64\.AppImage$/i, label: "AppImage, amd64" },
-    deb: { re: /_amd64\.deb$/i, label: "Debian package, amd64" },
-    rpm: { re: /\.x86_64\.rpm$/i, label: "RPM package, x86_64" },
+    appimage: /_amd64\.AppImage$/i,
+    deb: /_amd64\.deb$/i,
+    rpm: /\.x86_64\.rpm$/i,
   },
   arm64: {
-    appimage: { re: /_aarch64\.AppImage$/i, label: "AppImage, arm64" },
-    deb: { re: /_arm64\.deb$/i, label: "Debian package, arm64" },
-    rpm: { re: /\.aarch64\.rpm$/i, label: "RPM package, aarch64" },
+    appimage: /_aarch64\.AppImage$/i,
+    deb: /_arm64\.deb$/i,
+    rpm: /\.aarch64\.rpm$/i,
   },
 };
-
-const ARCH_NAME: Record<Arch, string> = { x64: "x86_64", arm64: "ARM64" };
 
 function readCache(): Release | null {
   try {
@@ -72,36 +65,17 @@ class ReleaseState {
   }
 
   get linuxArch(): Arch {
-    return this.#find(LINUX[this.arch].appimage.re) ? this.arch : "x64";
+    return this.#find(LINUX[this.arch].appimage) ? this.arch : "x64";
   }
 
-  get otherArch(): Arch {
-    return this.linuxArch === "x64" ? "arm64" : "x64";
-  }
-
-  get otherArchName() {
-    return ARCH_NAME[this.otherArch];
-  }
-
-  get hasOtherArch() {
-    return this.#find(LINUX[this.otherArch].appimage.re) !== null;
-  }
-
-  #pattern(kind: Kind): Pattern {
-    if (kind === "exe") return { re: /-setup\.exe$/i, label: "Signed x64 installer" };
-    if (kind === "dmg") return { re: /\.dmg$/i, label: "Apple Silicon" };
-    if (kind.endsWith("-other")) return LINUX[this.otherArch][kind.replace("-other", "") as "appimage"];
-    return LINUX[this.linuxArch][kind as "appimage"];
+  #pattern(kind: Kind): RegExp {
+    if (kind === "exe") return /-setup\.exe$/i;
+    if (kind === "dmg") return /\.dmg$/i;
+    return LINUX[this.linuxArch][kind];
   }
 
   href(kind: Kind) {
-    return this.#find(this.#pattern(kind).re)?.url ?? LATEST_URL;
-  }
-
-  meta(kind: Kind) {
-    const p = this.#pattern(kind);
-    const a = this.#find(p.re);
-    return a ? `${p.label}, ${mb(a.size)}` : p.label;
+    return this.#find(this.#pattern(kind))?.url ?? LATEST_URL;
   }
 
   get tag() {
@@ -112,14 +86,19 @@ class ReleaseState {
     return this.data?.url ?? LATEST_URL;
   }
 
-  get date() {
+  date(locale: string) {
     if (!this.data?.published) return null;
-    return new Date(this.data.published).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      timeZone: "UTC",
-    });
+    return new Date(this.data.published).toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  }
+
+  size(kind: Kind) {
+    const a = this.#find(this.#pattern(kind));
+    return a ? mb(a.size) : null;
+  }
+
+  get linuxSize() {
+    const sizes = (this.data?.assets ?? []).filter((a) => /\.(AppImage|deb|rpm)$/i.test(a.name)).map((a) => Math.round(a.size / 1048576));
+    return sizes.length ? `${Math.min(...sizes)}\u2013${Math.max(...sizes)} MB` : null;
   }
 
   async load() {

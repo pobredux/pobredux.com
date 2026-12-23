@@ -10,7 +10,7 @@
     "build": "vite build",
     "preview": "bunx serve dist",
     "prepare": "svelte-kit sync || echo ''",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && bun scripts/check-messages.ts && bun test scripts"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",

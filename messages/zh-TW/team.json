@@ -1,0 +1,42 @@
+{
+  "title": "團隊",
+  "description": "PoB Redux 的開發者。Judd 帶領一個小團隊負責專案，貢獻者透過 GitHub 提交修改。",
+  "lede": "PoB Redux 是開源專案。程式碼在 [GitHub](repo) 上，任何人都可以提交修改。",
+  "artAlt": "智勇軍師在紅色旗幟間舉起手槍",
+  "lead": {
+    "role": "專案負責人",
+    "about": "我負責 PoB Redux，也向 Path of Building Community 提交修正和遊戲資料。可以檢視我為 [Path of Exile 1](prs1) 和 [Path of Exile 2](prs2) 提交的修改。我還寫了開源工具 [ggpk-explorer](explorer)，用來從遊戲檔案匯出天賦樹。我從事軟體開發大約 20 年了。更多介紹見 [juddscript.dev](judd)。"
+  },
+  "member": {
+    "role": "團隊成員", "about": "開發了 [Scalpel](scalpel)，一款不用離開地圖就能編輯物品過濾器的工具。"
+  },
+  "contributors": {
+    "title": "貢獻者",
+    "body": "提交過修改的團隊外人士。點選名字可以檢視他們已合併的拉取請求。",
+    "thanks": "感謝每一位提交過修改的人。完整名單在 [GitHub](contributors) 上。"
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "參與貢獻",
+      "items": [
+        {
+          "term": "審查",
+          "text": "貢獻者的修改必須經過 Judd 審查才能進入專案。[常見問題](/faq#faq-ai-use-disclosure)說明了 AI 工具的使用方式。"
+        },
+        {
+          "term": "已簽署的版本",
+          "text": "每個已簽署的 Windows 版本都由 pobredux 團隊的擁有者手動核准。詳情見[程式碼簽署政策](/code-signing)。"
+        },
+        {
+          "term": "Path of Building",
+          "text": "PoB Redux 執行 Path of Building Community 的計算程式碼，並把修正提交回去。PoB Redux 並非由 Path of Building 團隊開發或認可。"
+        },
+        {
+          "term": "提交修改",
+          "text": "先閱讀[貢獻指南](contributing)，再到 [GitHub](repo) 上發起拉取請求。也歡迎修正翻譯。"
+        }
+      ]
+    }
+  ]
+}

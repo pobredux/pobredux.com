@@ -1,0 +1,39 @@
+{
+  "skip": "İçeriğe geç",
+  "nav": {
+    "label": "Site",
+    "install": "Kurulum",
+    "import": "İçe aktar",
+    "faq": "SSS",
+    "developers": "Geliştiriciler",
+    "team": "Ekip",
+    "privacy": "Gizlilik",
+    "signing": "Kod imzalama",
+    "language": "Dil"
+  },
+  "download": {
+    "windows": "Windows için indir",
+    "mac": "macOS için indir",
+    "linux": "Linux için indir",
+    "alsoWindows": "[macOS](dmg) ve [Linux](appimage) için de var. Ücretsiz.",
+    "alsoMac": "[Windows](exe) ve [Linux](appimage) için de var. Ücretsiz.",
+    "alsoLinux": "[Windows](exe) ve [macOS](dmg) için de var. Ücretsiz.",
+    "phone": "PoB Redux bilgisayarda çalışır. Bu sayfayı kendinize gönderin ve oradan indirin.",
+    "share": "Bağlantıyı paylaş veya kopyala",
+    "copied": "Bağlantı kopyalandı"
+  },
+  "table": {
+    "windows": "İmzalı kurulum programı",
+    "mac": "macOS 11 veya üstü, Apple Silicon",
+    "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) veya [AUR](aur), x86_64 ve ARM64 için",
+    "version": "Sürüm {version}, {date}"
+  },
+  "footer": {
+    "label": "Alt bilgi",
+    "bug": "Hata bildir",
+    "support": "Ko-fi'de destek ol",
+    "independent": "PoB Redux bağımsız bir projedir. [Path of Building](pob) ekibi onu geliştirmez ve desteklemez. Grinding Gear Games ile bir bağlantısı yoktur."
+  },
+  "copy": "Kopyala",
+  "copyDone": "Kopyalandı"
+}

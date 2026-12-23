@@ -1,0 +1,93 @@
+{
+  "title": "Privacy policy",
+  "description": "What PoB Redux sends over the network, to whom, and when. It sends no analytics, telemetry or crash reports.",
+  "updated": "Updated 23 December 2026",
+  "lede": "PoB Redux runs on your computer. It has no account of its own and sends no analytics, telemetry or crash reports. Your builds stay on your computer until you share one.",
+  "sections": [
+    {
+      "id": "on-its-own",
+      "title": "On its own",
+      "items": [
+        {
+          "term": "Update check",
+          "text": "A few seconds after it starts, the app asks pobredux.com and GitHub whether a newer version exists."
+        },
+        {
+          "term": "Game files",
+          "text": "When you open a passive tree or a feature whose files the installer does not include, the app downloads them from art.pobredux.com."
+        },
+        {
+          "term": "What these requests show",
+          "text": "Like any download, they show the server your IP address and the app version. pobredux.com and art.pobredux.com run on Cloudflare, and GitHub hosts the releases. Both keep standard request logs under their own privacy policies."
+        }
+      ]
+    },
+    {
+      "id": "when-you-ask",
+      "title": "When you ask",
+      "items": [
+        {
+          "term": "Opening a build link",
+          "text": "The app downloads the build from the site in the link, such as pobb.in, Maxroll or poe.ninja."
+        },
+        {
+          "term": "Sharing a build",
+          "text": "The app uploads the build code to the site you pick."
+        },
+        {
+          "term": "Signing in with Path of Exile",
+          "text": "The app talks to pathofexile.com to list and import your characters and to run trade searches. Your system’s credential store keeps the sign-in token, and the app sends it only to pathofexile.com."
+        },
+        {
+          "term": "The assistant",
+          "text": "The assistant runs the AI app you choose, such as Claude Code, Codex, GitHub Copilot or Ollama. Your messages and the open build go to that app’s provider, under your own account and that provider’s privacy policy. Ollama runs on your computer. Up to version 0.7.5, the app downloads a connector from Google the first time you pick Antigravity. Later versions use Google’s Antigravity CLI, which you install yourself. The assistant asks before it reads a website."
+        },
+        {
+          "term": "Your own API keys",
+          "text": "If you add an API key for an experimental model provider, such as TypeSafe, Cloudflare or OpenRouter, the build data you ask about goes to that provider."
+        },
+        {
+          "term": "Voice input",
+          "text": "The first time you use it, the app downloads a speech model from Hugging Face. It turns speech into text on your computer."
+        },
+        {
+          "term": "The MCP server",
+          "text": "It stays off until you turn it on in Settings. It then listens only on your computer and requires a token."
+        }
+      ]
+    },
+    {
+      "id": "this-website",
+      "title": "This website",
+      "items": [
+        {
+          "term": "Visit statistics",
+          "text": "The home page uses Umami, an analytics tool on our own server. It counts visits and shows us the browser, the country and the site a visitor came from. It also records how about 15% of visits scroll and click through the home page, with anything typed hidden."
+        },
+        {
+          "term": "What your browser keeps",
+          "text": "The language you pick, and the latest release for ten minutes. We set no cookies."
+        },
+        {
+          "term": "Release information",
+          "text": "Your browser asks GitHub for the latest version, so the download buttons point at the right file. GitHub sees your IP address when it does."
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "items": [
+        {
+          "term": "Changes to this policy",
+          "text": "We update this page before the app starts sending anything new."
+        },
+        {
+          "term": "Contact",
+          "text": "Ask on [GitHub](issues) or [Discord](discord)."
+        }
+      ]
+    }
+  ],
+  "artAlt": "The Assassin leaping past a barred window"
+}

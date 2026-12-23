@@ -1,0 +1,30 @@
+{
+  "title": "代码签名政策",
+  "description": "PoB Redux 如何为 Windows 版本签名：由 SignPath.io 提供免费代码签名，由 SignPath Foundation 提供证书。",
+  "lede": "免费代码签名由 [SignPath.io](signpath) 提供，证书由 [SignPath Foundation](signpathorg) 提供。",
+  "sections": [
+    {
+      "id": "policy",
+      "title": "政策",
+      "items": [
+        {
+          "term": "对什么签名",
+          "text": "Windows 安装程序，以及它所安装的 PoB Redux 程序。我们只对用本项目源代码构建的文件签名。开始签名之前发布的版本没有签名。"
+        },
+        {
+          "term": "签名版本的制作过程",
+          "text": "公开的 [GitHub 仓库](repo)中的发布工作流在 GitHub 托管的运行器上构建每个待签名的文件。SignPath 会核对每个文件是否来自该工作流。每次签名请求都由批准人手动检查并批准，之后 SignPath 才会签名。"
+        },
+        {
+          "term": "团队角色",
+          "text": "提交者和审核者：[pobredux 团队成员](members)。批准人：[pobredux 团队所有者](owners)。担任这些角色的每个人都使用双重身份验证登录 GitHub 和 SignPath。"
+        },
+        {
+          "term": "隐私",
+          "text": "PoB Redux 不发送使用分析、遥测或崩溃报告。[隐私政策](/privacy)列出了应用连接的每项服务以及时机。"
+        }
+      ]
+    }
+  ],
+  "artAlt": "Master at Arms 在夕阳下举起长剑"
+}

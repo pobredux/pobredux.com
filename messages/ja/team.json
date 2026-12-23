@@ -1,0 +1,42 @@
+{
+  "title": "チーム",
+  "description": "PoB Redux を作っている人たち。Judd が小さなチームで進め、協力者が GitHub で変更を送っています。",
+  "lede": "PoB Redux はオープンソースです。コードは [GitHub](repo) にあり、誰でも変更を送れます。",
+  "artAlt": "赤い旗の間で銃を掲げるタクティシャン",
+  "lead": {
+    "role": "プロジェクトリーダー",
+    "about": "PoB Redux を率いています。Path of Building Community にも修正とゲームデータを送っています。[Path of Exile 1](prs1) と [Path of Exile 2](prs2) への変更はこちらです。ゲームファイルからパッシブツリーを書き出すオープンソースのツール、[ggpk-explorer](explorer) も作りました。ソフトウェア開発は20年ほどになります。詳しくは [juddscript.dev](judd) へ。"
+  },
+  "member": {
+    "role": "チームメンバー", "about": "マップを離れずにルートフィルターを編集できるツール [Scalpel](scalpel) を開発しています。"
+  },
+  "contributors": {
+    "title": "協力者",
+    "body": "変更を送ってくれたチーム外の人たちです。名前から、取り込まれたプルリクエストを見られます。",
+    "thanks": "変更を送ってくれた皆さん、ありがとうございます。全員の一覧は [GitHub](contributors) にあります。"
+  },
+  "sections": [
+    {
+      "id": "changes",
+      "title": "開発に参加する",
+      "items": [
+        {
+          "term": "レビュー",
+          "text": "協力者からの変更は、必ず Judd がレビューしてから入ります。AI ツールの使い方は[よくある質問](/faq#faq-ai-use-disclosure)で説明しています。"
+        },
+        {
+          "term": "署名付きリリース",
+          "text": "Windows の署名付きリリースは、pobredux チームのオーナーが毎回手作業で承認します。詳しくは[コード署名ポリシー](/code-signing)へ。"
+        },
+        {
+          "term": "Path of Building",
+          "text": "PoB Redux は Path of Building Community の計算コードを動かし、修正を送り返しています。Path of Building のチームが開発・推奨しているものではありません。"
+        },
+        {
+          "term": "変更を送る",
+          "text": "[コントリビューションガイド](contributing)を読んでから、[GitHub](repo) でプルリクエストを開いてください。翻訳の修正も歓迎します。"
+        }
+      ]
+    }
+  ]
+}
