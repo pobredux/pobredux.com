@@ -5,7 +5,7 @@
   "artAlt": "赤く燃える炉で剣を打つキタヴァの鍛冶屋",
   "windows": {
     "steps": [
-      "インストーラーを実行します。SignPath Foundation の証明書で[署名](/code-signing)されています。",
+      "インストーラーを実行します。まだ[署名](/code-signing)されていないため、Windows SmartScreen が最初に止めることがあります。「詳細情報」をクリックし、「実行」を選びます。",
       "PoB Redux を開きます。ビルドページに、Path of Building で保存したものが並びます。",
       "新しいバージョンが出ると、アプリがインストールを案内します。"
     ]

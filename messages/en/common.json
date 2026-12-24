@@ -13,7 +13,7 @@
     "copied": "Link copied"
   },
   "table": {
-    "windows": "Signed installer",
+    "windows": "Installer for x64",
     "mac": "macOS 11 or later, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) or the [AUR](aur), for x86_64 and ARM64",
     "version": "Version {version}, {date}"

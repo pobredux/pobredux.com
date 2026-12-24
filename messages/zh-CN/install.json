@@ -5,7 +5,7 @@
   "artAlt": "Smith of Kitava 在炽热的熔炉旁锻打一把剑",
   "windows": {
     "steps": [
-      "运行安装程序。它使用 SignPath Foundation 的证书[签名](/code-signing)。",
+      "运行安装程序。它尚未[签名](/code-signing)，因此 Windows SmartScreen 可能会先拦截它。点击“更多信息”，再点击“仍要运行”。",
       "打开 PoB Redux。构筑页面会列出你在 Path of Building 中保存的内容。",
       "有新版本时，应用会提示你安装。"
     ]

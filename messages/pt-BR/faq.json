@@ -19,7 +19,7 @@
         },
         {
           "term": "O instalador do Windows é assinado?",
-          "text": "Sim. Cada versão é compilada publicamente no GitHub e assinada com um certificado da SignPath Foundation. A [política de assinatura de código](/code-signing) explica quem aprova."
+          "text": "Ainda não. Cada versão é compilada publicamente no GitHub, mas a assinatura ainda não começou, então o Windows SmartScreen pode avisar antes de o instalador abrir. A [política de assinatura de código](/code-signing) explica como as versões serão assinadas."
         },
         {
           "term": "Ele envia meus dados para algum lugar?",

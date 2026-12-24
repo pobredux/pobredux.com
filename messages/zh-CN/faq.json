@@ -19,7 +19,7 @@
         },
         {
           "term": "Windows 安装程序有签名吗？",
-          "text": "有。每个版本都在 GitHub 上公开构建，并使用 SignPath Foundation 的证书签名。由谁批准，见[代码签名政策](/code-signing)。"
+          "text": "还没有。每个版本都在 GitHub 上公开构建，但尚未开始签名，因此运行安装程序前 Windows SmartScreen 可能会发出警告。版本将如何签名，见[代码签名政策](/code-signing)。"
         },
         {
           "term": "它会把我的数据发到别处吗？",

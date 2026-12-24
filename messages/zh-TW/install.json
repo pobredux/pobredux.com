@@ -5,7 +5,7 @@
   "artAlt": "奇塔弗工匠在熾熱的熔爐旁鍛打一把劍",
   "windows": {
     "steps": [
-      "執行安裝程式。它使用 SignPath Foundation 的憑證[簽署](/code-signing)。",
+      "執行安裝程式。它尚未[簽署](/code-signing)，因此 Windows SmartScreen 可能會先攔下它。按一下「其他資訊」，再按一下「仍要執行」。",
       "開啟 PoB Redux。構築頁面會列出你在 Path of Building 中儲存的內容。",
       "有新版本時，應用程式會提示你安裝。"
     ]

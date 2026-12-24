@@ -19,7 +19,7 @@
         },
         {
           "term": "Windows kurulum programı imzalı mı?",
-          "text": "Evet. Her sürüm GitHub'da herkese açık biçimde derlenir ve SignPath Foundation sertifikasıyla imzalanır. Kimin onayladığını [kod imzalama politikası](/code-signing) açıklar."
+          "text": "Henüz değil. Her sürüm GitHub'da herkese açık biçimde derlenir, ancak imzalama henüz başlamadı; bu yüzden Windows SmartScreen kurulum programı çalışmadan önce uyarabilir. Sürümlerin nasıl imzalanacağını [kod imzalama politikası](/code-signing) açıklar."
         },
         {
           "term": "Verilerimi bir yere gönderiyor mu?",

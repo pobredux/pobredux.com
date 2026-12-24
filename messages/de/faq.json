@@ -19,7 +19,7 @@
         },
         {
           "term": "Ist das Windows-Installationsprogramm signiert?",
-          "text": "Ja. Jede Version wird öffentlich auf GitHub gebaut und mit einem Zertifikat der SignPath Foundation signiert. Wer sie freigibt, steht in der [Richtlinie zur Codesignierung](/code-signing)."
+          "text": "Noch nicht. Jede Version wird öffentlich auf GitHub gebaut, aber die Signierung hat noch nicht begonnen. Windows SmartScreen warnt daher eventuell, bevor das Installationsprogramm startet. Die [Richtlinie zur Codesignierung](/code-signing) beschreibt, wie Versionen signiert werden sollen."
         },
         {
           "term": "Sendet es meine Daten irgendwohin?",

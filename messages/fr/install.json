@@ -5,7 +5,7 @@
   "artAlt": "Le Forgeron de Kitava martèle une épée devant une forge ardente",
   "windows": {
     "steps": [
-      "Lancez le programme d’installation. Il est [signé](/code-signing) avec un certificat de la SignPath Foundation.",
+      "Lancez le programme d’installation. Il n’est pas encore [signé](/code-signing), donc Windows SmartScreen peut d’abord le bloquer. Cliquez sur Informations complémentaires, puis sur Exécuter quand même.",
       "Ouvrez PoB Redux. La page Builds liste ce que vous avez enregistré dans Path of Building.",
       "Quand une nouvelle version sort, l’application propose de l’installer."
     ]

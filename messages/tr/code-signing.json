@@ -9,7 +9,7 @@
       "items": [
         {
           "term": "Neler imzalanıyor",
-          "text": "Windows kurulum programı ve kurduğu PoB Redux programı. Yalnızca bu projenin kaynak kodundan derlenen dosyaları imzalarız. İmzalama başlamadan önce çıkan sürümler imzalı değildir."
+          "text": "Windows kurulum programı ve kurduğu PoB Redux programı. Yalnızca bu projenin kaynak kodundan derlenen dosyaları imzalarız. İmzalama henüz başlamadı, bu yüzden şu ana kadar hiçbir sürüm imzalı değildir."
         },
         {
           "term": "İmzalı bir sürüm nasıl hazırlanıyor",

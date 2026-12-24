@@ -23,7 +23,7 @@
     "copied": "링크를 복사했습니다"
   },
   "table": {
-    "windows": "서명된 설치 프로그램",
+    "windows": "x64용 설치 프로그램",
     "mac": "macOS 11 이상, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm), [AUR](aur). x86_64와 ARM64 지원",
     "version": "버전 {version}, {date}"

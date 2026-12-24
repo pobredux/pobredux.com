@@ -5,7 +5,7 @@
   "artAlt": "El Herrero de Kitava golpea una espada en una forja al rojo vivo",
   "windows": {
     "steps": [
-      "Ejecuta el instalador. Está [firmado](/code-signing) con un certificado de SignPath Foundation.",
+      "Ejecuta el instalador. Todavía no está [firmado](/code-signing), así que Windows SmartScreen puede detenerlo primero. Haz clic en Más información y luego en Ejecutar de todas formas.",
       "Abre PoB Redux. La página Builds muestra lo que guardaste en Path of Building.",
       "Cuando sale una versión nueva, la aplicación te ofrece instalarla."
     ]

@@ -11,7 +11,7 @@
       "items": [
         { "term": "Is it free?", "text": "Yes. It is open source under the MIT licence and needs no account. The assistant is optional, and runs on an AI plan you already have or on a local model." },
         { "term": "Are the numbers the same as Path of Building?", "text": "It runs the same calculation code. Where they differ, PoB Redux carries a fix or a missing calculation that Path of Building has not released yet. The [list of those changes](patches) is on GitHub, and each one is tested on {builds} real builds." },
-        { "term": "Is the Windows installer signed?", "text": "Yes. Each release is built in public on GitHub and signed with a SignPath Foundation certificate. The [code signing policy](/code-signing) explains who approves it." },
+        { "term": "Is the Windows installer signed?", "text": "Not yet. Each release is built in public on GitHub, but signing has not started, so Windows SmartScreen may warn you before the installer runs. The [code signing policy](/code-signing) explains how releases will be signed." },
         { "term": "Does it send my data anywhere?", "text": "No analytics, telemetry or crash reports. It contacts pathofexile.com when you import your characters or search for trades. The [privacy policy](/privacy) lists every service and when it is used." }
       ]
     },

@@ -23,7 +23,7 @@
     "copied": "Ссылка скопирована"
   },
   "table": {
-    "windows": "Подписанный установщик",
+    "windows": "Установщик для x64",
     "mac": "macOS 11 или новее, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) или [AUR](aur), для x86_64 и ARM64",
     "version": "Версия {version}, {date}"

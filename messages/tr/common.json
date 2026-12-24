@@ -23,7 +23,7 @@
     "copied": "Bağlantı kopyalandı"
   },
   "table": {
-    "windows": "İmzalı kurulum programı",
+    "windows": "x64 için kurulum programı",
     "mac": "macOS 11 veya üstü, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) veya [AUR](aur), x86_64 ve ARM64 için",
     "version": "Sürüm {version}, {date}"

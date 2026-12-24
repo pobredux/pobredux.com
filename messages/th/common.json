@@ -23,7 +23,7 @@
     "copied": "คัดลอกลิงก์แล้ว"
   },
   "table": {
-    "windows": "ตัวติดตั้งที่เซ็นแล้ว",
+    "windows": "ตัวติดตั้งสำหรับ x64",
     "mac": "macOS 11 ขึ้นไป, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) หรือ [AUR](aur) สำหรับ x86_64 และ ARM64",
     "version": "เวอร์ชัน {version}, {date}"
