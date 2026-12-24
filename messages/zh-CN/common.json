@@ -23,7 +23,7 @@
     "copied": "链接已复制"
   },
   "table": {
-    "windows": "已签名的安装程序",
+    "windows": "x64 安装程序",
     "mac": "macOS 11 或更高版本，Apple Silicon",
     "linux": "[AppImage](appimage)、[.deb](deb)、[.rpm](rpm) 或 [AUR](aur)，支持 x86_64 和 ARM64",
     "version": "版本 {version}，{date}"

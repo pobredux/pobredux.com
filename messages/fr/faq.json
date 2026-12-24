@@ -19,7 +19,7 @@
         },
         {
           "term": "Le programme d’installation Windows est-il signé ?",
-          "text": "Oui. Chaque version est compilée publiquement sur GitHub et signée avec un certificat de la SignPath Foundation. La [politique de signature du code](/code-signing) explique qui l’approuve."
+          "text": "Pas encore. Chaque version est compilée publiquement sur GitHub, mais la signature n’a pas encore commencé, donc Windows SmartScreen peut vous avertir avant le lancement du programme d’installation. La [politique de signature du code](/code-signing) explique comment les versions seront signées."
         },
         {
           "term": "Envoie-t-il mes données quelque part ?",

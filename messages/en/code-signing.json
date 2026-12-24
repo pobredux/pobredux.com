@@ -9,7 +9,7 @@
       "items": [
         {
           "term": "What is signed",
-          "text": "The Windows installer and the PoB Redux program it installs. We sign only files built from this project’s own source code. Releases made before signing began are not signed."
+          "text": "The Windows installer and the PoB Redux program it installs. We sign only files built from this project’s own source code. Signing has not started yet, so no release is signed."
         },
         {
           "term": "How a signed release is made",

@@ -9,7 +9,7 @@
       "items": [
         {
           "term": "Ce qui est signé",
-          "text": "Le programme d’installation Windows et le programme PoB Redux qu’il installe. Nous signons uniquement des fichiers compilés à partir du code source de ce projet. Les versions antérieures au début de la signature ne sont pas signées."
+          "text": "Le programme d’installation Windows et le programme PoB Redux qu’il installe. Nous signons uniquement des fichiers compilés à partir du code source de ce projet. La signature n’a pas encore commencé, donc aucune version n’est signée pour l’instant."
         },
         {
           "term": "Comment une version signée est faite",

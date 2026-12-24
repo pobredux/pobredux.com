@@ -9,7 +9,7 @@
       "items": [
         {
           "term": "Qué se firma",
-          "text": "El instalador de Windows y el programa PoB Redux que instala. Solo firmamos archivos compilados a partir del código fuente de este proyecto. Las versiones anteriores al inicio de la firma no están firmadas."
+          "text": "El instalador de Windows y el programa PoB Redux que instala. Solo firmamos archivos compilados a partir del código fuente de este proyecto. La firma aún no ha empezado, así que ninguna versión está firmada todavía."
         },
         {
           "term": "Cómo se hace una versión firmada",

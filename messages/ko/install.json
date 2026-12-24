@@ -5,7 +5,7 @@
   "artAlt": "붉게 달아오른 대장간에서 검을 두드리는 스미스 오브 키타바",
   "windows": {
     "steps": [
-      "설치 프로그램을 실행합니다. SignPath Foundation 인증서로 [서명](/code-signing)되어 있습니다.",
+      "설치 프로그램을 실행합니다. 아직 [서명](/code-signing)되지 않아 Windows SmartScreen이 먼저 막을 수 있습니다. '추가 정보'를 클릭한 다음 '실행'을 클릭하세요.",
       "PoB Redux를 엽니다. 빌드 페이지에 Path of Building에서 저장한 빌드가 나옵니다.",
       "새 버전이 나오면 앱이 설치할지 묻습니다."
     ]

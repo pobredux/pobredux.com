@@ -5,7 +5,7 @@
   "artAlt": "Der Schmied von Kitava schlägt an der glühenden Esse auf ein Schwert ein",
   "windows": {
     "steps": [
-      "Starten Sie das Installationsprogramm. Es ist mit einem Zertifikat der SignPath Foundation [signiert](/code-signing).",
+      "Starten Sie das Installationsprogramm. Es ist noch nicht [signiert](/code-signing), daher hält Windows SmartScreen es eventuell zuerst an. Klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.",
       "Öffnen Sie PoB Redux. Die Seite „Builds“ zeigt, was Sie in Path of Building gespeichert haben.",
       "Wenn eine neue Version erscheint, bietet die App an, sie zu installieren."
     ]

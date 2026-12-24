@@ -9,7 +9,7 @@
       "items": [
         {
           "term": "Was signiert wird",
-          "text": "Das Windows-Installationsprogramm und das Programm PoB Redux, das es installiert. Wir signieren nur Dateien, die aus dem Quellcode dieses Projekts gebaut wurden. Versionen aus der Zeit vor der Signierung sind nicht signiert."
+          "text": "Das Windows-Installationsprogramm und das Programm PoB Redux, das es installiert. Wir signieren nur Dateien, die aus dem Quellcode dieses Projekts gebaut wurden. Die Signierung hat noch nicht begonnen, daher ist bisher keine Version signiert."
         },
         {
           "term": "Wie eine signierte Version entsteht",

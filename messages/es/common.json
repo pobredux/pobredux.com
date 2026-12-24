@@ -23,7 +23,7 @@
     "copied": "Enlace copiado"
   },
   "table": {
-    "windows": "Instalador firmado",
+    "windows": "Instalador para x64",
     "mac": "macOS 11 o posterior, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) o el [AUR](aur), para x86_64 y ARM64",
     "version": "Versión {version}, {date}"

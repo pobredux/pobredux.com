@@ -23,7 +23,7 @@
     "copied": "Lien copié"
   },
   "table": {
-    "windows": "Programme d’installation signé",
+    "windows": "Programme d’installation pour x64",
     "mac": "macOS 11 ou plus récent, Apple Silicon",
     "linux": "[AppImage](appimage), [.deb](deb), [.rpm](rpm) ou l’[AUR](aur), pour x86_64 et ARM64",
     "version": "Version {version}, {date}"

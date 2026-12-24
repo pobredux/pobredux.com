@@ -23,7 +23,7 @@
     "copied": "リンクをコピーしました"
   },
   "table": {
-    "windows": "署名済みインストーラー",
+    "windows": "x64 用インストーラー",
     "mac": "macOS 11 以降、Apple Silicon",
     "linux": "[AppImage](appimage)、[.deb](deb)、[.rpm](rpm)、[AUR](aur)。x86_64 と ARM64 に対応",
     "version": "バージョン {version}、{date}"

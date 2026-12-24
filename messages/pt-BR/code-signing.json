@@ -9,7 +9,7 @@
       "items": [
         {
           "term": "O que é assinado",
-          "text": "O instalador do Windows e o programa PoB Redux que ele instala. Assinamos somente arquivos compilados a partir do código-fonte deste projeto. Versões anteriores ao início da assinatura não são assinadas."
+          "text": "O instalador do Windows e o programa PoB Redux que ele instala. Assinamos somente arquivos compilados a partir do código-fonte deste projeto. A assinatura ainda não começou, então nenhuma versão é assinada por enquanto."
         },
         {
           "term": "Como uma versão assinada é feita",

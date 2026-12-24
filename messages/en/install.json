@@ -5,7 +5,7 @@
   "artAlt": "The Smith of Kitava hammering a sword at a red-hot forge",
   "windows": {
     "steps": [
-      "Run the installer. It is [signed](/code-signing) with a SignPath Foundation certificate.",
+      "Run the installer. It is not [signed](/code-signing) yet, so Windows SmartScreen may stop it first. Click More info, then Run anyway.",
       "Open PoB Redux. The Builds page lists what you saved in Path of Building.",
       "When a new version comes out, the app offers to install it."
     ]

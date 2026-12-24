@@ -5,7 +5,7 @@
   "artAlt": "Kitava'nın Demircisi kor halindeki ocakta bir kılıcı dövüyor",
   "windows": {
     "steps": [
-      "Kurulum programını çalıştırın. SignPath Foundation sertifikasıyla [imzalıdır](/code-signing).",
+      "Kurulum programını çalıştırın. Henüz [imzalı değildir](/code-signing), bu yüzden Windows SmartScreen önce onu durdurabilir. Daha fazla bilgi'ye, ardından Yine de çalıştır'a tıklayın.",
       "PoB Redux'u açın. Build'ler sayfası, Path of Building'de kaydettiklerinizi listeler.",
       "Yeni bir sürüm çıktığında uygulama onu kurmayı önerir."
     ]
